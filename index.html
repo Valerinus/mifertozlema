@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi fertőz le ma?</title>
+<meta name="description" content="Heti térkép arról, mi kering az országban: koronavírus, influenza, RSV és a többi légúti vírus a szennyvízből, a rendelőkből, a kórházakból és a szomszédos országokból.">
+<meta property="og:title" content="Mi fertőz le ma?"><meta property="og:description" content="Heti térkép arról, mi kering az országban: koronavírus, influenza, RSV és a többi légúti vírus a szennyvízből, a rendelőkből, a kórházakból és a szomszédos országokból."><meta property="og:type" content="website"><meta property="og:locale" content="hu_HU">
+<link rel="canonical" href="https://mifertozlema.hu/">
+<meta property="og:url" content="https://mifertozlema.hu/"><meta property="og:image" content="https://mifertozlema.hu/elokep.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="ikon.svg">
+<style>
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(betu/sofia-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(betu/sofia-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020-2021,U+20A0-20AB}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(betu/sofia-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(betu/sofia-600-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020-2021,U+20A0-20AB}
+@font-face{font-family:"Sofia Sans";font-weight:700;font-display:swap;src:url(betu/sofia-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans";font-weight:700;font-display:swap;src:url(betu/sofia-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020-2021,U+20A0-20AB}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700;font-display:swap;src:url(betu/sofia-cond-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700;font-display:swap;src:url(betu/sofia-cond-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020-2021,U+20A0-20AB}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:900;font-display:swap;src:url(betu/sofia-cond-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:900;font-display:swap;src:url(betu/sofia-cond-900-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020-2021,U+20A0-20AB}
+:root{color-scheme:dark;--bg:#170e1e;--b2:#261330;--b3:#321029;--card:#1d1225;--line:#4a3357;--ink:#f8eef4;--ink2:#d3bfd0;--ink3:#aa93aa;--cov:#ea5f92;--infa:#3f97e0;--infb:#b9862c;--rsv:#19a08c;--l1:#4c9f70;--l2:#e6cf4d;--l3:#f0913a;--l4:#f0413c;--disp:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(34px,5vw,72px) max(4.5vw,16px)}.in{max-width:1180px;margin:auto}
+.b2{background:var(--b2)}.b3{background:var(--b3)}
+h1,h2,h3,.num{font-family:var(--disp);font-weight:900;line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,64px)}h3{font-size:clamp(25px,3.2vw,34px)}
+p{margin:.7em 0 0;max-width:68ch}.lead{color:var(--ink2);text-align:justify;hyphens:auto}
+.mi{font-size:14px;color:var(--ink3);margin:0 0 6px}.apro{font-size:13.5px;color:var(--ink3);text-align:justify;hyphens:auto}
+a{color:var(--ink)}canvas{display:block;width:100%}
+button{font:600 15px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#1d1225;border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--ink);border:6px solid #6d4a7e}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:6px solid #6d4a7e}
+.sor{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px max(4.5vw,16px) 0}
+.fej{display:grid;gap:20px;align-items:end}
+h1{font-size:14.9vw;line-height:.82;letter-spacing:-.005em;white-space:nowrap}
+h1 svg{height:.86em;width:auto;vertical-align:-.13em;margin-left:.05em;overflow:visible}
+.csepp{animation:csepp 3.4s cubic-bezier(.5,0,.9,.6) infinite}.viri{transform-box:fill-box;transform-origin:center;animation:forog 16s linear infinite}
+@keyframes csepp{0%,30%{transform:translateY(0);opacity:0}38%{opacity:1}66%{transform:translateY(17px);opacity:1}70%,100%{transform:translateY(19px);opacity:0}}
+@keyframes forog{to{transform:rotate(360deg)}}
+.het{border-top:1px solid var(--line);padding-top:12px}
+.het b{font:900 34px/1 var(--disp)}
+.ut{position:relative;display:flex;justify-content:space-between;margin-top:14px;font-size:13.5px;color:var(--ink2);line-height:1.3}
+.ut::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:3px;background:linear-gradient(90deg,var(--cov) 0 62%,var(--line) 62%)}
+.ut span{position:relative;padding-top:20px}.ut span::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--cov);border:3px solid var(--bg)}
+.ut i{font-style:normal}.ut span:nth-child(2){text-align:center}.ut span:nth-child(2)::before{left:calc(50% - 7px)}
+.ut span:last-child{text-align:right}.ut span:last-child::before{left:auto;right:0;background:var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--ink2);text-decoration:none;font-weight:600;padding:9px 0;border-bottom:2px solid var(--line)}nav a:hover{color:#fff;border-color:var(--cov)}
+@media(min-width:900px){.fej{grid-template-columns:1.55fr 1fr;gap:36px}h1{font-size:min(8.9vw,114px)}}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4.5vw,16px));padding-inline:max(4.5vw,16px);gap:18px;scrollbar-width:none}nav a{flex:none}#terkep{padding-top:22px}#terkep .in{display:flex;flex-direction:column}#terkep .in>*{order:3}#terkep .in>.mi,#terkep .in>h2{order:0}#terkep .in>.lay{order:1}#terkep .in>.tk{order:2}.lay button{padding:8px 11px}}
+</style>
+<header><div class="in">
+ <div class="fej">
+  <div>
+   <h1 aria-label="Mi fertőz le ma?">MI FERTŐZ LE MA<svg viewBox="0 0 58 100" aria-hidden="true"><path d="M9 33C9 14 20 7 30 7s21 8 21 21c0 17-21 17-21 36" fill="none" stroke="#f8eef4" stroke-width="13"/><path d="M19.500 58h21v9h-21z" fill="#d3bfd0"/><path class="csepp" d="M30 66c4 6 5 8 5 10a5 5 0 0 1-10 0c0-2 1-4 5-10z" fill="#8fb7a8"/><g class="viri"><g id="hviri" stroke="#ea5f92" stroke-width="2.400" stroke-linecap="round"></g><circle cx="30" cy="91" r="7.500" fill="#ea5f92"/><circle cx="27.500" cy="88.500" r="2" fill="#f9b3cb"/></g></svg></h1>
+   <p style="font-size:18px;color:var(--ink2)">Heti helyzetjelentés arról, mi kering az országban: a szennyvízből, a rendelőkből és a kórházakból.</p>
+  </div>
+  <div class="het"><div class="sor" style="justify-content:space-between"><b id="hetcim"></b><span id="kora" style="font-size:14px;color:var(--ink2)"></span></div>
+   <div class="ut"><span>mintavétel<br><i id="ut1"></i></span><span>közlés<br><i id="ut2"></i></span><span>következő<br><i id="ut3"></i></span></div></div>
+ </div>
+ <nav aria-label="Tartalom"><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
+</div></header>
+
+<style>
+#terkep{padding-top:30px}
+.lay button{display:flex;gap:8px;align-items:center}.lay i,.pont{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+.tk{display:grid;gap:18px;margin-top:14px}
+#tcan{cursor:pointer;touch-action:pan-y}
+.adatlap{border-top:3px solid var(--sz,var(--line));padding-top:12px}
+.adatlap dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:15.500px}.adatlap dt{color:var(--ink3)}.adatlap dd{margin:0;font-weight:600}
+.lej{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}.lej .num{font-size:30px}
+#hcan{cursor:crosshair;touch-action:pan-y}
+.jel{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-top:10px}.jel span{display:flex;gap:6px;align-items:center}
+@media(min-width:960px){.tk{grid-template-columns:minmax(0,1fr) 270px;align-items:end}}
+details{margin-top:16px}summary{cursor:pointer;color:var(--ink2);font-weight:600;padding:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}th{color:var(--ink3);font-weight:600}
+</style>
+<section class="band" id="terkep"><div class="in">
+ <p class="mi">Szennyvíz, 22 mérőpont, a lakosság több mint 40 százaléka</p>
+ <h2>Hol mennyi vírus úszik?</h2>
+ <p class="lead" id="tlead"></p>
+ <div class="sor lay" id="reteg" role="group" aria-label="Vírus választása" style="margin-top:16px"></div>
+ <div class="tk"><canvas id="tcan" role="img" aria-label="Magyarország térképe a szennyvízmérő pontokkal. Az adatok táblázatban is elérhetők lejjebb."></canvas>
+  <div class="adatlap" id="lap" aria-live="polite"></div></div>
+ <div id="evblokk">
+  <h3 style="margin-top:34px">Egy év 22 helyen</h3>
+  <p class="lead" data-t="ev"></p>
+  <div class="lej"><button id="lejatsz">Lejátszás</button><div><span class="num" id="hetfelirat"></span></div></div>
+  <input type="range" id="hetcs" min="0" max="51" value="51" aria-label="Hét kiválasztása">
+  <canvas id="hcan" role="img" aria-label="Hőtérkép: a koronavírus heti szintje 22 mérőponton, 52 héten át"></canvas>
+  <div class="jel" id="jel"></div>
+ </div>
+ <details><summary>A legutóbbi hét táblázatban</summary><div style="overflow-x:auto"><table id="ttab"></table></div></details>
+</div></section>
+
+<style>
+.vk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:22px}
+.vk article{background:var(--card);padding:0 16px 18px}.vk canvas{height:170px;width:calc(100% + 32px);margin-inline:-16px}.vk .num{font-size:52px}
+.vk h3{font-size:28px}.vk p{font-size:15.500px;color:var(--ink2);line-height:1.45}
+@media(max-width:900px){.vk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4.5vw,16px));padding-inline:max(4.5vw,16px);scroll-padding-inline:max(4.5vw,16px)}.vk article{flex:0 0 min(76vw,300px);scroll-snap-align:start}}
+</style>
+<section class="band b2" id="virusok"><div class="in">
+ <p class="mi">Négy légúti vírus a legutóbbi héten</p>
+ <h2>Melyik kering most?</h2>
+ <div class="vk" id="vk" tabindex="0" aria-label="A négy vírus kártyái"></div>
+ <h3 style="margin-top:42px" data-t="versenycim"></h3>
+ <p class="lead" data-t="verseny"></p>
+ <canvas id="pcan" style="margin-top:12px" role="img" aria-label="Koronavírus és influenza aránya a háziorvosi mintákban, hetente"></canvas>
+</div></section>
+
+<style>
+.ke{display:grid;gap:26px 44px;margin-top:22px;align-items:start}@media(min-width:860px){.ke{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+.kik{display:grid;gap:16px}.kik>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center}.kik canvas{width:64px;grid-row:1/4;align-self:start}
+.kik b{font:900 25px/1 var(--disp)}.kik p{margin:0;font-size:15px;color:var(--ink2);line-height:1.35}
+.sav{display:grid;grid-template-columns:96px minmax(0,1fr) 46px;gap:4px 10px;align-items:center;font-size:14px;color:var(--ink2)}.sav i{display:block;height:9px;border-radius:0 3px 3px 0;background:var(--c);min-width:2px}.sav b{font:700 17px/1 var(--disp);color:var(--ink);text-align:right}
+</style>
+<section class="band" id="egyik"><div class="in">
+ <p class="mi">Minden légúti vírus, amit a labor keres</p>
+ <h2>És ha egyik sem az?</h2>
+ <p class="lead" data-t="egyik"></p>
+ <div class="ke">
+  <div><canvas id="mcan" role="img" aria-label="Száz mintahely: mennyiben találtak koronavírust, influenzát, más vírust, és mennyiben semmit"></canvas><div class="jel" id="mjel"></div></div>
+  <div><p class="lead" style="margin:0 0 18px" data-t="egyikde"></p><div class="kik" id="kik"></div></div>
+ </div>
+ <p class="apro">A magyar és a német arány nem ugyanazt méri: eltér a minták köre, a vizsgált vírusok listája és a hét. Egy mintában több vírus is lehet. Ezekre a vírusokra a hazai szennyvízjelentésben nincs külön mérés.</p>
+</div></section>
+
+<style>
+#sccan{cursor:pointer;margin-top:14px;touch-action:pan-y}
+.orsz{margin-top:18px;display:grid;gap:3px}.orsz>div{display:grid;grid-template-columns:112px minmax(0,1fr) 62px;gap:2px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.orsz .s{position:relative;height:16px;background:rgba(255,255,255,.06);border-radius:0 4px 4px 0}.orsz .s i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:0 4px 4px 0}.orsz .s u{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #fff}
+.orsz b{font:900 25px/1 var(--disp);text-align:right}.orsz span{font-weight:600}.orsz small{grid-column:2/4;font-size:13.5px;color:var(--ink3)}.orsz .mi1 span{color:#fff;text-decoration:underline;text-underline-offset:4px}
+</style>
+<section class="band b2" id="szomszed"><div class="in">
+ <p class="mi">A háziorvosi minták hány százalékában van ott a vírus</p>
+ <h2>Mi a helyzet a szomszédban?</h2>
+ <p class="lead" data-t="szomszed"></p>
+ <div class="sor lay" id="szr" role="group" aria-label="Vírus választása" style="margin-top:16px"><button data-k="cov" aria-pressed="true"><i style="--c:var(--cov)"></i>Koronavírus</button><button data-k="inf" aria-pressed="false"><i style="--c:var(--infa)"></i>Influenza</button></div>
+ <canvas id="sccan" role="img" aria-label="Magyarország és a szomszédos országok térképe a kiválasztott vírus arányával. Az adatok a térkép alatti listában is szerepelnek."></canvas>
+ <div class="orsz" id="orsz"></div>
+ <p class="apro" id="szap"></p>
+</div></section>
+
+<style>
+#cso{padding-inline:0}#cso .in{padding-inline:max(4.5vw,16px)}#ccan{margin-top:20px}
+.olv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.olv div{border-top:3px solid var(--c);padding-top:7px;font-size:14px;color:var(--ink2);line-height:1.3}.olv b{display:block;font:900 clamp(24px,3vw,32px)/1.05 var(--disp);color:var(--ink)}
+@media(max-width:700px){.olv{grid-template-columns:1fr 1fr}}
+#gcan{touch-action:pan-y;cursor:ew-resize}
+.lepes{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.lepes li{font-size:15px;color:var(--ink2);line-height:1.4}.lepes svg{width:62px;height:62px;display:block;margin-bottom:8px;overflow:visible}.lepes b{display:block;color:var(--ink);font:900 24px/1.05 var(--disp);margin-bottom:3px}
+@media(max-width:800px){.lepes{grid-template-columns:1fr}.lepes li{display:grid;grid-template-columns:62px 1fr;gap:0 16px;align-items:center}.lepes svg{grid-row:1/3;margin:0}.lepes b{align-self:end}.lepes span{align-self:start}}
+.fo{animation:folyik 1.6s linear infinite}@keyframes folyik{to{stroke-dashoffset:-16}}.vil{animation:vil 1.8s ease-in-out infinite alternate}.vil:nth-of-type(2n){animation-delay:.7s}.vil:nth-of-type(3n){animation-delay:1.2s}@keyframes vil{to{opacity:.25}}
+</style>
+<section class="band b3" id="cso"><div class="in">
+ <p class="mi">Országos, lakosságarányosan súlyozott átlag, 2025 márciusától</p>
+ <h2>Mennyi van belőle a csatornában?</h2>
+ <p class="lead" data-t="cso"></p></div>
+ <canvas id="ccan" role="img" aria-label="Csatornacső metszete, benne a kiválasztott héten jellemző vírusmennyiséggel"></canvas>
+ <div class="in">
+ <div class="sor" style="margin-top:12px;justify-content:space-between"><span class="num" id="ghet" style="font-size:32px"></span><button id="gjatsz">Lejátszás</button></div>
+ <canvas id="gcan" style="margin-top:6px" role="img" aria-label="A négy vírus szennyvízbeli mennyiségének görbéje 93 héten át, logaritmikus skálán"></canvas>
+ <input type="range" id="ghetcs" min="0" max="92" value="92" aria-label="Hét kiválasztása a görbén">
+ <div class="olv" id="olv"></div>
+ <p class="apro">Az értékek az ONI simított görbéiről leolvasott közelítések. A skála logaritmikus: egyforma emelkedés tízszer annyi vírust jelent, a csőben úszó vírusok száma is ezt követi. Az influenza ábráin csak a 10 000-es vonal van számozva, ezért ott nincs pontos érték.</p>
+ <h3 style="margin-top:40px">A lehúzástól a térképig</h3>
+ <ol class="lepes">
+  <li><svg viewBox="0 0 62 62" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M12 6h14v20H12zM12 26h36c0 12-8 18-16 19v11H18V44c-4-3-6-9-6-18z"/><path class="fo" d="M20 32h22" stroke="#8fb7a8" stroke-dasharray="6 10"/></svg><b>Lehúzod</b><span>Sok fertőzött üríti a vírus örökítőanyagát, akkor is, ha nem ment orvoshoz.</span></li>
+  <li><svg viewBox="0 0 62 62" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M4 20h54M4 44h54"/><path class="fo" d="M4 28h54M4 36h54" stroke="#8fb7a8" stroke-dasharray="6 10"/><path d="M40 10v26" stroke="#ea5f92"/><path d="M36 36h8v8h-8z" fill="#ea5f92" stroke="none"/></svg><b>Mintát vesznek</b><span>A tisztítótelepre érkező nyers szennyvízből, hetente, 22 mérőponton.</span></li>
+  <li><svg viewBox="0 0 62 62" fill="none" stroke="#f8eef4" stroke-width="3"><circle cx="31" cy="33" r="23"/><path d="M31 33V18M31 33l10 6M24 4h14"/></svg><b>48 órán belül labor</b><span>A kormányhivatalok viszik az országos intézetbe, ahol két napon belül elkezdik a vizsgálatot.</span></li>
+  <li><svg viewBox="0 0 62 62" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M8 6h46L36 32v22l-10 4V32z"/><path d="M18 20h26" stroke-dasharray="3 4"/><circle class="vil" cx="24" cy="13" r="2.500" fill="#ea5f92" stroke="none"/><circle class="vil" cx="35" cy="12" r="2.500" fill="#3f97e0" stroke="none"/></svg><b>Besűrítik</b><span>Kiszedik a szilárd részt, a vírusszemcséket ultraszűréssel töményítik.</span></li>
+  <li><svg viewBox="0 0 62 62" fill="#ea5f92" id="pcr"></svg><b>Megszámolják</b><span>A digitális PCR sok ezer apró cseppre osztja a mintát, és megnézi, melyik villan fel.</span></li>
+ </ol>
+</div></section>
+
+<style>
+.nagy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.nagy .num{font-size:clamp(44px,8vw,92px);white-space:nowrap}.nagy span{display:block;color:var(--ink2);font-size:15px;line-height:1.35;margin-top:4px}
+@media(max-width:620px){.nagy{grid-template-columns:1fr 1fr}.nagy div:first-child{grid-column:1/-1}.nagy div:first-child .num{font-size:86px}}
+.osz{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,14px);height:270px;margin-top:14px;align-items:end;border-bottom:2px solid var(--line)}
+.osz>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.osz i{display:block;background:#8d6f9c;border-radius:4px 4px 0 0;position:relative;transform-origin:bottom}.osz i u{position:absolute;left:0;right:0;bottom:0;background:var(--infa);border-top:2px solid var(--bg)}
+.osz>div:nth-child(7) i{background:#d9b8d4}.osz b{position:absolute;top:7px;left:0;right:0;font:900 clamp(20px,2.6vw,28px)/1 var(--disp);text-align:center}.osz>div:nth-child(7) b{color:#2a1636}
+.osz .von{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--ink);display:block}.osz .von span{position:absolute;left:0;bottom:4px;font-size:14px;color:var(--ink);white-space:nowrap}
+.hetf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,14px);text-align:center;font-size:14px;color:var(--ink2);margin-top:6px}
+.van .osz i{animation:no .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes no{from{transform:scaleY(0)}}
+</style>
+<section class="band" id="rendelo"><div class="in">
+ <p class="mi">Légúti figyelőszolgálat, 1290 kijelölt háziorvos és gyermekorvos adataiból becsülve</p>
+ <h2>Hányan ülnek a váróban?</h2>
+ <div class="nagy"><div><div class="num" id="arisz"></div><span id="arif"></span></div><div><div class="num" id="ilisz"></div><span data-t="ili"></span></div><div><div class="num" data-t="harmadikszam"></div><span data-t="harmadik"></span></div></div>
+ <h3 style="margin-top:44px" data-t="rendelocim"></h3>
+ <div class="osz" id="osz"></div><div class="hetf" id="hetf"></div>
+ <div class="jel"><span><i class="pont" style="--c:#8d6f9c;border-radius:2px"></i>minden akut légúti megbetegedés, ezer fő</span><span><i class="pont" style="--c:var(--infa);border-radius:2px"></i>ebből influenzaszerű</span></div>
+ <h3 style="margin-top:46px">Száz emberből ennyien mentek orvoshoz egy hét alatt</h3>
+ <p class="lead" data-t="kor"></p>
+ <canvas id="ecan" style="margin-top:14px" role="img" aria-label="Száz főre jutó orvoshoz fordulók korcsoportonként"></canvas>
+</div></section>
+
+<style>
+#kcan{background:#0f0914;border-radius:6px;margin-top:20px}
+.agy{display:flex;gap:3px;margin-top:10px;height:58px}.agy div{display:flex;align-items:center;padding:0 10px;font:900 30px/1 var(--disp);border-radius:4px;color:#fff}
+.agyf{display:flex;gap:3px;font-size:14px;color:var(--ink2);line-height:1.3;margin-top:6px}.agyf div{padding-right:6px}
+</style>
+<section class="band b2" id="korhaz"><div class="in">
+ <p class="mi">24 kijelölt kórház, súlyos akut légúti fertőzés miatt felvettek</p>
+ <h2>Kiből lesz kórházi eset?</h2>
+ <p class="lead" data-t="korhaz"></p>
+ <canvas id="kcan" role="img" aria-label="Heti kórházi felvételek az utolsó hét hétben"></canvas>
+ <h3 style="margin-top:36px" id="agycim"></h3>
+ <div class="agy" id="agy"></div>
+ <div class="agyf" id="agyf"></div>
+ <p class="lead" data-t="korhaz2"></p>
+ <p class="apro">Ez nem az ország összes kórháza, csak a figyelőszolgálat 24 intézménye. Akinél mindkét vírust kimutatták, az kétszer is szerepelhet, ezért a harmadik szelet alsó becslés.</p>
+</div></section>
+
+<style>
+.fecs{position:relative;margin-top:18px}.fecs input{position:absolute;inset:0;height:100%;opacity:0}.fecs:focus-within{outline:3px solid #fff;outline-offset:4px;border-radius:4px}
+.sim{display:grid;gap:18px;margin-top:18px}#scan{background:var(--card);border-radius:6px}
+@media(min-width:900px){.sim{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}}
+.adag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}.adag .num{font-size:clamp(38px,5vw,60px)}.adag span{display:block;font-size:15px;color:var(--ink2);line-height:1.4;margin-top:4px}@media(max-width:800px){.adag{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band b3" id="oltas"><div class="in">
+ <p class="mi">Átoltottság és nyájimmunitás</p>
+ <h2>Mennyi védelem jut ránk?</h2>
+ <p class="lead">A 60 fölöttieknek csak 14,9 százaléka kérte az ingyenes influenzaoltást a 2024/25-ös szezonban, a mérések kezdete óta a legkevesebb. 2011/12-ben még 29,5 százalék volt. A gyerekkori kanyaróoltás ezzel szemben 98 százalékon áll. Húzd a fecskendőt, és indíts járványt: kiderül, mit számít a különbség.</p>
+ <div class="sor" id="bet" role="group" aria-label="Betegség a szimulációban" style="margin-top:18px"><button data-b="inf" aria-pressed="true">Influenza</button><button data-b="kan" aria-pressed="false">Kanyaró</button></div>
+ <div class="fecs"><canvas id="fcan" aria-hidden="true"></canvas><input type="range" id="lefed" min="0" max="100" step="0.1" value="14.9" aria-label="Átoltottság százalékban"></div>
+ <div class="sor" id="elore" style="margin-top:6px"></div>
+ <div class="sim"><canvas id="scan" role="img" aria-label="Szimuláció: 400 ember, oltottak és oltatlanok, terjedő fertőzés"></canvas>
+  <div><button id="indit" style="background:var(--ink);color:#1d1225;border-color:var(--ink);font-size:17px;padding-inline:20px">Indíts járványt</button>
+   <p aria-live="polite" id="simki" style="font-size:17px"></p><p class="apro" id="simmag"></p></div></div>
+ <h3 style="margin-top:46px">Ami idén a hűtőkben van</h3>
+ <div class="adag"><div><div class="num">650 000</div><span>influenzaadag ment ki a rendelőkbe, igény szerint további 200 ezer kérhető. A 60 fölöttiek nagyjából negyedének elég.</span></div><div><div class="num">100 800</div><span>frissített Covid-adag (XFG-variáns) az egész országra. Körülbelül minden 95. emberre jut egy.</span></div><div><div class="num">508 109</div><span>ingyenes influenzaoltást adtak be 2024/25-ben, 2010/11 óta a legkevesebbet.</span></div><div><div class="num">16,6%</div><span>az egészségügyi dolgozók influenza-átoltottsága 2024/25-ben. A várandósoké 1 százalék alatt volt.</span></div></div>
+ <p class="apro">A 2026/27-es szezonban beadott oltások száma nem szerepel az itt használt forrásokban, ezért az átoltottság a 2024/25-ös adat. Az uniós medián országonként a 60 vagy a 65 fölöttiekre vonatkozik, így az összevetés nagyságrendi.</p>
+</div></section>
+
+<style>
+.tee{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}@media(max-width:800px){.tee{grid-template-columns:1fr}}
+.tee li{display:grid;grid-template-columns:44px 1fr;gap:14px;color:var(--ink2)}.tee b{display:block;color:var(--ink);font:900 25px/1.05 var(--disp);margin-bottom:3px}.tee svg{width:44px;height:44px}
+.f{display:grid;gap:26px 48px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:800px){.f{grid-template-columns:1fr}}.f ul{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.f li{padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+</style>
+<section class="band" id="teendo"><div class="in">
+ <p class="mi">Az Országos Népegészségügyi Intézet ajánlásai</p>
+ <h2>Mit lehet most tenni?</h2>
+ <ul class="tee">
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M5 22 22 7l17 15v17H5z"/><path d="M17 39V27h10v12"/></svg><div><b>Betegen maradj otthon</b>Enyhe tünetekkel is. Idős, krónikus beteg vagy legyengült immunrendszerű rokonhoz most ne menj.</div></li>
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M6 5h32v34H6zM22 5v34M14 14v16M30 14v16"/></svg><div><b>Kórházba, idősotthonba ne</b><span data-t="jarvany"></span></div></li>
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path class="fo" d="M4 15h24c8 0 8-10 1-10M4 24h32M4 33h20c7 0 7 8 1 8" stroke-dasharray="12 4"/></svg><div><b>Szellőztess</b>A zárt téri ünneplés kedvez a vírusnak. Friss levegő, kézmosás, szükség esetén maszk.</div></li>
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="m6 38 8-8m-3-3 6 6 17-17-6-6zM25 7l12 12M31 13l7-7"/></svg><div><b>Az oltás még nem késő</b>Hátravan még a szezon. A teljes védettséghez nagyjából két hét kell. A kétféle oltás egyszerre is kérhető.</div></li>
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M22 38C8 28 5 21 5 15a8 8 0 0 1 17-3 8 8 0 0 1 17 3c0 6-3 13-17 23z"/></svg><div><b>Kinek jár ingyen?</b>Influenza ellen minden 60 éven felülinek, a krónikus betegeknek és a várandósoknak is. Covid ellen bárkinek. Mindkettőt a háziorvosnál kérd.</div></li>
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f0413c" stroke-width="3"><circle cx="22" cy="22" r="17"/><path d="M22 12v13M22 30v3"/></svg><div><b>Mikor hívd a 112-t?</b>Nehézlégzésnél, mellkasi fájdalomnál, zavartságnál ne várj a rendelésre.</div></li>
+ </ul>
+ <p class="lead" style="margin-top:26px">A tünetek alapján az influenza és a Covid sokszor nem különböztethető meg. Ez az oldal helyzetkép, nem diagnózis: ha bizonytalan vagy, a háziorvosod tud segíteni.</p>
+</div></section>
+<footer class="band b2" id="forrasok"><div class="in f">
+ <div><h3>Források</h3><ul id="forr"></ul></div>
+ <div><h3>Amit tudni kell a számokról</h3>
+  <p class="lead">A szennyvíz a terjedést mutatja, nem a betegek számát. A mérés a lakosság több mint 40 százalékát lefedi, a falvakat és a kisvárosokat jórészt nem.</p>
+  <p class="lead" data-t="megjegyzes"></p>
+  <p class="lead">Az országok között csak óvatosan hasonlíts: eltér, kitől és mennyi mintát vesznek. A néhány tucatnyi mintából számolt arány hétről hétre sokat ugrálhat.</p>
+  <p class="lead">Térkép: Natural Earth, közkincs. Az oldal nem használ sütit, és nem gyűjt adatot rólad.</p>
+  <p class="lead">A járványszimuláció szemléltetés, nem előrejelzés.</p>
+  <p class="lead">Ez nem hivatalos oldal, és nincs kapcsolatban az ONI-val. A formáját a <a href="https://holagaz.hu/">holagaz.hu</a> és a <a href="https://holadelej.hu/">holadelej.hu</a> ihlette, azokhoz sincs köze.</p></div>
+</div></footer>
+
+<noscript><p style="padding:20px">Az oldal ábráihoz és számaihoz JavaScript kell. Az eredeti jelentés: <a href="https://nngyk.gov.hu/hu/heti-szennyvizvizsgalati-eredmenyek.html">ONI, heti szennyvízvizsgálat</a>.</p></noscript>
+<script src="terkep.js"></script>
+<script src="adat.js"></script>
+<script src="oldal.js"></script>
+</body>
+</html>
