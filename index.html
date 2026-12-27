@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi fertőz le ma?</title>
@@ -274,7 +274,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
   <p class="lead">A szennyvíz a terjedést mutatja, nem a betegek számát. A mérés a lakosság több mint 40 százalékát lefedi, a falvakat és a kisvárosokat jórészt nem.</p>
   <p class="lead" data-t="megjegyzes"></p>
   <p class="lead">Az országok között csak óvatosan hasonlíts: eltér, kitől és mennyi mintát vesznek. A néhány tucatnyi mintából számolt arány hétről hétre sokat ugrálhat.</p>
-  <p class="lead">Térkép: Natural Earth, közkincs. Az oldal nem használ sütit, és nem gyűjt adatot rólad.</p>
+  <p class="lead">Térkép: Natural Earth, közkincs. <span id="adatv"></span></p>
   <p class="lead">A járványszimuláció szemléltetés, nem előrejelzés.</p>
   <p class="lead">Ez nem hivatalos oldal, és nincs kapcsolatban az ONI-val. A formáját a <a href="https://holagaz.hu/">holagaz.hu</a> és a <a href="https://holadelej.hu/">holadelej.hu</a> ihlette, azokhoz sincs köze.</p></div>
 </div></footer>
@@ -282,6 +282,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 <noscript><p style="padding:20px">Az oldal ábráihoz és számaihoz JavaScript kell. Az eredeti jelentés: <a href="https://nngyk.gov.hu/hu/heti-szennyvizvizsgalati-eredmenyek.html">ONI, heti szennyvízvizsgálat</a>.</p></noscript>
 <script src="terkep.js"></script>
 <script src="adat.js"></script>
+<script src="beallitas.js"></script>
 <script src="oldal.js"></script>
 </body>
 </html>

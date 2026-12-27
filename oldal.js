@@ -197,7 +197,7 @@ gj.c.addEventListener('pointerdown',e=>{gz=true;gv(e)});gj.c.addEventListener('p
 {let s='';for(let i=0;i<36;i++){const be=(i*7)%5<2;s+=`<circle ${be?'class="vil"':'opacity=".28"'} cx="${6+i%6*10}" cy="${6+(i/6|0)*10}" r="3.800" fill="${be?'#ea5f92':'#d3bfd0'}"/>`}$('pcr').innerHTML=s}
 
 // ---- rendelő ----
-const MX=Math.max(...D.ari,D.viszony.ertek)*1.08,U7=D.ari.length-1;$('arisz').textContent=sz(D.ari[U7]);$('arisz').dataset.sz=D.ari[U7];$('ilisz').textContent=sz(D.ili[U7]);$('ilisz').dataset.sz=D.ili[U7];$('arif').textContent=`ember fordult orvoshoz akut légúti tünetekkel ${nevelo(D.het)} ${D.het}. héten, nagyjából minden ${Math.round(9541000/D.ari[U7])}. lakos`;
+const MX=Math.max(...D.ari,D.viszony.ertek)*1.08,U7=D.ari.length-1;$('arisz').textContent=sz(D.ari[U7]);$('arisz').dataset.sz=D.ari[U7];$('ilisz').textContent=sz(D.ili[U7]);$('ilisz').dataset.sz=D.ili[U7];$('arif').textContent=`ember fordult orvoshoz akut légúti tünetekkel ${nevelo(D.hetek[U7])} ${D.hetek[U7]}. héten, nagyjából minden ${Math.round(9541000/D.ari[U7])}. lakos`;
 $('osz').innerHTML=D.ari.map((v,i)=>`<div><i style="height:${v/MX*88}%;animation-delay:${i*70}ms"><u style="height:${D.ili[i]/v*100}%"></u><b>${sz(Math.round(v/1000))}</b></i></div>`).join('')+`<div class="von" style="bottom:${D.viszony.ertek/MX*88}%;height:0;display:block"><span>${D.viszony.felirat}</span></div>`;
 $('hetf').innerHTML=D.hetek.map(h=>`<span>${h}. hét</span>`).join('');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('osz').parentNode.classList.add('van');o.disconnect()}},{threshold:.2}).observe($('osz'));
@@ -244,6 +244,9 @@ $('bet').onclick=e=>{const b=e.target.dataset.b;if(b){bt=b;lef=BT[b].e[0][0];olt
 {const f=$('lefed'),hu=e=>{const b=f.getBoundingClientRect(),l=.13,r=.86;lef=Math.round(clamp(((e.clientX-b.left)/b.width-l)/(r-l),0,1)*100);oltfr()};let g=false;f.addEventListener('pointerdown',e=>{e.preventDefault();f.focus();g=true;f.setPointerCapture(e.pointerId);hu(e)});f.addEventListener('pointermove',e=>{if(g)hu(e)});for(const v of['pointerup','pointercancel'])f.addEventListener(v,()=>g=false);f.style.touchAction='pan-y'}
 
 for(const[u,n,l]of D.forrasok){const li=document.createElement('li'),a=document.createElement('a');a.href=u;a.textContent=n;li.append(a,': '+l);$('forr').append(li)}
+// ---- látogatásszámláló: süti nélkül, csak az éles címen, és csak ha a beallitas.js-ben van kód ----
+{const k=(window.BEALLITAS||{}).goatcounter,el=/(^|\.)mifertozlema\.hu$/.test(location.hostname);$('adatv').textContent=k?'Az oldal nem használ sütit. A látogatások számát a GoatCounter méri, személyes azonosító nélkül.':'Az oldal nem használ sütit, és nem gyűjt adatot rólad.';
+ if(k&&el&&!navigator.webdriver){let r='';try{r=document.referrer?new URL(document.referrer).origin:''}catch(e){}new Image().src=`https://${encodeURIComponent(k)}.goatcounter.com/count?p=${encodeURIComponent(location.pathname)}&t=${encodeURIComponent(document.title)}&r=${encodeURIComponent(r)}&s=${screen.width}&rnd=${Math.random().toString(36).slice(2,8)}`}}
 frissit();gfr();oltfr();requestAnimationFrame(kor);
 document.fonts&&document.fonts.ready.then(()=>{alap=null;jel.forEach(j=>j.kell=true)});
 }

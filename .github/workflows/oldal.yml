@@ -1,0 +1,41 @@
+name: Frissítés és feltöltés
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "37 17 * * *" }]   # naponta 17:37 UTC: van-e új jelentés
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: oldal, cancel-in-progress: false }
+jobs:
+  oldal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: "${{ steps.ki.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        if: github.event_name != 'push'
+        with: { python-version: "3.13" }
+      - name: Új adatok behúzása
+        id: friss
+        if: github.event_name != 'push'
+        run: |
+          pip install --quiet numpy==2.5.3 pillow==13.0.0
+          python eszkoz/frissit.py
+          if git diff --quiet -- adat.js; then echo "uj=nem" >> "$GITHUB_OUTPUT"; exit 0; fi
+          node --check adat.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$(node -e 'global.window={};require("./adat.js");console.log(window.ADAT.ev+". "+window.ADAT.het+". hét")')" -- adat.js
+          git push
+          echo "uj=igen" >> "$GITHUB_OUTPUT"
+      - name: Csomagolás
+        if: steps.friss.outputs.uj != 'nem' || github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir _site
+          cp -r index.html 404.html adat.js beallitas.js oldal.js terkep.js ikon.svg elokep.png robots.txt sitemap.xml betu _site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        if: steps.friss.outputs.uj != 'nem' || github.event_name == 'workflow_dispatch'
+        with: { path: _site }
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+        id: ki
+        if: steps.friss.outputs.uj != 'nem' || github.event_name == 'workflow_dispatch'
