@@ -1,7 +1,7 @@
 name: Frissítés és feltöltés
 on:
   push: { branches: [main] }
-  schedule: [{ cron: "37 17 * * *" }]   # naponta 17:37 UTC: van-e új jelentés
+  schedule: [{ cron: "23 5-21/2 * * *" }]   # napközben kétóránként (télen 6:23-tól 22:23-ig): van-e új jelentés
   workflow_dispatch:
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: oldal, cancel-in-progress: false }
@@ -42,5 +42,6 @@ jobs:
       - name: Jelzés, ha egy forrás elakadt
         if: steps.friss.outputs.hiba == 'igen'
         run: |
-          echo "::error::Az egyik adatforrás hibázott, lásd az Új adatok behúzása lépést."
-          exit 1
+          echo "::warning::Az egyik adatforrás hibázott, lásd az Új adatok behúzása lépést."
+          # e-mail (hibás futás) naponta csak egyszer legyen belőle, a 17:23-as (UTC) futásnál
+          case "$(date -u +%H)" in 17|18) exit 1;; esac

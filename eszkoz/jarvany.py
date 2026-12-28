@@ -5,7 +5,7 @@ Ausztria (AGES) és Szlovénia (NIJZ) norovírus-, rotavírus- és hepatitisz A-
 A PDF-ből kinyert szövegbe a program néha szóközt szúr a szavak közepére, ezért minden keresés
 szóköz nélküli szövegen fut. Egy forrás hibája nem állítja meg a többit: az a rész marad a régi héten."""
 import copy, csv, html, io, json, re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 JARVPUB = "https://jarvpub.nngyk.gov.hu"
 PDF = "https://nngyk.gov.hu/dokumentumok/fertozo_betegsegek_heti_adatai/{ev}/Heti tajekoztato a hazai jarvanyugyi helyzetrol {ev}.{k}{het}. het.pdf"
 AGES = "https://www.ages.at"; AGESL = AGES + "/en/human/disease/ages-radar-for-infectious-diseases"
@@ -152,7 +152,7 @@ def ausztria(a, le):
 
 def kanyaro(a, le):
     regi = a.setdefault("has", {}).get("kanyaro")
-    if regi and (date.today().weekday() or (date.today() - date.fromisoformat(regi["ig"])).days < 55): return False   # havi, 15 MB-os oldal: hétfőnként nézzük
+    if regi and (date.today().weekday() or datetime.now(timezone.utc).hour > 8 or (date.today() - date.fromisoformat(regi["ig"])).days < 55): return False   # havi, 15 MB-os oldal: hétfő reggelente nézzük
     H = le(KANYARO).decode("utf8", "replace"); HO = "January February March April May June July August September October November December".split()
     m = re.search(r"from 1 (\w+) (20\d\d) to (\d+) (\w+) (20\d\d)", H); d = re.search(r'"data":(\[\["Austria","Belgium".*?\]\])', H, re.S)
     if not m or not d: raise Hiba("kanyaró: megváltozott az ECDC oldala")

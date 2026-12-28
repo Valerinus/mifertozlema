@@ -11,7 +11,7 @@ Heti vírushelyzet Magyarországon: szennyvíz, rendelők, kórházak, hasmenés
 | `betu/` | Sofia Sans, SIL Open Font License |
 | `eszkoz/` | Heti leolvasó és letöltő programok |
 | `beallitas.js` | GoatCounter-kód a látogatásméréshez |
-| `.github/workflows/oldal.yml` | Naponta megnézi, van-e új jelentés, frissít és feltölt |
+| `.github/workflows/oldal.yml` | Napközben kétóránként megnézi, van-e új jelentés, frissít és feltölt |
 | `KEZI.md` | Mit tegyél, ha az automatika elakad |
 
 Helyben: `python3 -m http.server`, majd http://localhost:8000

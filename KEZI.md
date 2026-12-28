@@ -1,6 +1,6 @@
 # Ha az automatika elakad
 
-A `.github/workflows/oldal.yml` naponta lefuttatja az `eszkoz/frissit.py` programot. Ha egy forrás hibázik, az ő része a régi héten marad, a többi kikerül. Légúti hibánál a GitHub e-mailt is küld; az Actions fülön ott az ok.
+A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz/frissit.py` programot. Ha egy forrás hibázik, az ő része a régi héten marad, a többi kikerül. Tartós légúti hibánál a GitHub naponta egy e-mailt is küld; az Actions fülön ott az ok.
 
 | Hibaüzenet | Mit jelent | Teendő |
 |---|---|---|
