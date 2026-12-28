@@ -160,8 +160,11 @@ def kanyaro(a, le):
     if len(d) < 15 or any(sum(sz(d[h][i]) for h in range(1, 13)) != sz(d[13][i]) for i in range(len(n))): raise Hiba("kanyaró: nem stimmel a tábla összege")
     ig = f"{m[5]}-{HO.index(m[4]) + 1:02}-{int(m[3]):02}"
     if regi and ig <= regi["ig"]: print("kanyaró: nincs új hónap, a legfrissebb", regi["ig"]); return False
+    at = re.search(r"average of ([\d.]+) cases per million", H); f = lambda x: str(x or "").replace(" ", "").replace("\u00a0", "")
+    rata = next((r for r in d[14:] if at and f(r[n.index("EU/EEA")]) == at[1]), None)
+    if rata is None: raise Hiba("kanyaró: nincs meg az uniós arány")
     db = {k: sz(d[13][n.index(o)]) for k, o in {"HU": "Hungary", "SK": "Slovakia", "SI": "Slovenia", "AT": "Austria", "RO": "Romania", "HR": "Croatia"}.items()}
-    a["has"]["kanyaro"] = {"ig": ig, "db": db, "eu": float(str(d[14][n.index("EU/EEA")]).strip())}; print("kanyaró:", a["has"]["kanyaro"]); return True
+    a["has"]["kanyaro"] = {"ig": ig, "db": db, "eu": float(at[1])}; print("kanyaró:", a["has"]["kanyaro"]); return True
 
 # ---------- mondatok ----------
 NEVEK = {"vari": "bárányhimlő", "rota": "rotavírus", "hepa": "hepatitis A", "hepe": "hepatitis E", "hepb": "hepatitis B", "hepc": "hepatitis C", "menin": "savós agyhártyagyulladás", "enc": "agyvelőgyulladás",
