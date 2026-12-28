@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Nem légúti vírusok: az ONI heti fertőzőbeteg-jelentése (PDF), a tömeges hasmenésjárványok,
-valamint Ausztria (AGES) és Szlovénia (NIJZ) norovírus-, rotavírus- és hepatitisz A-adatai.
+Ausztria (AGES) és Szlovénia (NIJZ) norovírus-, rotavírus- és hepatitisz A-adatai, meg az ECDC kanyarótáblája.
 
 A PDF-ből kinyert szövegbe a program néha szóközt szúr a szavak közepére, ezért minden keresés
 szóköz nélküli szövegen fut. Egy forrás hibája nem állítja meg a többit: az a rész marad a régi héten."""
-import csv, html, io, re
+import copy, csv, html, io, json, re
 from datetime import date, timedelta
 JARVPUB = "https://jarvpub.nngyk.gov.hu"
 PDF = "https://nngyk.gov.hu/dokumentumok/fertozo_betegsegek_heti_adatai/{ev}/Heti tajekoztato a hazai jarvanyugyi helyzetrol {ev}.{k}{het}. het.pdf"
 AGES = "https://www.ages.at"; AGESL = AGES + "/en/human/disease/ages-radar-for-infectious-diseases"
 NIJZ = "https://nijz.si/nalezljive-bolezni/tedensko-spremljanje-virusnih-crevesnih-bolezni/"
+KANYARO = "https://measles-rubella-monthly.ecdc.europa.eu/"
 HETSZAM = 15
 class Hiba(Exception): pass
 hetfo = lambda ev, het: date.fromisocalendar(ev, het, 1)
@@ -148,3 +149,50 @@ def ausztria(a, le):
     regi = a.setdefault("has", {}).get("AT")
     if regi and (uj["ev"], uj["ho"]) <= (regi["ev"], regi["ho"]): print("Ausztria: nincs új hónap, a legfrissebb", regi["ev"], regi["ho"]); return False
     a["has"]["AT"] = uj; print("Ausztria:", uj); return True
+
+def kanyaro(a, le):
+    regi = a.setdefault("has", {}).get("kanyaro")
+    if regi and (date.today().weekday() or (date.today() - date.fromisoformat(regi["ig"])).days < 55): return False   # havi, 15 MB-os oldal: hétfőnként nézzük
+    H = le(KANYARO).decode("utf8", "replace"); HO = "January February March April May June July August September October November December".split()
+    m = re.search(r"from 1 (\w+) (20\d\d) to (\d+) (\w+) (20\d\d)", H); d = re.search(r'"data":(\[\["Austria","Belgium".*?\]\])', H, re.S)
+    if not m or not d: raise Hiba("kanyaró: megváltozott az ECDC oldala")
+    d = json.loads(d[1]); sz = lambda x: int(re.sub(r"\D", "", str(x or 0)) or 0); n = d[0]
+    if len(d) < 15 or any(sum(sz(d[h][i]) for h in range(1, 13)) != sz(d[13][i]) for i in range(len(n))): raise Hiba("kanyaró: nem stimmel a tábla összege")
+    ig = f"{m[5]}-{HO.index(m[4]) + 1:02}-{int(m[3]):02}"
+    if regi and ig <= regi["ig"]: print("kanyaró: nincs új hónap, a legfrissebb", regi["ig"]); return False
+    db = {k: sz(d[13][n.index(o)]) for k, o in {"HU": "Hungary", "SK": "Slovakia", "SI": "Slovenia", "AT": "Austria", "RO": "Romania", "HR": "Croatia"}.items()}
+    a["has"]["kanyaro"] = {"ig": ig, "db": db, "eu": float(str(d[14][n.index("EU/EEA")]).strip())}; print("kanyaró:", a["has"]["kanyaro"]); return True
+
+# ---------- mondatok ----------
+NEVEK = {"vari": "bárányhimlő", "rota": "rotavírus", "hepa": "hepatitis A", "hepe": "hepatitis E", "hepb": "hepatitis B", "hepc": "hepatitis C", "menin": "savós agyhártyagyulladás", "enc": "agyvelőgyulladás",
+         "morb": "kanyaró", "rub": "rubeola", "mumpsz": "mumpsz", "hanta": "hantavírus", "vhl": "behurcolt vérzéses láz"}
+def mondatok(a):
+    j, s = a["jelent"], a["szoveg"]; J = j["jarvany"]; het = j["hetek"][-1][1]; nev = "az" if het == 1 or str(het)[0] == "5" else "a"; ez = lambda n: f"{n:,}".replace(",", "\u00a0") if n > 9999 else str(n)
+    kal, bak = sum(x["k"] == "kalici" for x in J), sum(x["k"] == "bakt" for x in J); H = [tuple(x) for x in j["hetek"]]; volt = [H.index((x["ev"], x["het"])) for x in J]; csend = len(H) - 1 - max(volt) if volt else len(H)
+    uj = sum(i == len(H) - 1 for i in volt); T = f"Az elmúlt {len(H)} hétben {len(J)} tömeges hányós-hasmenéses járványt jelentettek, összesen {ez(sum(x['b'] for x in J))} beteggel. " if J else f"Az elmúlt {len(H)} hétben egyetlen tömeges hányós-hasmenéses járványt sem jelentettek. "
+    if kal: T += f"Közülük {kal} mögött kalicivírust talált a labor. "
+    if J: T += f"A legfrissebb, {het}. heti jelentésben {uj} új járvány van." if uj else "Az utolsó jelentésben nincs új." if csend == 1 else f"Az utolsó {csend} jelentésben nincs új."
+    s["has"] = T.strip(); L = j["lista"]; r = sorted(((L[k]["sor"][-1] or 0, k) for k in L), reverse=True)
+    T = f"A jelentendő vírusbetegségek közül {nev} {het}. héten {NEVEK[r[0][1]]} ({r[0][0]} eset) és {NEVEK[r[1][1]]} ({r[1][0]} eset) volt a legtöbb. "
+    q = [(v["sor"][-1] / v["med"], k) for k, v in L.items() if v["med"] and (v["sor"][-1] or 0) >= 10]
+    if q and max(q)[0] >= 2: k = max(q)[1]; T += f"A leginkább {'a' if NEVEK[k][0] not in 'aáeéiíoóöőuúüű' else 'az'} {NEVEK[k]} lóg ki: a szokásos {L[k]['med']} helyett {L[k]['sor'][-1]} új esetet jelentettek."
+    s["tobbi"] = T.strip()
+
+def frissit(a, le):
+    """Mindegyik forrás külön: ha az egyik hibázik, annak a része marad a régi, a többi megy tovább."""
+    volt = False
+    for f in (hazai, szlovenia, ausztria, kanyaro):
+        regi = {k: copy.deepcopy(a.get(k)) for k in ("jelent", "has")}
+        try: volt |= bool(f(a, le))
+        except Exception as x:
+            for k, v in regi.items():
+                if v is None: a.pop(k, None)
+                else: a[k] = v
+            print(f"::warning::{f.__name__}: {x!r}. Ez a rész a régi héten maradt.")
+    sk = a.get("has", {}).get("SK")   # kézi adat, nincs gépi forrása: tíz hét után lejár
+    if sk and (date.today() - date.fromisoformat(sk["hepa"]["ig"])).days > 70: del a["has"]["SK"]; a["forrasok"] = [f for f in a["forrasok"] if f[0] != sk["hepa"]["url"]]; volt = True
+    if volt and a.get("jelent"):
+        mondatok(a)
+        for f in a["forrasok"]:
+            if "ages.at" in f[0]: f[0] = a["has"]["AT"]["url"]
+    return volt
