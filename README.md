@@ -1,6 +1,6 @@
 # Mi fertőz le ma?
 
-Heti légúti járványhelyzet Magyarországon: szennyvíz, rendelők, kórházak, szomszédok, oltás. Statikus oldal, süti nélkül. Magát frissíti. Élőben: https://mifertozlema.hu
+Heti vírushelyzet Magyarországon: szennyvíz, rendelők, kórházak, hasmenésjárványok, jelentendő vírusbetegségek, szomszédok, oltás. Statikus oldal, süti nélkül. Magát frissíti. Élőben: https://mifertozlema.hu
 
 | Fájl | Mire való |
 |---|---|
@@ -16,4 +16,4 @@ Heti légúti járványhelyzet Magyarországon: szennyvíz, rendelők, kórháza
 
 Helyben: `python3 -m http.server`, majd http://localhost:8000
 
-Nem hivatalos oldal. Adatforrások: ONI (korábban NNGYK), ECDC ERVISS, WHO FluNet, Robert Koch Intézet.
+Nem hivatalos oldal. Adatforrások: ONI (korábban NNGYK), ECDC, WHO FluNet, AGES (Ausztria), NIJZ (Szlovénia), Robert Koch Intézet.

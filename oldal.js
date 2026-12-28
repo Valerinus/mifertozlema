@@ -4,6 +4,7 @@ const all=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const INK='#f8eef4',INK2='#d3bfd0',INK3='#aa93aa',LINE='#4a3357';
 const DISP='"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif',BODY='"Sofia Sans",system-ui,sans-serif';
 const V={cov:{n:'Koronavírus',c:'#ea5f92'},infa:{n:'Influenza A',c:'#3f97e0'},infb:{n:'Influenza B',c:'#b9862c'},rsv:{n:'RSV',c:'#19a08c'}};
+const W={kalici:{n:'Norovírus',c:'#8fae33'},rota:{n:'Rotavírus',c:'#e07b54'},hepa:{n:'Hepatitis A',c:'#c9b23c'},morb:{n:'Kanyaró',c:'#e2636f'}};
 const VK=Object.keys(V),SZ=['','#4c9f70','#e6cf4d','#f0913a','#f0413c'],SN=['','alacsony','mérsékelt','emelkedett','magas'];
 const sz=n=>n.toLocaleString('hu-HU'),tz=n=>n.toLocaleString('hu-HU',{maximumFractionDigits:1});
 const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))},${a})`,TAU=Math.PI*2;
@@ -32,7 +33,7 @@ function kor(t){const dt=Math.min(.05,(t-elozo)/1000);elozo=t;
 // ---- vírusrajz ----
 const sp={};
 function virus(k,m){const id=k+m;if(sp[id])return sp[id];
-  const c=document.createElement('canvas'),n=c.width=c.height=Math.ceil(m*2),x=c.getContext('2d'),r=n*.29,col=V[k]?V[k].c:'#c9a3d6',bal=k;if(k==='hcov')k='cov';x.translate(n/2,n/2);x.lineCap='round';
+  const c=document.createElement('canvas'),n=c.width=c.height=Math.ceil(m*2),x=c.getContext('2d'),r=n*.29,col=(V[k]||W[k]||{c:'#c9a3d6'}).c;k={hcov:'cov',hepa:'rhino',morb:'piv'}[k]||k;x.translate(n/2,n/2);x.lineCap='round';
   const gomb=(a,b)=>{const g=x.createRadialGradient(-a*.35,-b*.4,a*.1,0,0,a*1.15);g.addColorStop(0,'#fff');g.addColorStop(.25,rgba(col,1));g.addColorStop(1,'#1d1225');x.fillStyle=col;x.beginPath();x.ellipse(0,0,a,b,0,0,TAU);x.fill();x.globalAlpha=.62;x.fillStyle=g;x.fill();x.globalAlpha=1};
   x.strokeStyle=col;x.fillStyle=col;
   if(k==='rsv'){const L=n*.4,h=n*.15;x.rotate(-.5);x.lineWidth=n*.02;for(let i=-9;i<=9;i++)for(const s of[-1,1]){const px=i/9*L*.92,py=s*h*Math.sqrt(1-(i/11)**2);x.beginPath();x.moveTo(px,py);x.lineTo(px*1.04,py+s*n*.055);x.stroke();x.beginPath();x.arc(px*1.04,py+s*n*.06,n*.014,0,TAU);x.fill()}gomb(L,h)}
@@ -41,6 +42,8 @@ function virus(k,m){const id=k+m;if(sp[id])return sp[id];
     const m3=S.map(q=>[q[0]*.52,q[1]*.52]);x.beginPath();[0,2,4].forEach((i,j)=>x[j?'lineTo':'moveTo'](m3[i][0],m3[i][1]));x.closePath();x.stroke();[0,2,4].forEach(i=>{for(const j of[i,(i+1)%6,(i+5)%6]){x.beginPath();x.moveTo(m3[i][0],m3[i][1]);x.lineTo(S[j][0],S[j][1]);x.stroke()}})}
   else if(k==='piv'||k==='hmpv'){const p=k==='piv',f=a=>r*(p?1.08+.13*Math.sin(a*3+.6)+.08*Math.sin(a*5):1.02+.03*Math.sin(a*4));x.lineWidth=n*.02;const M=p?30:22;for(let i=0;i<M;i++){const a=i/M*TAU,q=f(a),h=n*(p?.05:.075);x.beginPath();x.moveTo(Math.cos(a)*q,Math.sin(a)*q);x.lineTo(Math.cos(a)*(q+h),Math.sin(a)*(q+h));x.stroke();if(!p){x.beginPath();x.arc(Math.cos(a)*(q+h),Math.sin(a)*(q+h),n*.018,0,TAU);x.fill()}}
     x.beginPath();for(let i=0;i<=60;i++){const a=i/60*TAU;x[i?'lineTo':'moveTo'](Math.cos(a)*f(a),Math.sin(a)*f(a))}const g=x.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r*1.3);g.addColorStop(0,'#fff');g.addColorStop(.3,col);g.addColorStop(1,'#5d3a70');x.fillStyle=g;x.fill()}
+  else if(k==='rota'){const R=n*.36;x.lineWidth=n*.035;x.beginPath();x.arc(0,0,R,0,TAU);x.stroke();x.lineWidth=n*.03;for(let i=0;i<14;i++){const a=i/14*TAU;x.beginPath();x.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7);x.lineTo(Math.cos(a)*R,Math.sin(a)*R);x.stroke();x.beginPath();x.arc(Math.cos(a)*(R+n*.035),Math.sin(a)*(R+n*.035),n*.016,0,TAU);x.fill()}gomb(r*.78,r*.78)}
+  else if(k==='kalici'){gomb(r*1.08,r*1.08);const p=[[0,0],...[...Array(6)].map((_,i)=>[Math.cos(i/6*TAU+.3)*r*.62,Math.sin(i/6*TAU+.3)*r*.62])];for(const[a,b]of p){x.fillStyle=rgba('#1d1225',.55);x.beginPath();x.arc(a,b,r*.23,0,TAU);x.fill();x.strokeStyle=rgba('#ffffff',.5);x.lineWidth=n*.012;x.beginPath();x.arc(a,b,r*.23,.5,2.7);x.stroke()}x.strokeStyle=col;x.lineWidth=n*.05;for(let i=0;i<12;i++){const a=i/12*TAU;x.beginPath();x.moveTo(Math.cos(a)*r*1.05,Math.sin(a)*r*1.05);x.lineTo(Math.cos(a)*r*1.2,Math.sin(a)*r*1.2);x.stroke()}}
   else{const N=k==='cov'?15:k==='infa'?26:20,b=k==='infb'?r*.84:r;
     for(let i=0;i<N;i++){const a=i/N*TAU,ux=Math.cos(a),uy=Math.sin(a),x0=ux*r*.95,y0=uy*b*.95,h=k==='cov'?n*.13:n*.095;
       x.lineWidth=n*(k==='cov'?.022:.024);x.beginPath();x.moveTo(x0,y0);x.lineTo(x0+ux*h,y0+uy*h);x.stroke();
@@ -157,18 +160,71 @@ pj.c.addEventListener('pointermove',e=>{const b=pj.c.getBoundingClientRect(),r=p
  const mx=Math.max(...KK.map(q=>g[q[0]]));$('kik').innerHTML=KK.map(([k,n,l])=>`<div><canvas id="k_${k}" aria-hidden="true"></canvas><b>${n}</b><p>${l}</p><div><div class="sav" style="--c:#f8eef4"><span>nálunk</span><i style="width:${sza(h[k])/mx*100}%"></i><b>${tz(Math.round(sza(h[k])*10)/10)}%</b></div><div class="sav" style="--c:#c9a3d6"><span>Németország</span><i style="width:${g[k]/mx*100}%"></i><b>${g[k]}%</b></div></div></div>`).join('');
  KK.forEach(([k],n)=>jelenet('k_'+k,()=>64,(x,w,H,t)=>uszo(x,k,w/2,H/2+Math.sin(t+n)*2,62,t*.25*(n%2?1:-1))))}
 
+// ---- hasmenésjárványok ----
+if(D.jelent){const J=D.jelent,H=J.hetek,U2=H.length-1,mk=T.mk,GY=J.jarvany.map((q,i)=>({...q,i:H.findIndex(h=>h[0]===q.ev&&h[1]===q.het),s:0,x:0,y:0,r:0,f:i*1.7})).filter(q=>q.i>=0&&mk[q.m]);
+ const TI={kalici:{n:'kalicivírust talált a labor',c:W.kalici.c},rota:{n:'rotavírust talált a labor',c:W.rota.c},adeno:{n:'adenovírust talált a labor',c:'#c9a3d6'},bakt:{n:'baktérium, nem vírus',c:'#e07b54'},'':{n:'ismeretlen, vagy még vizsgálták',c:'#a58bb5'}};
+ let hi=U2,v=GY.filter(q=>q.k==='kalici').sort((a,b)=>b.i-a.i||b.b-a.b)[0]||GY[GY.length-1],ido2=0,alap2=null;const hn=i=>`${H[i][1]}. hét`;
+ $('jcs').max=U2;$('jcs').value=U2;$('jido').textContent=`a ${hn(0).replace('hét','héttől')} ${nevelo(H[U2][1])} ${hn(U2).replace('hét','hétig')}`;
+ const j=jelenet('jcan',w=>T.h*w/1000,(x,w,h,t,dt)=>{if(!alap2)rajz2(w,h);x.drawImage(alap2,0,0,w,h);
+  for(const q of GY){const cel=q.i<=hi?1:0;q.s=all?cel:q.s+(cel-q.s)*Math.min(1,dt*6);if(q.s<.02)continue;const c=TI[q.k].c,r=q.r*q.s,friss=hi-q.i<4;
+   if(q.s<.97&&cel){x.fillStyle=c;x.globalAlpha=1-q.s;for(let i=0;i<9;i++){const a=i/9*TAU+q.f,z=q.r*(.5+q.s*1.2);x.beginPath();x.arc(q.x+Math.cos(a)*z,q.y+Math.sin(a)*z,2.2,0,TAU);x.fill()}x.globalAlpha=1}
+   if(q.i===hi){const f=(t*.5+q.f)%1;x.strokeStyle=rgba(c,(1-f)*.8);x.lineWidth=1.8;x.beginPath();x.arc(q.x,q.y,r*(1+f*.6),0,TAU);x.stroke()}
+   x.fillStyle='#1d1225';x.beginPath();x.arc(q.x,q.y,r,0,TAU);x.fill();x.fillStyle=rgba(c,friss?.42:.24);x.fill();x.lineWidth=q===v?3:1.8;x.strokeStyle=q===v?'#fff':c;x.setLineDash(q.k?[]:[4,4]);x.stroke();x.setLineDash([]);
+   const n=q.k?Math.min(9,3+Math.round(q.b/40)):0,m=clamp(r*.42,7,15);for(let i=0;i<n;i++){const a=i/n*TAU+t*(.35+(q.i%3)*.08),z=r*.72,px=q.x+Math.cos(a)*z,py=q.y+Math.sin(a)*z;if(q.k==='bakt'){x.save();x.translate(px,py);x.rotate(a*2+t);x.fillStyle=c;x.beginPath();x.roundRect(-m*.45,-m*.18,m*.9,m*.36,m*.18);x.fill();x.restore()}else uszo(x,q.k,px,py,m,t*.6+i)}
+   if(r>8.4){const F=clamp(r*.86,12.5,32);x.font=`900 ${F}px ${DISP}`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='rgba(23,14,30,.85)';x.strokeText(q.b,q.x,q.y+1);x.fillStyle='#fff';x.fillText(q.b,q.x,q.y+1);x.textAlign='left'}}});
+ j.uj=()=>{alap2=null};
+ function rajz2(w,h){const s=w/1000,sm=w<640;alap2=document.createElement('canvas');alap2.width=w*j.d;alap2.height=h*j.d;const x=alap2.getContext('2d');x.scale(j.d,j.d);x.lineJoin='round';
+  vonal(x,T.hatar,s,0,1);x.fillStyle='#4a1d3d';x.fill();x.strokeStyle='#6d3a5c';x.lineWidth=.8;for(const m of T.megye){vonal(x,m,s,0,1);x.stroke()}x.fillStyle='#4f7a80';for(const q of T.to){vonal(x,q,s,0,1);x.fill()}x.strokeStyle='#4f7a80';for(const f of T.folyo)if(f[0]!=='kis'){x.lineWidth=sm?1.4:2.2;vonal(x,f[1],s,0);x.stroke()}
+  x.strokeStyle='#d3a5bd';x.lineWidth=sm?1.2:1.8;vonal(x,T.hatar,s,0,1);x.stroke();
+  for(const q of GY){[q.x,q.y]=mk[q.m].map(z=>z*s);q.x+=Math.cos(q.f)*3;q.y+=Math.sin(q.f)*3;q.r=Math.max(sm?9:14,Math.sqrt(q.b)*(sm?1.42:2.5*Math.min(1,s*1.15)))}
+  for(let n=0;n<260;n++){for(const a of GY)for(const b of GY){if(a===b)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=a.r+b.r+3-d;if(o>0){a.x-=dx/d*o*.25;a.y-=dy/d*o*.25;b.x+=dx/d*o*.25;b.y+=dy/d*o*.25}}
+   for(const q of GY){const[a,b]=mk[q.m];q.x=clamp(q.x+(a*s-q.x)*.03,q.r+2,w-q.r-2);q.y=clamp(q.y+(b*s-q.y)*.03,q.r+2,h-q.r-2)}}}
+ const lap2=()=>{if(!v){$('jlap').innerHTML='<p>Ebben az időszakban nem jelentettek tömeges járványt.</p>';return}const q=v;$('jlap').style.setProperty('--sz',TI[q.k].c);$('jlap').innerHTML=`<h3>${q.m}</h3><dl><dt>Hol</dt><dd>${q.h}</dd><dt>Jelentve</dt><dd>${q.ev}. ${hn(q.i)}</dd><dt>Beteg</dt><dd>${sz(q.b)} fő</dd><dt>Érintett</dt><dd>${sz(q.e)} fő</dd><dt>Kórokozó</dt><dd><i class="pont" style="--c:${TI[q.k].c}"></i> ${TI[q.k].n}</dd></dl><p class="apro">Bökj egy másik buborékra.</p>`;j.ujra()};
+ const fr=()=>{const l=GY.filter(q=>q.i<=hi);$('jcs').value=hi;$('jhet').textContent=`${H[hi][0]}. ${hn(hi)}: eddig ${l.length} járvány, ${sz(l.reduce((a,q)=>a+q.b,0))} beteg`;j.ujra()};
+ const al2=()=>{clearInterval(ido2);ido2=0;$('jjatsz').textContent='Lejátszás'};
+ $('jjatsz').onclick=()=>{if(ido2)return al2();if(hi>=U2)hi=-1;$('jjatsz').textContent='Megállít';const lep=()=>{if(hi>=U2)return al2();hi++;fr()};lep();ido2=setInterval(lep,650)};
+ $('jcs').oninput=e=>{al2();hi=+e.target.value;fr()};
+ j.c.addEventListener('click',e=>{const b=j.c.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,l=GY.filter(q=>q.i<=hi).map(q=>[Math.hypot(q.x-px,q.y-py)-q.r,q]).sort((a,b)=>a[0]-b[0])[0];if(l&&l[0]<18){v=l[1];lap2()}});
+ $('jjel').innerHTML=Object.keys(TI).filter(k=>GY.some(q=>q.k===k)).map(k=>`<span><i class="pont" style="--c:${TI[k].c}"></i>${TI[k].n}</span>`).join('')+'<span>a szám a betegeké</span>';
+ $('jtab').innerHTML='<tr><th>Hét</th><th>Megye</th><th>Hol</th><th>Beteg</th><th>Kórokozó</th></tr>'+[...GY].reverse().map(q=>`<tr><td>${hn(q.i)}</td><td>${q.m}</td><td>${q.h}</td><td>${sz(q.b)}</td><td>${q.k?TI[q.k].n:'–'}</td></tr>`).join('');lap2();fr();
+
+ // ---- a többi jelentendő vírus ----
+ const LE={vari:['Bárányhimlő','viszkető, hólyagos kiütés'],rota:['Rotavírus','hányás és hasmenés, főleg kisgyerekeknél'],hepa:['Hepatitis A','fertőző májgyulladás, piszkos kézzel és étellel terjed'],hepe:['Hepatitis E','májgyulladás, jellemzően nem jól átsütött disznó- vagy vadhúsból'],menin:['Savós agyhártyagyulladás','többnyire vírus okozza'],enc:['Agyvelőgyulladás','részben kullancs terjesztette vírus'],mpox:['Mpox','közeli testi érintkezéssel terjed'],
+  morb:['Kanyaró'],rub:['Rubeola'],mumpsz:['Mumpsz'],hepb:['Hepatitis B, heveny'],hepc:['Hepatitis C, heveny'],vhl:['Behurcolt vérzéses láz','jellemzően dengue'],hanta:['Hantavírus']};
+ const X={...J.lista,mpox:{sor:J.mpox}},ut=k=>X[k].sor[U2]||0,ossz=k=>X[k].sor.slice(-4).reduce((a,b)=>a+(b||0),0),nagy=['vari','rota','hepa','hepe','menin','enc','mpox'].sort((a,b)=>ut(b)-ut(a)||ossz(b)-ossz(a));
+ const e0=new Date(Date.UTC(H[U2][0],0,4)),hk=new Date(e0);hk.setUTCDate(e0.getUTCDate()-(e0.getUTCDay()+6)%7+(H[U2][1]-1)*7);const hv=new Date(hk);hv.setUTCDate(hk.getUTCDate()+6);$('tido').textContent=`${hn(U2)}, ${HO[hk.getUTCMonth()]} ${hk.getUTCDate()}. – ${HO[hv.getUTCMonth()]} ${hv.getUTCDate()}.`;
+ $('tob').innerHTML=nagy.map(k=>{const q=X[k],m=Math.max(...q.sor,q.med||0,1);return`<div><div><b>${LE[k][0]}</b><small>${LE[k][1]}</small></div><div class="o" role="img" aria-label="Az utolsó ${H.length} hét: ${q.sor.map(z=>z??'nincs adat').join(', ')}">${q.sor.map(z=>z==null?'<i class="n"></i>':`<i style="height:${z/m*100}%"></i>`).join('')}${q.med>0?`<u style="bottom:${q.med/m*100}%"></u>`:''}</div><div class="e"><div class="num">${sz(ut(k))}</div><small>${q.med!=null?`szokásos: ${sz(q.med)}, idén ${sz(q.ossz)}`:`15 hét alatt ${sz(q.sor.reduce((a,b)=>a+(b||0),0))}`}</small></div></div>`}).join('');
+ $('keves').innerHTML=['hepb','hepc','vhl','mumpsz','morb','rub','hanta'].map(k=>`<div><b>${sz(X[k].ossz)}</b>${LE[k][0]}<small>${LE[k][1]?LE[k][1]+', ':''}tavaly ilyenkorig ${sz(X[k].osszTavaly)}</small></div>`).join('')}
+else for(const i of['has','tobbi'])$(i).hidden=true;
+
 // ---- szomszédok ----
-{const S=window.SZOMSZED,O=D.szomszed.lista;let r='cov',val='HU';const bv={};
+{const S=window.SZOMSZED,O=D.szomszed.lista,C=D.has||{},NE=C.nep||{};let r='cov',val='HU';const bv={};
+ // bejelentett esetek: heti átlag 100 ezer lakosra
+ const HB2=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'],raga=n=>HB2[n-1]+(/[aáoóuú][^eéiíöőüű]*$/.test(HB2[n-1])?'ban':'ben');
+ const hetente=(k,db,nap,info)=>({p:db/(nap/7)/(NE[k]*10),info:`${sz(db)} eset ${info}`});
+ for(const o of O){const k=o.k;
+  if(k==='HU'&&D.jelent){const H=D.jelent.hetek,u=H.length-1;for(const q of['rota','hepa']){const s=D.jelent.lista[q].sor.slice(-4),jo=s.filter(v=>v!=null);if(jo.length)o[q]=hetente(k,jo.reduce((a,b)=>a+b,0),jo.length*7,`a ${H[u-3][1]}–${H[u][1]}. héten`)}o.norohiany='nincs külön szám'}
+  if(k==='AT'&&C.AT){const n=new Date(C.AT.ev,C.AT.ho,0).getDate();for(const[q,f]of[['noro','noro'],['rota','rota'],['hepa','hepa']])o[q]=hetente(k,C.AT[f],n,raga(C.AT.ho))}
+  if(k==='SI'&&C.SI){const c=C.SI.cum,z=c[c.length-1],e=c.find(v=>v[0]===z[0]&&z[1]-v[1]<=5&&v[1]<z[1]);if(e)['noro','rota'].forEach((q,i)=>o[q]=hetente(k,Math.max(0,z[2+i]-e[2+i]),(z[1]-e[1])*7,`a ${e[1]+1}–${z[1]}. héten`))}
+  if(k==='SK'&&C.SK){const h=C.SK.hepa;o.hepa=hetente(k,h.db,h.nap,`egy hét alatt, ${raga(+h.ig.slice(5,7))}`)}
+  if(C.kanyaro&&C.kanyaro.db[k]!=null)o.morb={p:C.kanyaro.db[k]/NE[k],info:`${sz(C.kanyaro.db[k])} eset 12 hónap alatt`}}
+ const RE={cov:{n:'Koronavírus',c:V.cov.c,v:'cov'},inf:{n:'Influenza',c:V.infa.c,v:'infa'},rsv:{n:'RSV',c:V.rsv.c,v:'rsv'},noro:{n:'Norovírus (kalici)',c:W.kalici.c,v:'kalici'},rota:{n:'Rotavírus',c:W.rota.c,v:'rota'},hepa:{n:'Hepatitis A',c:W.hepa.c,v:'hepa'},morb:{n:'Kanyaró',c:W.morb.c,v:'morb'}};
+ for(const k in RE)if(!O.some(o=>o[k]))delete RE[k];
+ const sza=()=>['cov','inf','rsv'].includes(r),euv=()=>sza()?D.szomszed.eu[r]:r==='morb'?C.kanyaro.eu:null,csucs=()=>Math.max(euv()||0,...O.map(o=>o[r]?o[r].p:0),1e-9),ir=v=>sza()?tz(v)+'%':v&&v<1?v.toLocaleString('hu-HU',{maximumSignificantDigits:v<.1?1:2}):tz(v);
+ $('szr').innerHTML=Object.keys(RE).map(k=>`<button data-k="${k}" aria-pressed="${k===r}"><i style="--c:${RE[k].c}"></i>${RE[k].n}</button>`).join('');
  const benne=(p,x,y)=>{let b=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>y)!==(p[j+1]>y)&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])b=!b;return b};
  for(const o of O){const p=S.orszag[o.k].p.reduce((a,b)=>b.length>a.length?b:a),xs=p.filter((_,i)=>i%2<1),ys=p.filter((_,i)=>i%2),q=[],a=Math.max(0,Math.min(...xs)),b=Math.min(1000,Math.max(...xs)),c=Math.max(0,Math.min(...ys)),d=Math.min(S.h,Math.max(...ys)),[lx,ly]=S.orszag[o.k].c;let n=0;while(q.length<16&&n++<3000){const x=a+rnd()*(b-a),y=c+rnd()*(d-c);if(benne(p,x,y)&&!(Math.abs(x-lx)<62&&Math.abs(y-ly)<42)&&q.every(z=>Math.hypot(z[0]-x,z[1]-y)>19))q.push([x,y,rnd()*TAU])}bv[o.k]=q}
- const kc=()=>r==='cov'?V.cov.c:V.infa.c,kk=()=>r==='cov'?'cov':'infa';
+ const kc=()=>RE[r].c,kk=()=>RE[r].v;
  const j=jelenet('sccan',w=>S.h*w/1000+(w<640?0:0),(x,w,H,t)=>{const s=w/1000,sm=w<640;x.fillStyle='#1d0f27';x.fillRect(0,0,w,H);x.lineJoin='round';x.fillStyle='#2b1937';x.strokeStyle='#3f284e';x.lineWidth=1;for(const p of S.hatter){vonal(x,p,s,0,1);x.fill();x.stroke()}
-   for(const o of O){const e=o[r];for(const p of S.orszag[o.k].p){vonal(x,p,s,0,1);x.fillStyle='#2b1937';x.fill();if(e){x.fillStyle=rgba(kc(),.1+.75*Math.min(1,e.p/50));x.fill()}else{x.save();x.clip();x.strokeStyle='#5a4168';x.lineWidth=1;x.beginPath();for(let q=-H;q<w;q+=9){x.moveTo(q,H);x.lineTo(q+H,0)}x.stroke();x.restore()}vonal(x,p,s,0,1);x.strokeStyle='#8d6f9c';x.lineWidth=1;x.stroke()}}
+   for(const o of O){const e=o[r];for(const p of S.orszag[o.k].p){vonal(x,p,s,0,1);x.fillStyle='#2b1937';x.fill();if(e){x.fillStyle=rgba(kc(),.1+.75*Math.min(1,e.p/(sza()?50:csucs())));x.fill()}else{x.save();x.clip();x.strokeStyle='#5a4168';x.lineWidth=1;x.beginPath();for(let q=-H;q<w;q+=9){x.moveTo(q,H);x.lineTo(q+H,0)}x.stroke();x.restore()}vonal(x,p,s,0,1);x.strokeStyle='#8d6f9c';x.lineWidth=1;x.stroke()}}
    for(const k of['HU',val])for(const p of S.orszag[k].p){vonal(x,p,s,0,1);x.strokeStyle='#fff';x.lineWidth=k===val?2.6:1.6;x.stroke()}
-   for(const o of O){const e=o[r];if(!e)continue;bv[o.k].slice(0,Math.round(e.p/4)).forEach(([a,b,f],i)=>uszo(x,kk(),a*s+Math.sin(t*.7+f)*3,b*s+Math.cos(t*.6+f)*3,sm?11:24,t*.4+f))}
-   x.textAlign='center';x.textBaseline='middle';for(const o of O){const e=o[r],[a,b]=(sm&&{SI:[150,302],HR:[372,356]}[o.k])||S.orszag[o.k].c,F=sm?20:38,G=sm?12.500:16;x.lineWidth=4;x.strokeStyle='rgba(23,14,30,.88)';x.font=`900 ${F}px ${DISP}`;const n=e?Math.round(e.p)+'%':'nincs adat';if(!e)x.font=`600 ${G}px ${BODY}`;x.strokeText(n,a*s,b*s-(sm?4:6));x.fillStyle='#fff';x.fillText(n,a*s,b*s-(sm?4:6));x.font=`600 ${G}px ${BODY}`;const y=b*s+(sm?10:20);x.strokeText(o.n,a*s,y);x.fillStyle=INK2;x.fillText(o.n,a*s,y)}x.textAlign='left'});
- const lista=()=>{const eu=D.szomszed.eu[r],m=Math.max(eu,...O.map(o=>o[r]?o[r].p:0))*1.02,L=[...O].sort((a,b)=>(b[r]?b[r].p:-1)-(a[r]?a[r].p:-1));$('orsz').innerHTML=L.map(o=>{const e=o[r];return`<div class="${o.k===val?'mi1':''}" data-k="${o.k}"><span>${o.n}</span><div class="s" style="--c:${kc()}">${e?`<i style="width:${e.p/m*100}%"></i>`:''}<u style="left:${eu/m*100}%"></u></div><b>${e?tz(e.p)+'%':'–'}</b><small>${e?`${sz(e.db)} mintából, ${e.het}. hét${e.db<60?' · kevés minta, ugrálhat':''}${e.mas?' · nem háziorvosi minták':''}`:'nincs friss adat'}</small></div>`}).join('');
-   $('szap').textContent=`Szaggatott vonal: az uniós átlag, ${tz(eu)}%. A sávok alatt a vizsgált minták száma áll. A „nem háziorvosi” adat kórházi és egyéb laborvizsgálatokból jön, ezért nem vethető össze közvetlenül a többivel.`;j.ujra()};
+   for(const o of O){const e=o[r];if(!e)continue;bv[o.k].slice(0,sza()?Math.round(e.p/4):Math.ceil(e.p/csucs()*13)).forEach(([a,b,f],i)=>uszo(x,kk(),a*s+Math.sin(t*.7+f)*3,b*s+Math.cos(t*.6+f)*3,sm?11:24,t*.4+f))}
+   x.textAlign='center';x.textBaseline='middle';for(const o of O){const e=o[r],[a,b]=(sm&&{SI:[150,302],HR:[372,356]}[o.k])||S.orszag[o.k].c,F=sm?20:38,G=sm?12.500:16;x.lineWidth=4;x.strokeStyle='rgba(23,14,30,.88)';x.font=`900 ${F}px ${DISP}`;const n=e?(sza()?Math.round(e.p)+'%':ir(e.p)):o[r+'hiany']||'nincs adat';if(!e)x.font=`600 ${G}px ${BODY}`;x.strokeText(n,a*s,b*s-(sm?4:6));x.fillStyle='#fff';x.fillText(n,a*s,b*s-(sm?4:6));x.font=`600 ${G}px ${BODY}`;const y=b*s+(sm?10:20);x.strokeText(o.n,a*s,y);x.fillStyle=INK2;x.fillText(o.n,a*s,y)}x.textAlign='left'});
+ const lista=()=>{const eu=euv(),m=csucs()*1.02,L=O.filter(o=>o[r]||o[r+'hiany']).sort((a,b)=>(b[r]?b[r].p:-1)-(a[r]?a[r].p:-1)),nincs=O.filter(o=>!L.includes(o)).map(o=>o.n);$('orsz').innerHTML=L.map(o=>{const e=o[r];return`<div class="${o.k===val?'mi1':''}" data-k="${o.k}"><span>${o.n}</span><div class="s" style="--c:${kc()}">${e&&e.p?`<i style="width:${e.p/m*100}%"></i>`:''}${eu!=null?`<u style="left:${eu/m*100}%"></u>`:''}</div><b>${e?ir(e.p):'–'}</b><small>${!e?'csak a tömeges járványokból látszik, lásd feljebb':e.info||`${sz(e.db)} mintából, ${e.het}. hét${e.db<60?' · kevés minta, ugrálhat':''}${e.mas?' · nem háziorvosi minták':''}`}</small></div>`}).join('')+(nincs.length?`<p class="apro">Nem találtunk friss, nyilvános adatot: ${nincs.join(', ')}.</p>`:'');
+   $('szmi').textContent=sza()?'A vizsgált légúti minták hány százalékában van ott a vírus':r==='morb'?'Eset egymillió lakosra, tizenkét hónap alatt':'Bejelentett eset hetente, százezer lakosra';
+   $('szap').textContent=sza()?`Szaggatott vonal: az uniós átlag, ${tz(eu)}%. A sávok alatt a vizsgált minták száma áll. A „nem háziorvosi” adat kórházi és egyéb laborvizsgálatokból jön, ezért nem vethető össze közvetlenül a többivel.`
+     :r==='morb'?`Szaggatott vonal: az uniós átlag, ${tz(eu)}. Az ECDC utólag ellenőrzött havi adata ${raga(+C.kanyaro.ig.slice(5,7)).replace(/b[ae]n$/,'')} végéig, a magyar heti jelentés gyanús eseteit nem számolja bele. Szerbiáról és Ukrajnáról ebben nincs adat.`
+     :'A különbség nagy része abból jön, ki mennyit tesztel és mit kell jelenteni, ezért ez nem rangsor. Csak azok az országok szerepelnek, amelyek rendszeresen és nyilvánosan közlik a számokat.';j.ujra()};
  $('szr').onclick=e=>{const b=e.target.closest('button');if(!b)return;r=b.dataset.k;for(const q of $('szr').children)q.setAttribute('aria-pressed',q===b);lista()};
  j.c.addEventListener('click',e=>{const b=j.c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*1000,y=(e.clientY-b.top)/b.width*1000;const o=O.find(o=>S.orszag[o.k].p.some(p=>benne(p,x,y)));if(o){val=o.k;lista()}});lista()}
 

@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi fertőz le ma?</title>
-<meta name="description" content="Heti térkép arról, mi kering az országban: koronavírus, influenza, RSV és a többi légúti vírus a szennyvízből, a rendelőkből, a kórházakból és a szomszédos országokból.">
-<meta property="og:title" content="Mi fertőz le ma?"><meta property="og:description" content="Heti térkép arról, mi kering az országban: koronavírus, influenza, RSV és a többi légúti vírus a szennyvízből, a rendelőkből, a kórházakból és a szomszédos országokból."><meta property="og:type" content="website"><meta property="og:locale" content="hu_HU">
+<meta name="description" content="Heti térkép arról, mi kering az országban: koronavírus, influenza, RSV, kalicivírus, rotavírus, hepatitis és a többi vírus a szennyvízből, a rendelőkből, a kórházakból és a szomszédos országokból.">
+<meta property="og:title" content="Mi fertőz le ma?"><meta property="og:description" content="Heti térkép arról, mi kering az országban: koronavírus, influenza, RSV, kalicivírus, rotavírus, hepatitis és a többi vírus a szennyvízből, a rendelőkből, a kórházakból és a szomszédos országokból."><meta property="og:type" content="website"><meta property="og:locale" content="hu_HU">
 <link rel="canonical" href="https://mifertozlema.hu/">
 <meta property="og:url" content="https://mifertozlema.hu/"><meta property="og:image" content="https://mifertozlema.hu/elokep.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="ikon.svg">
@@ -75,7 +75,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--i
   <div class="het"><div class="sor" style="justify-content:space-between"><b id="hetcim"></b><span id="kora" style="font-size:14px;color:var(--ink2)"></span></div>
    <div class="ut"><span>mintavétel<br><i id="ut1"></i></span><span>közlés<br><i id="ut2"></i></span><span>következő<br><i id="ut3"></i></span></div></div>
  </div>
- <nav aria-label="Tartalom"><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
+ <nav aria-label="Tartalom"><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi vírus</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
 </div></header>
 
 <style>
@@ -143,16 +143,54 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 </div></section>
 
 <style>
+#jcan{cursor:pointer;touch-action:pan-y}
+.ngy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}.ngy .num{font-size:clamp(34px,4.4vw,50px)}.ngy span{display:block;font-size:15px;color:var(--ink2);line-height:1.4;margin-top:4px}@media(max-width:800px){.ngy{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band b3" id="has"><div class="in">
+ <p class="mi">Kalicivírus, rotavírus és társaik: tömeges járványok <span id="jido"></span></p>
+ <h2>Hol söpört végig a hasmenés?</h2>
+ <p class="lead" data-t="has"></p>
+ <div class="tk"><canvas id="jcan" role="img" aria-label="Magyarország térképe a bejelentett tömeges hasmenéses járványokkal. Az adatok a térkép alatti táblázatban is szerepelnek."></canvas>
+  <div class="adatlap" id="jlap" aria-live="polite"></div></div>
+ <div class="lej"><button id="jjatsz">Lejátszás</button><input type="range" id="jcs" min="0" max="14" step="1" value="14" aria-label="Hét"></div>
+ <p class="mi" style="margin-top:0" id="jhet"></p>
+ <div class="jel" id="jjel"></div>
+ <details><summary>Minden járvány táblázatban</summary><div style="overflow-x:auto"><table id="jtab"></table></div></details>
+ <h3 style="margin-top:44px">Miért nincs kalicivírus-számláló?</h3>
+ <p class="lead">A kalicivírusok közé tartozik a norovírus, a téli hányós-hasmenés gyakori okozója. A magyar heti jelentésben nincs külön sora: csak akkor bukkan fel, ha egy tömeges járványban a labor kimutatja. A térkép ezért a jéghegy csúcsa, az otthon átvészelt esetek nincsenek rajta.</p>
+ <div class="ngy"><div><div class="num">12–48 óra</div><span>telik el a fertőzéstől az első rosszullétig.</span></div><div><div class="num">48 óra</div><span>otthonmaradás kell az utolsó hányás vagy hasmenés után is.</span></div><div><div class="num">2 hét</div><span>vagy még több ideig ürülhet a vírus, miután jobban vagy.</span></div><div><div class="num">Szappan</div><span>kell ellene és folyó víz. A kézfertőtlenítő gél önmagában gyenge.</span></div></div>
+</div></section>
+
+<style>
+.tob{margin-top:20px}.tob>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px;gap:4px 22px;align-items:end;padding:13px 0;border-top:1px solid var(--line)}
+.tob b{font:900 27px/1 var(--disp)}.tob small{display:block;font-size:14px;color:var(--ink3);line-height:1.35;margin-top:3px}.tob .o{position:relative;display:flex;gap:3px;height:46px;align-items:flex-end}.tob .o i{flex:1;background:#7d6a8c;border-radius:2px 2px 0 0;min-height:2px}.tob .o i:last-of-type{background:var(--ink)}.tob .o i.n{background:none;border-bottom:2px dotted var(--ink3)}.tob .o u{position:absolute;left:0;right:0;border-top:2px dashed #e6cf4d}
+.tob .e{text-align:right}.tob .e .num{font-size:44px;line-height:.85}
+@media(max-width:700px){.tob>div{grid-template-columns:minmax(0,1fr) auto}.tob .o{grid-column:1/3;grid-row:2;margin-top:6px}}
+.keves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 20px;margin-top:16px}.keves div{font-size:15px;color:var(--ink2);line-height:1.35}.keves b{display:block;font:900 30px/1 var(--disp);color:var(--ink)}.keves small{display:block;font-size:13.5px;color:var(--ink3)}
+</style>
+<section class="band" id="tobbi"><div class="in">
+ <p class="mi">Az orvosok által kötelezően jelentett vírusbetegségek, <span id="tido"></span></p>
+ <h2>Mi jár még körbe?</h2>
+ <p class="lead" data-t="tobbi"></p>
+ <div class="tob" id="tob"></div>
+ <p class="apro">Egy oszlop egy hét, a fehér a legfrissebb. A sárga szaggatott vonal a 2020 és 2024 közötti évek ugyanezen hetének középső értéke, benne a járványos éveké is.</p>
+ <h3 style="margin-top:40px">Ritkák, de idén is voltak</h3>
+ <div class="keves" id="keves"></div>
+ <p class="apro">A számok bejelentett gyanús esetek, a labor csak egy részüket igazolja, és utólag változhatnak. A hétnél a bejelentés ideje számít, nem a megbetegedésé. Ez a jelentés rendszerint egy héttel a szennyvízé mögött jár.</p>
+</div></section>
+
+<style>
 #sccan{cursor:pointer;margin-top:14px;touch-action:pan-y}
 .orsz{margin-top:18px;display:grid;gap:3px}.orsz>div{display:grid;grid-template-columns:112px minmax(0,1fr) 62px;gap:2px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .orsz .s{position:relative;height:16px;background:rgba(255,255,255,.06);border-radius:0 4px 4px 0}.orsz .s i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:0 4px 4px 0}.orsz .s u{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #fff}
 .orsz b{font:900 25px/1 var(--disp);text-align:right}.orsz span{font-weight:600}.orsz small{grid-column:2/4;font-size:13.5px;color:var(--ink3)}.orsz .mi1 span{color:#fff;text-decoration:underline;text-underline-offset:4px}
 </style>
 <section class="band b2" id="szomszed"><div class="in">
- <p class="mi">A háziorvosi minták hány százalékában van ott a vírus</p>
+ <p class="mi">Nyolc ország, hét kórokozó</p>
  <h2>Mi a helyzet a szomszédban?</h2>
  <p class="lead" data-t="szomszed"></p>
- <div class="sor lay" id="szr" role="group" aria-label="Vírus választása" style="margin-top:16px"><button data-k="cov" aria-pressed="true"><i style="--c:var(--cov)"></i>Koronavírus</button><button data-k="inf" aria-pressed="false"><i style="--c:var(--infa)"></i>Influenza</button></div>
+ <div class="sor lay" id="szr" role="group" aria-label="Vírus választása" style="margin-top:16px"></div>
+ <p id="szmi" style="font-weight:600;margin-top:14px"></p>
  <canvas id="sccan" role="img" aria-label="Magyarország és a szomszédos országok térképe a kiválasztott vírus arányával. Az adatok a térkép alatti listában is szerepelnek."></canvas>
  <div class="orsz" id="orsz"></div>
  <p class="apro" id="szap"></p>

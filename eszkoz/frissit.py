@@ -6,12 +6,14 @@
 
 1. ONI szennyvízjelentés: szöveg + ábrák   2. ECDC és WHO: szomszédok, rendelői arányok
 3. ONI integrált jelentés: korcsoportok, kórház, minden vírus   4. mondatok újraírása   5. ellenőrzés
-Bármelyik ellenőrzés elbukik, hibával kilép, és az adat.js érintetlen marad."""
+Bármelyik ellenőrzés elbukik, hibával kilép, és az adat.js érintetlen marad.
+A nem légúti vírusok (jarvany.py) külön futnak: az ő hibájuk csak figyelmeztetés."""
 import csv, html, io, json, os, pathlib, re, sys, tempfile, urllib.parse, urllib.request
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
 from nyilak import nyilak
+import jarvany
 ONI = "https://nngyk.gov.hu"; ECDC = "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/"
 WHO = "https://xmart-api-public.who.int/FLUMART/VIW_FNT"
 NEPESSEG = 9_541_000      # az ONI becsült betegszáma / 100 000 főre jutó aránya
@@ -92,7 +94,7 @@ def joslat(T, virus):
 def ecdc(a):
     be = lambda f: list(csv.DictReader(io.StringIO(le(ECDC + f).decode())))
     S, N, I = be("sentinelTestsDetectionsPositivity.csv"), be("nonSentinelTestsDetections.csv"), be("ILIARIRates.csv")
-    VIR = {"cov": ("SARS-CoV-2", "SARS-CoV-2"), "inf": ("Influenza", "total")}
+    VIR = {"cov": ("SARS-CoV-2", "SARS-CoV-2"), "inf": ("Influenza", "total"), "rsv": ("RSV", "RSV")}
     tab = lambda R: {(r["countryname"], r["pathogen"], r["pathogensubtype"], r["yearweek"], r["indicator"]): float(r["value"] or 0) for r in R if r["age"] == "total"}
     s, n = tab(S), tab(N); hetek = sorted({k[3] for k in s if k[0] == "Hungary"})[-7:]; ut = hetek[-1]; al = a.setdefault("allapot", {})
     if ut <= al.get("ecdc", ""): print("ECDC: nincs új hét, a legfrissebb", ut); return False
@@ -111,11 +113,11 @@ def ecdc(a):
     R = {(r["yearweek"], r["indicator"]): float(r["value"]) for r in I if r["countryname"] == "Hungary" and r["age"] == "total"}
     fo = lambda i: [int(round(R[h, i] * NEPESSEG / 1e5, -2)) if (h, i) in R else None for h in hetek]
     pc, pi, ari, ili = sor("cov"), sor("inf"), fo("ARIconsultationrate"), fo("ILIconsultationrate"); eu = {v: s.get(("EU/EEA", *VIR[v], ut, "positivity")) for v in VIR}
-    if None in pc + pi + ari + ili + list(eu.values()): raise Hiba("ECDC: hiányzik egy magyar vagy uniós érték")
+    if None in pc + pi + ari + ili + [eu["cov"], eu["inf"]]: raise Hiba("ECDC: hiányzik egy magyar vagy uniós érték")
     a.update(hetek=[int(h[-2:]) for h in hetek], pozCov=pc, pozInf=pi, ari=ari, ili=ili); a["szomszed"].update(het=int(ut[-2:]), eu=eu)
     ev, het = int(ut[:4]), int(ut[-2:])
     for k in ("UA", "RS"):
-        c = {"UA": "UKR", "RS": "SRB"}[k]; lista[k]["cov"] = None
+        c = {"UA": "UKR", "RS": "SRB"}[k]; lista[k]["cov"] = lista[k]["rsv"] = None
         try: v = json.loads(le(f"{WHO}?$format=json&$filter=ISO_YEAR ge {ev - 1} and COUNTRY_CODE eq '{c}' and ORIGIN_SOURCE eq 'SENTINEL' and SPEC_PROCESSED_NB ge 20&$select=ISO_YEAR,ISO_WEEK,SPEC_PROCESSED_NB,INF_ALL&$orderby=ISO_YEAR desc,ISO_WEEK desc&$top=1"))["value"]
         except Exception as x: print("  WHO nem érhető el:", x); v = []
         jo = v and v[0]["INF_ALL"] is not None and (hetfo(ev, het) - hetfo(v[0]["ISO_YEAR"], v[0]["ISO_WEEK"])).days <= 21
@@ -209,9 +211,15 @@ def ellenoriz(a):
 
 if __name__ == "__main__":
     a = olvas()
-    try: valtozott = [f(a) for f in (szennyviz, ecdc, integralt)]
-    except Hiba as x: sys.exit(f"HIBA: {x}. Az adat.js nem változott.")
-    if not any(valtozott): print("Nincs új adat."); sys.exit()
-    try: mondatok(a); ellenoriz(a)
-    except Hiba as x: sys.exit(f"HIBA: {x}. Az adat.js nem változott.")
-    ment(a); print(f"KÉSZ: {a['ev']}. {a['het']}. hét")
+    try:
+        legut = any([f(a) for f in (szennyviz, ecdc, integralt)])
+        if legut: mondatok(a)
+    except Hiba as x: hiba = str(x); a = olvas(); legut = False
+    else: hiba = ""
+    tobbi = jarvany.frissit(a, le); j = a.get("jelent")
+    if not hiba and (not j or (date.today() - hetfo(*j["hetek"][-1])).days > 35): hiba = "a heti fertőző jelentés egy hónapja nem frissült"
+    if legut or tobbi:
+        try: ellenoriz(a); ment(a); print(f"KÉSZ: {a['ev']}. {a['het']}. hét")
+        except Hiba as x: sys.exit(f"HIBA: {x}. Az adat.js nem változott.")
+    elif not hiba: print("Nincs új adat.")
+    if hiba: sys.exit(f"HIBA: {hiba}. Az érintett rész a régi héten maradt.")

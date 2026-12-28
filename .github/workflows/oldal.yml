@@ -19,8 +19,8 @@ jobs:
         id: friss
         if: github.event_name != 'push'
         run: |
-          pip install --quiet numpy==2.5.3 pillow==13.0.0
-          python eszkoz/frissit.py
+          pip install --quiet numpy==2.5.3 pillow==13.0.0 pypdf==6.21.4
+          python eszkoz/frissit.py || echo "hiba=igen" >> "$GITHUB_OUTPUT"   # ami jó, az kikerül, a végén jelzünk
           if git diff --quiet -- adat.js; then echo "uj=nem" >> "$GITHUB_OUTPUT"; exit 0; fi
           node --check adat.js
           git config user.name "github-actions[bot]"
@@ -39,3 +39,8 @@ jobs:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         id: ki
         if: steps.friss.outputs.uj != 'nem' || github.event_name == 'workflow_dispatch'
+      - name: Jelzés, ha egy forrás elakadt
+        if: steps.friss.outputs.hiba == 'igen'
+        run: |
+          echo "::error::Az egyik adatforrás hibázott, lásd az Új adatok behúzása lépést."
+          exit 1

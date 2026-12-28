@@ -20,7 +20,9 @@ window.ADAT={
   "korhaz": "Hat hét alatt közel a négyszeresére nőtt a heti felvételek száma: 77-ről 288-ra. A monitoron minden szívverés egy hét.",
   "korhaz2": "24 beteg szorult intenzív vagy szubintenzív ellátásra, vagyis minden tizenkettedik. Két hete még 21 influenzás került be, most 81. Az influenza a kórházban is majdnem utolérte a koronavírust.",
   "jarvany": "November eleje óta hetente átlagosan öt kórházi osztályon tört ki Covid-járvány. Köhögve ne látogass.",
-  "megjegyzes": "A telepenkénti szintek az ONI hőtérképéről és térképéről származnak. Influenza A-ra az ONI szövege nyolc helyet nevez meg az 51. héten, az ábrája viszont kilenc pozitív mintát mutat. A térkép a megnevezett nyolcat jelöli."
+  "megjegyzes": "A telepenkénti szintek az ONI hőtérképéről és térképéről származnak. Influenza A-ra az ONI szövege nyolc helyet nevez meg az 51. héten, az ábrája viszont kilenc pozitív mintát mutat. A térkép a megnevezett nyolcat jelöli.",
+  "has": "Az elmúlt 15 hétben 18 tömeges hányós-hasmenéses járványt jelentettek, összesen 1644 beteggel. Közülük 7 mögött kalicivírust talált a labor. Az utolsó 3 jelentésben nincs új.",
+  "tobbi": "A jelentendő vírusbetegségek közül az 50. héten bárányhimlő (79 eset) és rotavírus (35 eset) volt a legtöbb. A leginkább a hepatitis A lóg ki: a szokásos 3 helyett 28 új esetet jelentettek."
  },
  "kartya": [
   [
@@ -781,7 +783,8 @@ window.ADAT={
   "het": 51,
   "eu": {
    "cov": 13.1,
-   "inf": 25.7
+   "inf": 25.7,
+   "rsv": 4.2
   },
   "lista": [
    {
@@ -794,6 +797,11 @@ window.ADAT={
     },
     "inf": {
      "p": 23.9,
+     "db": 310,
+     "het": 51
+    },
+    "rsv": {
+     "p": 0.0,
      "db": 310,
      "het": 51
     }
@@ -810,6 +818,11 @@ window.ADAT={
      "p": 23.2,
      "db": 56,
      "het": 51
+    },
+    "rsv": {
+     "p": 2.3,
+     "db": 44,
+     "het": 51
     }
    },
    {
@@ -822,6 +835,11 @@ window.ADAT={
     },
     "inf": {
      "p": 35.7,
+     "db": 56,
+     "het": 51
+    },
+    "rsv": {
+     "p": 0.0,
      "db": 56,
      "het": 51
     }
@@ -838,6 +856,11 @@ window.ADAT={
      "p": 22.6,
      "db": 230,
      "het": 51
+    },
+    "rsv": {
+     "p": 0.3,
+     "db": 1007,
+     "het": 51
     }
    },
    {
@@ -853,6 +876,11 @@ window.ADAT={
      "p": 41.5,
      "db": 41,
      "het": 51
+    },
+    "rsv": {
+     "p": 0.0,
+     "db": 25,
+     "het": 50
     }
    },
    {
@@ -869,6 +897,12 @@ window.ADAT={
      "db": 60,
      "het": 50,
      "mas": 1
+    },
+    "rsv": {
+     "p": 1.7,
+     "db": 60,
+     "het": 50,
+     "mas": 1
     }
    },
    {
@@ -879,13 +913,15 @@ window.ADAT={
      "p": 4.3,
      "db": 70,
      "het": 50
-    }
+    },
+    "rsv": null
    },
    {
     "k": "RS",
     "n": "Szerbia",
     "cov": null,
-    "inf": null
+    "inf": null,
+    "rsv": null
    }
   ]
  },
@@ -944,11 +980,673 @@ window.ADAT={
    "https://infostart.hu/belfold/2026/02/06/surjan-orsolya-odaveszett-az-ovatossagunk-meg-mindig-itt-van-a-pandemias-faradtsag",
    "Infostart, 2026. február",
    "kanyaróoltás, 98 százalék"
+  ],
+  [
+   "https://jarvpub.nngyk.gov.hu/hu/fertozo-betegsegek-heti-adatai",
+   "ONI, heti fertőző jelentés",
+   "hasmenésjárványok, rotavírus, hepatitis és a többi jelentendő vírus"
+  ],
+  [
+   "https://www.ages.at/en/human/disease/ages-radar-for-infectious-diseases/details/ages-radar-for-infectious-diseases-17-december-2026",
+   "AGES, osztrák havi jelentés",
+   "norovírus, rotavírus, hepatitis A"
+  ],
+  [
+   "https://nijz.si/nalezljive-bolezni/tedensko-spremljanje-virusnih-crevesnih-bolezni/",
+   "NIJZ, szlovén heti jelentés",
+   "norovírus, rotavírus"
+  ],
+  [
+   "https://www.teraz.sk/zdravie/zdravotnici-eviduju-30-novych-ochoren/1009007-clanok.html",
+   "TASR, a szlovák ÚVZ közlése (2026. november 20.)",
+   "szlovák hepatitis A"
+  ],
+  [
+   "https://measles-rubella-monthly.ecdc.europa.eu/",
+   "ECDC, havi kanyarójelentés",
+   "kanyaró országonként"
+  ],
+  [
+   "https://www.cdc.gov/norovirus/prevention/",
+   "CDC, a norovírus megelőzése",
+   "kézmosás, 48 órás szabály"
   ]
  ],
  "allapot": {
   "ecdc": "2026-W51",
   "integralt": "2026-50",
   "sari": "2026-51"
+ },
+ "jelent": {
+  "hetek": [
+   [
+    2026,
+    36
+   ],
+   [
+    2026,
+    37
+   ],
+   [
+    2026,
+    38
+   ],
+   [
+    2026,
+    39
+   ],
+   [
+    2026,
+    40
+   ],
+   [
+    2026,
+    41
+   ],
+   [
+    2026,
+    42
+   ],
+   [
+    2026,
+    43
+   ],
+   [
+    2026,
+    44
+   ],
+   [
+    2026,
+    45
+   ],
+   [
+    2026,
+    46
+   ],
+   [
+    2026,
+    47
+   ],
+   [
+    2026,
+    48
+   ],
+   [
+    2026,
+    49
+   ],
+   [
+    2026,
+    50
+   ]
+  ],
+  "lista": {
+   "vari": {
+    "sor": [
+     12,
+     28,
+     29,
+     45,
+     34,
+     51,
+     62,
+     80,
+     82,
+     82,
+     57,
+     74,
+     66,
+     90,
+     79
+    ],
+    "tavaly": 180,
+    "med": 362,
+    "ossz": 4283,
+    "osszTavaly": 8783,
+    "osszMed": 13347
+   },
+   "rota": {
+    "sor": [
+     42,
+     31,
+     30,
+     50,
+     27,
+     28,
+     39,
+     51,
+     50,
+     35,
+     34,
+     16,
+     39,
+     72,
+     35
+    ],
+    "tavaly": 106,
+    "med": 26,
+    "ossz": 5311,
+    "osszTavaly": 2556,
+    "osszMed": 2110
+   },
+   "hepa": {
+    "sor": [
+     42,
+     46,
+     28,
+     32,
+     28,
+     33,
+     27,
+     27,
+     26,
+     31,
+     31,
+     26,
+     31,
+     35,
+     28
+    ],
+    "tavaly": 66,
+    "med": 3,
+    "ossz": 1379,
+    "osszTavaly": 1978,
+    "osszMed": 182
+   },
+   "hepe": {
+    "sor": [
+     7,
+     4,
+     7,
+     9,
+     7,
+     6,
+     9,
+     4,
+     4,
+     8,
+     8,
+     5,
+     6,
+     7,
+     12
+    ],
+    "tavaly": 8,
+    "med": 5,
+    "ossz": 338,
+    "osszTavaly": 359,
+    "osszMed": 316
+   },
+   "hepb": {
+    "sor": [
+     0,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tavaly": 1,
+    "med": 1,
+    "ossz": 33,
+    "osszTavaly": 32,
+    "osszMed": 37
+   },
+   "hepc": {
+    "sor": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     3,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0
+    ],
+    "tavaly": 1,
+    "med": 0,
+    "ossz": 32,
+    "osszTavaly": 35,
+    "osszMed": 51
+   },
+   "menin": {
+    "sor": [
+     5,
+     2,
+     4,
+     2,
+     5,
+     1,
+     4,
+     3,
+     5,
+     4,
+     4,
+     2,
+     1,
+     6,
+     2
+    ],
+    "tavaly": 4,
+    "med": 1,
+    "ossz": 179,
+    "osszTavaly": 139,
+    "osszMed": 93
+   },
+   "enc": {
+    "sor": [
+     2,
+     3,
+     4,
+     1,
+     0,
+     2,
+     6,
+     0,
+     9,
+     4,
+     2,
+     1,
+     2,
+     0,
+     1
+    ],
+    "tavaly": 0,
+    "med": 1,
+    "ossz": 110,
+    "osszTavaly": 122,
+    "osszMed": 88
+   },
+   "morb": {
+    "sor": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "tavaly": 0,
+    "med": 0,
+    "ossz": 4,
+    "osszTavaly": 6,
+    "osszMed": 5
+   },
+   "rub": {
+    "sor": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tavaly": 0,
+    "med": 0,
+    "ossz": 1,
+    "osszTavaly": 3,
+    "osszMed": 2
+   },
+   "mumpsz": {
+    "sor": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    "tavaly": 1,
+    "med": 0,
+    "ossz": 10,
+    "osszTavaly": 11,
+    "osszMed": 11
+   },
+   "hanta": {
+    "sor": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "tavaly": 0,
+    "med": 0,
+    "ossz": 0,
+    "osszTavaly": 2,
+    "osszMed": 3
+   },
+   "vhl": {
+    "sor": [
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     2,
+     0,
+     0,
+     3,
+     0,
+     0,
+     2,
+     3,
+     0
+    ],
+    "tavaly": 0,
+    "med": 0,
+    "ossz": 27,
+    "osszTavaly": 32,
+    "osszMed": 23
+   }
+  },
+  "jarvany": [
+   {
+    "het": 37,
+    "m": "Békés",
+    "h": "óvoda",
+    "b": 50,
+    "e": 177,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 37,
+    "m": "Baranya",
+    "h": "idősotthon",
+    "b": 48,
+    "e": 302,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 38,
+    "m": "Komárom-Esztergom",
+    "h": "iskola",
+    "b": 57,
+    "e": 468,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 38,
+    "m": "Budapest",
+    "h": "sportverseny",
+    "b": 72,
+    "e": 250,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 39,
+    "m": "Veszprém",
+    "h": "iskola",
+    "b": 204,
+    "e": 679,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 40,
+    "m": "Budapest",
+    "h": "óvoda",
+    "b": 51,
+    "e": 5476,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 41,
+    "m": "Pest",
+    "h": "óvodák és iskola",
+    "b": 193,
+    "e": 1665,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 41,
+    "m": "Budapest",
+    "h": "óvodák és iskola",
+    "b": 34,
+    "e": 615,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 41,
+    "m": "Veszprém",
+    "h": "idősotthon",
+    "b": 48,
+    "e": 129,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 42,
+    "m": "Hajdú-Bihar",
+    "h": "idősotthon",
+    "b": 40,
+    "e": 158,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 42,
+    "m": "Győr-Moson-Sopron",
+    "h": "iskola",
+    "b": 177,
+    "e": 635,
+    "k": "kalici",
+    "ev": 2026
+   },
+   {
+    "het": 42,
+    "m": "Pest",
+    "h": "óvoda",
+    "b": 34,
+    "e": 195,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 43,
+    "m": "Bács-Kiskun",
+    "h": "óvoda",
+    "b": 40,
+    "e": 105,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 44,
+    "m": "Jász-Nagykun-Szolnok",
+    "h": "idősotthon",
+    "b": 52,
+    "e": 307,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 45,
+    "m": "Zala",
+    "h": "több helyszín",
+    "b": 373,
+    "e": 1495,
+    "k": "bakt",
+    "ev": 2026
+   },
+   {
+    "het": 46,
+    "m": "Somogy",
+    "h": "iskola",
+    "b": 66,
+    "e": 212,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 46,
+    "m": "Fejér",
+    "h": "idősotthon",
+    "b": 35,
+    "e": 140,
+    "k": "",
+    "ev": 2026
+   },
+   {
+    "het": 47,
+    "m": "Szabolcs-Szatmár-Bereg",
+    "h": "óvoda",
+    "b": 70,
+    "e": 88,
+    "k": "",
+    "ev": 2026
+   }
+  ],
+  "mpox": [
+   2,
+   0,
+   2,
+   2,
+   1,
+   1,
+   2,
+   5,
+   1,
+   0,
+   5,
+   1,
+   1,
+   1,
+   0
+  ]
+ },
+ "has": {
+  "SI": {
+   "cum": [
+    [
+     2026,
+     44,
+     2312,
+     1750
+    ],
+    [
+     2026,
+     45,
+     2336,
+     1760
+    ],
+    [
+     2026,
+     46,
+     2425,
+     1766
+    ],
+    [
+     2026,
+     50,
+     2713,
+     1830
+    ],
+    [
+     2026,
+     51,
+     2925,
+     1861
+    ]
+   ]
+  },
+  "AT": {
+   "ev": 2026,
+   "ho": 11,
+   "noro": 162,
+   "rota": 50,
+   "hepa": 6,
+   "morb": 1,
+   "url": "https://www.ages.at/en/human/disease/ages-radar-for-infectious-diseases/details/ages-radar-for-infectious-diseases-17-december-2026"
+  },
+  "SK": {
+   "hepa": {
+    "db": 30,
+    "nap": 7,
+    "ig": "2026-11-15",
+    "url": "https://www.teraz.sk/zdravie/zdravotnici-eviduju-30-novych-ochoren/1009007-clanok.html"
+   }
+  },
+  "nep": {
+   "HU": 9.54,
+   "SK": 5.42,
+   "SI": 2.13,
+   "AT": 9.2,
+   "RO": 19.04,
+   "HR": 3.87
+  },
+  "kanyaro": {
+   "ig": "2026-10-31",
+   "db": {
+    "HU": 0,
+    "SK": 2,
+    "SI": 0,
+    "AT": 11,
+    "RO": 254,
+    "HR": 1
+   },
+   "eu": 5.3
+  }
  }
 };
