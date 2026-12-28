@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: python3 le.py
-      - run: tar cJf - ki | base64 -w 180 > ki.b64; wc -c ki.b64; ls -la ki
+      - run: timeout 400 python3 -u le.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: ki, path: ki, retention-days: 1 }
