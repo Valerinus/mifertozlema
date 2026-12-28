@@ -1,16 +1,16 @@
-import re,html,json,urllib.request,urllib.parse
-import jarvany as J
-def le(u):
-    r=urllib.request.Request(urllib.parse.quote(u,safe=":/?&=%$'(),"),headers={'User-Agent':'mifertozlema.hu heti frissito (+https://mifertozlema.hu)'})
-    return urllib.request.urlopen(r,timeout=60).read()
-a={}
-for f in (J.hazai,J.szlovenia,J.ausztria):
-    try: print(f.__name__,f(a,le))
-    except Exception as e: print('HIBA',f.__name__,repr(e))
-print('###JSON',json.dumps(a,ensure_ascii=False))
-for u in ('https://www.uvzsr.sk/documents/d/uvz/masr_122025','https://www.uvzsr.sk/web/uvz/epidemiologia-aktivity','https://www.uvzsr.sk/web/uvz/hepatitida-a'):
-    try:
-        b=le(u);print('SK OK',len(b),u);print(sorted(set(re.findall(rb'masr_\d+|href="[^"]*(?:mesac|analyz|hepat|vha)[^"]*"',b)))[:40])
-    except Exception as e: print('SK --',e,u)
-t=J.szoveg(le('https://measles-rubella-monthly.ecdc.europa.eu/').decode('utf8','replace'));print('ECDC',len(t))
-for m in list(re.finditer('Hungary',t))[:8]: print('...',t[max(0,m.start()-500):m.start()+500])
+import re,html,urllib.request
+from html.parser import HTMLParser
+class Tabla(HTMLParser):
+    def __init__(s, h): super().__init__(); s.t, s.c = [], None; s.feed(h)
+    def handle_starttag(s, t, a):
+        if t == "table": s.t.append([])
+        elif t == "tr" and s.t: s.t[-1].append([])
+        elif t in ("td", "th") and s.t and s.t[-1]: s.t[-1][-1].append(""); s.c = 1
+    def handle_endtag(s, t):
+        if t in ("td", "th"): s.c = None
+    def handle_data(s, d):
+        if s.c: s.t[-1][-1][-1] = re.sub(r"\s+", " ", s.t[-1][-1][-1] + d).strip()
+h=urllib.request.urlopen('https://measles-rubella-monthly.ecdc.europa.eu/',timeout=90).read().decode('utf8','replace')
+for i,t in enumerate(Tabla(h).t):
+    print('T',i,len(t)); 
+    for r in t[:3]+[r for r in t if r and re.search('Hungary|Slovak|Sloven|Austria|Romania|Croatia|EU/EEA',r[0])]: print('  R',r)
