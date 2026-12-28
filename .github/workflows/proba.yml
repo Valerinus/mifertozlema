@@ -4,10 +4,7 @@ permissions: { contents: read }
 jobs:
   le:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - run: timeout 400 python3 -u le.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: ki, path: ki, retention-days: 1 }
+      - run: pip install --quiet pypdf==6.21.4 && python3 -u le.py
