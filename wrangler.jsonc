@@ -1,6 +1,7 @@
 {
-  "name": "mifertozlema-elo",
-  "main": "worker.js",
+  // az élő jelzések szervere (elo/), a Cloudflare minden feltöltés után innen telepíti; maga az oldal a GitHub Pages-en van
+  "name": "mifertozlema",
+  "main": "elo/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,

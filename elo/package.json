@@ -1,8 +1,0 @@
-{
-  "name": "mifertozlema-elo",
-  "private": true,
-  "type": "module",
-  "scripts": { "deploy": "wrangler deploy" },
-  "devDependencies": { "wrangler": "4.177.0" },
-  "cloudflare": { "bindings": { "ELO": { "description": "Az élő jelzések összesített számai. Hagyd az alapértéken." } } }
-}
