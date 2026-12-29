@@ -257,7 +257,8 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 
 <style>
 .nagy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}.nagy .num{font-size:clamp(44px,8vw,92px);white-space:nowrap}.nagy span{display:block;color:var(--ink2);font-size:15px;line-height:1.35;margin-top:4px}
-@media(max-width:620px){.nagy{grid-template-columns:1fr 1fr}.nagy div:first-child{grid-column:1/-1}.nagy div:first-child .num{font-size:86px}}
+#kjev{margin-top:16px}#ablak{margin-top:18px}#kj .apro{margin-top:26px}.harom .num{font-size:clamp(44px,6vw,72px)}
+@media(max-width:620px){.nagy.harom{grid-template-columns:1fr}.nagy.harom div:first-child .num{font-size:52px}.harom .num{font-size:52px}.nagy{grid-template-columns:1fr 1fr}.nagy div:first-child{grid-column:1/-1}.nagy div:first-child .num{font-size:86px}}
 .osz{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,14px);height:270px;margin-top:14px;align-items:end;border-bottom:2px solid var(--line)}
 .osz>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 .osz i{display:block;background:#8d6f9c;border-radius:4px 4px 0 0;position:relative;transform-origin:bottom}.osz i u{position:absolute;left:0;right:0;bottom:0;background:var(--infa);border-top:2px solid var(--bg)}
@@ -293,6 +294,18 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
  <div class="agyf" id="agyf"></div>
  <p class="lead" data-t="korhaz2"></p>
  <p class="apro">Ez nem az ország összes kórháza, csak a figyelőszolgálat 24 intézménye. Akinél mindkét vírust kimutatták, az kétszer is szerepelhet, ezért a harmadik szelet alsó becslés.</p>
+ <div id="kj">
+ <p class="mi" style="margin-top:64px">Fertőzés, amit a kórházban kap el valaki: éves adat, a kórházak kötelező jelentéseiből</p>
+ <h3>Minden ablak egy kórházi járvány</h3>
+ <p class="lead" id="kjlead" aria-live="polite"></p>
+ <div class="sor" id="kjev" role="group" aria-label="Év"></div>
+ <canvas id="ablak" role="img" aria-label="Kórházépület, minden világító ablak egy járvány. A számok az ábra alatt is olvashatók."></canvas>
+ <div class="jel" id="kjjel"></div>
+ <h3 style="margin-top:44px">Baktériumok, amik bent várnak</h3>
+ <p class="lead">Nem csak vírust lehet hazavinni. Ennyi kórházi ellátással összefüggő fertőzést jelentettek <span id="kjb"></span>.</p>
+ <div class="nagy harom" id="kjn"></div>
+ <p class="apro">Ez nem a mai helyzet: a kórházi tábla évente egyszer frissül. Járvány az, ha legalább két fertőzés összefügg. 2024 áprilisa óta a tünetmentes eseteket is beleszámolják, ezért az utolsó két év nem vethető össze pontosan a korábbiakkal. A három baktériumos szám között van átfedés. Kórházanként szándékosan nem mutatjuk, mert eltérő állapotú betegeket látnak el, és így félrevezető lenne az összevetés. Egy-egy kórház adatai a <a href="https://jarvpub.nngyk.gov.hu/hu/egeszsegugyi-fertozesek-es-jarvanyok" rel="noopener">hivatalos oldalon</a> kereshetők ki.</p>
+ </div>
 </div></section>
 
 <style>

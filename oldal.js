@@ -320,6 +320,27 @@ jelenet('kcan',w=>w<640?230:290,(x,w,h,t)=>{x.strokeStyle='#241430';x.lineWidth=
   if(!all&&fp<=w){x.fillStyle='#fff';x.beginPath();x.arc(fp,Y(fp),4.500,0,TAU);x.fill()}
   x.textAlign='center';D.sari.forEach((v,i)=>{const px=(i+.5)*sw;x.fillStyle=INK;x.font=`900 ${w<640?25:34}px ${DISP}`;x.fillText(v,px,al-v/SM*mx-9);x.font=`400 ${w<640?13:14.500}px ${BODY}`;x.fillStyle=INK3;x.fillText(w<640?SH[i]+'.':SH[i]+'. hét',px,h-12)});x.textAlign='left'});
 
+// ---- kórházi járványok: minden ablak egy járvány ----
+{const K=D.korjarv;if(!K)$('kj').hidden=true;else{
+ const T4=[['legu','légúti','#a36fd6'],['hany','hányós-hasmenéses','#93a52e'],['bakt','kórházi baktérium','#c94a3d'],['mas','egyéb','#d3bfd0']],N5=K.ev.length;let e=N5-1;
+ const db=i=>T4.map(q=>K[q[0]][i]),MX=Math.max(...K.ev.map((_,i)=>db(i).reduce((a,b)=>a+b))),fe=new Float32Array(MX),mi=new Uint8Array(MX).fill(4),kov=new Uint8Array(MX).fill(4),kes=Array.from({length:MX},()=>rnd());let t0=-9,uj=true;
+ const rag=y=>[3,6,8].includes(y%10)||y%100===20||y%100===30?'ban':'ben',osz=(w)=>w<640?28:47;
+ function frissul(){const d=db(e),o=K.ossz[e],r=K.apolt[e]+K.dolg[e];uj=true;for(const b of $('kjev').children)b.setAttribute('aria-pressed',+b.dataset.i===e);
+  $('kjlead').textContent=`${K.ev[e]}-${rag(K.ev[e])} ${o} járvány tört ki a hazai kórházakban, átlagosan hetente ${Math.round(o/52)}. Az érintett ${sz(r)} emberből ${sz(K.dolg[e])} ott dolgozott.`;
+  $('kjjel').innerHTML=T4.map((q,i)=>`<span><i class="pont" style="--c:${q[2]}"></i>${q[1]} ${d[i]}</span>`).join('')}
+ $('kjev').innerHTML=K.ev.map((y,i)=>`<button data-i="${i}">${y}</button>`).join('');$('kjev').onclick=v=>{const b=v.target.closest('button');if(b){e=+b.dataset.i;frissul();aj.ujra()}};
+ const aj=jelenet('ablak',w=>{const n=osz(w),c=(w-24)/n;return Math.ceil(MX/n)*c*(w<640?1.12:1)+(w<640?58:74)},(x,w,h,t,dt)=>{
+  if(uj){uj=false;t0=t;let k=0;const d=db(e);mi.forEach((_,i)=>{while(k<4&&i>=d.slice(0,k+1).reduce((a,b)=>a+b,0))k++;kov[i]=k})}
+  const n=osz(w),c=(w-24)/n,cy=c*(w<640?1.12:1),S=Math.ceil(MX/n),fold=h-10,teto=fold-S*cy-8,m=w<640?7:10;
+  x.fillStyle='#1a0e22';x.fillRect(4,teto,w-8,fold-teto);x.fillStyle='#4a3357';x.fillRect(0,teto-5,w,5);x.fillRect(0,fold,w,3);
+  const kx=w/2,ky=teto-(w<640?24:32),g=all?1:.8+.2*Math.sin(t*2.4);x.fillStyle='#4a3357';x.fillRect(kx-1,ky,2,teto-ky);x.fillStyle='#2a1636';x.strokeStyle=rgba('#f8eef4',g);x.lineWidth=1.5;x.beginPath();x.rect(kx-m*1.3,ky-m*1.3,m*2.6,m*2.6);x.fill();x.stroke();x.fillStyle=rgba('#f8eef4',g);x.font=`900 ${m*2.2}px ${DISP}`;x.textAlign='center';x.textBaseline='middle';x.fillText('H',kx,ky+m*.12);x.textAlign='left';x.textBaseline='alphabetic';
+  x.fillStyle='#33203f';for(let i=0;i<S*n;i++)x.fillRect(12+i%n*c+c*.19,fold-6-((i/n|0)+1)*cy+cy*.17,c*.62,cy*.66);
+  for(let i=0;i<MX;i++){const a=kov[i]<4?1:0;if(all){mi[i]=kov[i];fe[i]=a}else if(t-t0>kes[i]*.7){if(mi[i]!==kov[i]){fe[i]-=dt*5;if(fe[i]<=.06){fe[i]=0;mi[i]=kov[i]}}else fe[i]=clamp(fe[i]+(a?dt*4:-dt*4),0,1)}
+   const ox=i%n,oy=i/n|0,px=12+ox*c,py=fold-6-(oy+1)*cy,ww=c*.62,hh=cy*.66;
+   if(fe[i]>.02&&mi[i]<4){const v=all?1:.86+.14*Math.sin(t*(1+kes[i]*2)+kes[i]*40);x.globalAlpha=fe[i]*v;x.fillStyle=T4[mi[i]][2];x.fillRect(px+c*.19,py+cy*.17,ww,hh);x.globalAlpha=1}}
+ });
+ $('kjb').textContent=`${K.ev[N5-1]}-${rag(K.ev[N5-1])}`;$('kjn').innerHTML=[['cdi','C. difficile-fertőzés: makacs, néha súlyos hasmenés, jellemzően antibiotikum-kezelés után'],['mrk','fertőzés olyan baktériumtól, amin több antibiotikum sem fog'],['vaf','véráramfertőzés: a baktérium a vérbe is bejutott']].map(q=>`<div><div class="num">${sz(K[q[0]][N5-1])}</div><span>${q[1]}</span></div>`).join('');frissul()}}
+
 // ---- fecskendő és szimuláció ----
 const BT={inf:{n:'influenza',R:1.3,h:.5,c:'#3f97e0',e:[[14.9,'60+ nálunk, 2024/25'],[29.5,'60+ nálunk, 2011/12'],[47,'uniós medián'],[75,'uniós cél']],m:'Feltevés: egy beteg átlagosan 1,3 embert fertőz meg, az oltás az esetek felében véd. Kerekített irodalmi értékek.'},kan:{n:'kanyaró',R:15,h:.97,c:'#f0413c',e:[[98,'nálunk'],[95,'95%'],[80,'80%'],[50,'50%']],m:'Feltevés: egy beteg átlagosan 15 embert fertőz meg, a két adag oltás 97 százalékban véd. Kerekített irodalmi értékek.'}};
 let bt='inf',lef=14.9;const NE=400,kusz=b=>(1-1/b.R)/b.h*100;let em=[],hul=[],nyil=[],sall='vár',kv=0;

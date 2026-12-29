@@ -1010,6 +1010,11 @@ window.ADAT={
    "https://www.cdc.gov/norovirus/prevention/",
    "CDC, a norovírus megelőzése",
    "kézmosás, 48 órás szabály"
+  ],
+  [
+   "https://jarvpub.nngyk.gov.hu/hu/egeszsegugyi-fertozesek-es-jarvanyok",
+   "ONI, kórházi fertőzések és járványok, 2025",
+   "éves adatok a kórházakból"
   ]
  ],
  "allapot": {
@@ -1647,6 +1652,91 @@ window.ADAT={
     "HR": 1
    },
    "eu": 5.3
+  }
+ },
+ "korjarv": {
+  "ev": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "legu": [
+   364,
+   540,
+   239,
+   140,
+   107
+  ],
+  "hany": [
+   11,
+   33,
+   56,
+   144,
+   97
+  ],
+  "mas": [
+   1,
+   5,
+   3,
+   9,
+   5
+  ],
+  "bakt": [
+   24,
+   33,
+   35,
+   89,
+   104
+  ],
+  "ossz": [
+   400,
+   611,
+   333,
+   381,
+   313
+  ],
+  "apolt": [
+   5758,
+   7856,
+   3549,
+   3903,
+   2815
+  ],
+  "dolg": [
+   1088,
+   1789,
+   723,
+   1002,
+   559
+  ],
+  "cdi": [
+   8417,
+   7585,
+   6970,
+   7057,
+   6910
+  ],
+  "mrk": [
+   7039,
+   6198,
+   6616,
+   6604,
+   6646
+  ],
+  "vaf": [
+   6039,
+   4715,
+   5011,
+   4892,
+   4739
+  ],
+  "fajl": {
+   "jarvany": "/uploads/Letoltheto_EEOJ_2021_2025_98c4490ad4.xlsx",
+   "cdi": "/uploads/Letoltheto_CDI_2021_2025_00f44c3f9f.xlsx",
+   "mrk": "/uploads/Letoltheto_MRK_2021_2025_a81ae28b2a.xlsx",
+   "vaf": "/uploads/Letoltheto_VAF_2021_2025_ca5fcad68c.xlsx"
   }
  }
 };
