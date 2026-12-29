@@ -6,9 +6,9 @@
 
 1. ONI szennyvízjelentés: szöveg + ábrák   2. ECDC és WHO: szomszédok, rendelői arányok
 3. ONI integrált jelentés: korcsoportok, kórház, minden vírus   4. mondatok újraírása   5. ellenőrzés
-Bármelyik ellenőrzés elbukik, hibával kilép, és az adat.js érintetlen marad.
-A nem légúti vírusok (jarvany.py) külön futnak: az ő hibájuk csak figyelmeztetés."""
-import csv, html, io, json, os, pathlib, re, sys, tempfile, urllib.parse, urllib.request
+Minden forrás külön fut: ha az egyik nem elérhető vagy megváltozott, annak a része a régi héten marad, a többi frissül.
+Ha a végső ellenőrzés bukik el, az adat.js érintetlen marad."""
+import copy, csv, html, io, json, os, pathlib, re, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
@@ -23,7 +23,11 @@ def le(url):
     p = os.environ.get("FRISSIT_PROBA")
     if p: return (pathlib.Path(p) / re.sub(r"[^\w.-]+", "_", urllib.parse.unquote(url.split("//", 1)[1]))[-90:]).read_bytes()
     r = urllib.request.Request(urllib.parse.quote(url, safe=":/?&=%$'(),"), headers={"User-Agent": "mifertozlema.hu heti frissito (+https://mifertozlema.hu)"})
-    return urllib.request.urlopen(r, timeout=120).read()
+    for var in (5, 20, 60, None):   # túlterhelt vagy épp nem válaszoló kiszolgálónál újrapróbáljuk
+        try: return urllib.request.urlopen(r, timeout=120).read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as x:
+            if var is None or getattr(x, "code", 500) not in (429, 500, 502, 503, 504): raise
+            print(f"  újrapróbálom {var} mp múlva: {x}"); time.sleep(var)
 
 def szoveg_(h):
     h = re.sub(r"(?is)<(script|style).*?</\1>", " ", h); h = re.sub(r"(?i)</(p|h\d|li|div|td|tr)>|<br[^>]*>", "\n", h)
@@ -210,16 +214,18 @@ def ellenoriz(a):
     if b: raise Hiba("ellenőrzés: " + "; ".join(b))
 
 if __name__ == "__main__":
-    a = olvas()
+    a = olvas(); legut = False; hibak = []
+    for f in (szennyviz, ecdc, integralt):
+        regi = copy.deepcopy(a)
+        try: legut |= bool(f(a))
+        except Exception as x: a = regi; hibak.append(f"{f.__name__}: {x}"); print(f"::warning::{hibak[-1]}")
     try:
-        legut = any([f(a) for f in (szennyviz, ecdc, integralt)])
         if legut: mondatok(a)
-    except Hiba as x: hiba = str(x); a = olvas(); legut = False
-    else: hiba = ""
+    except Exception as x: hibak.append(f"mondatok: {x}"); a = olvas(); legut = False
     tobbi = jarvany.frissit(a, le); j = a.get("jelent")
-    if not hiba and (not j or (date.today() - hetfo(*j["hetek"][-1])).days > 35): hiba = "a heti fertőző jelentés egy hónapja nem frissült"
+    if not hibak and (not j or (date.today() - hetfo(*j["hetek"][-1])).days > 35): hibak.append("a heti fertőző jelentés egy hónapja nem frissült")
     if legut or tobbi:
         try: ellenoriz(a); ment(a); print(f"KÉSZ: {a['ev']}. {a['het']}. hét")
         except Hiba as x: sys.exit(f"HIBA: {x}. Az adat.js nem változott.")
-    elif not hiba: print("Nincs új adat.")
-    if hiba: sys.exit(f"HIBA: {hiba}. Az érintett rész a régi héten maradt.")
+    elif not hibak: print("Nincs új adat.")
+    if hibak: sys.exit(f"HIBA: {'; '.join(hibak)}. Az érintett rész a régi héten maradt.")
