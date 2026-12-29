@@ -50,10 +50,10 @@ def frissit(a, le):
     L = {k: lapok(le(ALAP + u)) for k, u in fajl.items()}; ev = sorted(int(n) for n in L["jarvany"] if re.fullmatch(r"20\d\d", n))[-5:]
     if len(ev) < 5 or ev[-1] - ev[0] != 4 or ev[-1] < (regi.get("ev") or [0])[-1]: raise Hiba(f"kórházi járványok: furcsa évek {ev}")
     J = [osszeg(L["jarvany"][str(e)], e, JARVANY) for e in ev]
-    for e, j in zip(ev, J):
-        if sum(j[:3]) != j[3] or sum(j[4:7]) != j[7] or not 50 < j[3] + j[7] < 3000: raise Hiba(f"kórházi járványok, {e}: nem stimmel az összeg {j}")
+    for e, j in zip(ev, J):   # a 2024-es táblában egy járvány két típusnál is szerepel, ezért a kis eltérés nem hiba
+        if abs(sum(j[:3]) - j[3]) > 2 or abs(sum(j[4:7]) - j[7]) > 2 or not 50 < j[3] + j[7] < 3000: raise Hiba(f"kórházi járványok, {e}: nem stimmel az összeg {j}")
     egy = lambda k, nev, o: [osszeg(L[k][nev.format(e)], e, [o])[0] for e in ev]
-    uj = {"ev": ev, "legu": [j[4] for j in J], "hany": [j[5] for j in J], "mas": [j[6] for j in J], "bakt": [j[3] for j in J], "apolt": [j[8] + j[10] for j in J], "dolg": [j[9] + j[11] for j in J],
+    uj = {"ev": ev, "legu": [j[4] for j in J], "hany": [j[5] for j in J], "mas": [j[6] for j in J], "bakt": [j[3] for j in J], "ossz": [j[3] + j[7] for j in J], "apolt": [j[8] + j[10] for j in J], "dolg": [j[9] + j[11] for j in J],
           "cdi": egy("cdi", "{}", "cdi száma"), "mrk": egy("mrk", "{}_egysoros", "mrk fertőzések összes sz"), "vaf": egy("vaf", "{}", "fertőzésszám"), "fajl": fajl}
     if any(not 300 < x < 40000 for k in ("cdi", "mrk", "vaf") for x in uj[k]): raise Hiba("kórházi fertőzések: gyanús számok")
     a["korjarv"] = uj; print("kórházi járványok:", {k: v for k, v in uj.items() if k != "fajl"}); return True
