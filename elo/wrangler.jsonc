@@ -1,0 +1,10 @@
+{
+  "name": "mifertozlema-elo",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "ELO", "class_name": "Elo" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Elo"] }]
+}

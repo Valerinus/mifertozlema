@@ -1,0 +1,1 @@
+{const k=(window.BEALLITAS||{}).kezelo||{};if(k.nev&&k.email){const p=document.getElementById('kez'),a=document.createElement('a');a.href='mailto:'+k.email;a.textContent=k.email;p.textContent='A mifertozlema.hu üzemeltetője: '+k.nev+'. Elérhetőség: ';p.append(a)}}

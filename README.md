@@ -9,6 +9,8 @@ Heti vírushelyzet Magyarországon: szennyvíz, rendelők, kórházak, hasmenés
 | `terkep.js` | Térképi körvonalak (Natural Earth, közkincs) |
 | `index.html` | Szerkezet és stílus |
 | `betu/` | Sofia Sans, SIL Open Font License |
+| `elo/` | A „Te hogy vagy ma?” jelzések kis szervere (Cloudflare) |
+| `adatkezeles.html` | Adatkezelési tájékoztató |
 | `eszkoz/` | Heti leolvasó és letöltő programok |
 | `beallitas.js` | GoatCounter-kód a látogatásméréshez |
 | `.github/workflows/oldal.yml` | Napközben kétóránként megnézi, van-e új jelentés, frissít és feltölt |

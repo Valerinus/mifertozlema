@@ -160,6 +160,50 @@ pj.c.addEventListener('pointermove',e=>{const b=pj.c.getBoundingClientRect(),r=p
  const mx=Math.max(...KK.map(q=>g[q[0]]));$('kik').innerHTML=KK.map(([k,n,l])=>`<div><canvas id="k_${k}" aria-hidden="true"></canvas><b>${n}</b><p>${l}</p><div><div class="sav" style="--c:#f8eef4"><span>nálunk</span><i style="width:${sza(h[k])/mx*100}%"></i><b>${tz(Math.round(sza(h[k])*10)/10)}%</b></div><div class="sav" style="--c:#c9a3d6"><span>Németország</span><i style="width:${g[k]/mx*100}%"></i><b>${g[k]}%</b></div></div></div>`).join('');
  KK.forEach(([k],n)=>jelenet('k_'+k,()=>64,(x,w,H,t)=>uszo(x,k,w/2,H/2+Math.sin(t+n)*2,62,t*.25*(n%2?1:-1))))}
 
+// ---- élő számláló a heti átlagból ----
+{const a=D.ari[D.ari.length-1],h=D.hetek[D.hetek.length-1],k0=Date.now(),e=$('miosz');let v=0;
+ $('miof').textContent=`Becslés, nem élő mérés: ${nevelo(h)} ${h}. heti ${sz(a)} esetből számolt átlag.`;
+ setInterval(()=>{const n=Math.floor((Date.now()-k0)/1000*a/604800);if(n===v)return;v=n;e.textContent=sz(n);e.classList.remove('ug');void e.offsetWidth;e.classList.add('ug')},250)}
+
+// ---- te hogy vagy ma? ----
+{const B=window.BEALLITAS||{},K=B.kezelo||{};if(B.elo&&K.nev&&K.email){$('te').hidden=$('tenav').hidden=false;
+ const TU={ok:['Jól vagyok','#4c9f70','jól van'],torok:['Kapar a torkom','#f0913a','kapar a torka'],natha:['Folyik az orrom','#c9a3d6','folyik az orra'],kohoges:['Köhögök','#3f97e0','köhög'],laz:['Lázas vagyok','#f0413c','lázas'],has:['Hányok, megy a hasam','#8fae33','hányás, hasmenés']};
+ const MI=['Szabolcs-Szatmár-Bereg','Békés','Hajdú-Bihar','Csongrád-Csanád','Csongrád-Csanád','Győr-Moson-Sopron','Vas','Bács-Kiskun','Zala','Somogy','Baranya','Borsod-Abaúj-Zemplén','Nógrád','Komárom-Esztergom','Pest','Jász-Nagykun-Szolnok','Fejér','Veszprém','Tolna','Heves'];
+ const ABC=Object.keys(T.mk).sort((a,b)=>a.localeCompare(b,'hu')),be=new Set(),ma=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()},ELEG=30;
+ let A=null,megye='',lattuk=new Set(),hull=[],elso=true,kuldes=false,hibas=false;const olv=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ir2=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ $('teme').insertAdjacentHTML('beforeend',ABC.map(m=>`<option>${m}</option>`).join(''));megye=T.mk[olv('mfl-megye')]?olv('mfl-megye'):'';$('teme').value=megye;
+ $('tun').innerHTML=Object.keys(TU).map(k=>`<button data-k="${k}" aria-pressed="false"><i style="--c:${TU[k][1]}"></i>${TU[k][0]}</button>`).join('');
+ const kesz=()=>olv('mfl-jelzes')===ma(),te=()=>kesz()?'':' Bökd be te is, három másodperc.',gomb2=()=>{const z=kesz();for(const b of $('tun').children){b.setAttribute('aria-pressed',be.has(b.dataset.k));b.disabled=z}$('kuld').disabled=z||kuldes||!be.size||!megye;if(z&&!$('teuz').textContent)$('teuz').textContent='Ma már jeleztél, köszönjük. Holnap újra megkérdezzük.'};
+ $('tun').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;if(be.has(k))be.delete(k);else{if(k==='ok')be.clear();else be.delete('ok');be.add(k)}gomb2()};
+ const valaszt=m=>{megye=m;$('teme').value=m;if(m)ir2('mfl-megye',m);gomb2();j.ujra()};$('teme').onchange=e=>valaszt(e.target.value);
+ // térkép
+ const pt=(p,x,y)=>{let b=false;for(let i=0,k=p.length-2;i<p.length;k=i,i+=2)if(p[i+1]>y!==p[k+1]>y&&x<(p[k]-p[i])*(y-p[i+1])/(p[k+1]-p[i+1])+p[i])b=!b;return b},arany2=m=>{const q=A&&A.megye[m];return q&&!q.keves?(q.beteg||0)/q.fo:null};
+ const potty=[];for(const m of ABC)for(let i=0;i<9;i++)potty.push({m,i,a:rnd()*TAU,r:10+rnd()*(m==='Budapest'?12:26),v:.25+rnd()*.5});
+ const j=jelenet('telcan',w=>T.h*w/1000,(x,w,h,t)=>{const s=w/1000,sm=w<560;x.lineJoin='round';vonal(x,T.hatar,s,0,1);x.fillStyle='#33203f';x.fill();
+  T.megye.forEach((p,i)=>{const a=arany2(MI[i]);vonal(x,p,s,0,1);if(a!=null){x.fillStyle=rgba('#f0413c',.08+.62*a);x.fill()}x.strokeStyle='#6b4a78';x.lineWidth=.8;x.stroke()});
+  T.megye.forEach((p,i)=>{if(MI[i]===megye){vonal(x,p,s,0,1);x.strokeStyle='#fff';x.lineWidth=2.2;x.stroke()}});
+  for(const[n,p]of T.lyuk){const a=arany2(n);vonal(x,p,s,0,1);x.fillStyle='#33203f';x.fill();if(a!=null){x.fillStyle=rgba('#f0413c',.08+.62*a);x.fill()}x.strokeStyle=n!=='Budapest'?'rgba(107,74,120,.45)':megye===n?'#fff':'#8d679b';x.lineWidth=n===megye&&n==='Budapest'?2.2:.8;x.stroke()}
+  vonal(x,T.hatar,s,0,1);x.strokeStyle='#cdb0d2';x.lineWidth=sm?1.2:1.7;x.stroke();
+  if(A)for(const p of potty){const q=A.megye[p.m];if(!q||q.keves||p.i>=Math.min(9,Math.ceil(q.fo/4)))continue;const ks=Object.keys(TU).filter(k=>q[k]),ossz=ks.reduce((n,k)=>n+q[k],0);let c=(p.i+.5)/Math.min(9,Math.ceil(q.fo/4))*ossz,k=ks[0];for(const z of ks){k=z;c-=q[z];if(c<=0)break}
+   const[mx,my]=T.mk[p.m];x.fillStyle=TU[k][1];x.beginPath();x.arc((mx+Math.cos(p.a+t*p.v)*p.r)*s,(my+Math.sin(p.a*1.7+t*p.v)*p.r*.8)*s,sm?2.6:4,0,TAU);x.fill()}
+  hull=hull.filter(q=>t-q.t0<2.4||all&&t-q.t0<.1);for(const q of hull){if(q.t0===0)q.t0=t;const f=(t-q.t0)/2.4,[mx,my]=q.m?T.mk[q.m]:[500,h/s/2];x.strokeStyle=rgba(q.c,1-f);x.lineWidth=2.5;for(const g of[0,.25]){const z=clamp(f-g,0,1);x.beginPath();x.arc(mx*s,my*s,(8+z*(q.m?90:260))*s+3,0,TAU);x.stroke()}}
+  if(!A||!(A.orszag.fo>0)){x.font=`900 ${sm?22:32}px ${DISP}`;x.textAlign='center';x.fillStyle=INK;x.fillText(hibas?'most nem érhető el':A?'még senki nem jelzett ma':'betöltés',w/2,h/2);x.textAlign='left'}});
+ j.c.addEventListener('click',e=>{const b=j.c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*1000,py=(e.clientY-b.top)/b.width*1000,q=T.mk.Budapest;if(Math.hypot(px-q[0],py-q[1])<34)return valaszt('Budapest');const l=T.lyuk.find(z=>pt(z[1],px,py));if(l)return valaszt(l[0]);const i=T.megye.findIndex(p=>pt(p,px,py));if(i>=0)valaszt(MI[i])});
+ const rajzol=()=>{const O=(A&&A.orszag)||{},n=O.fo||0;
+  $('telead').textContent=n>=ELEG?`${sz(n)} látogató jelzett az elmúlt 24 órában, ${Math.round((O.beteg||0)/n*100)} százalékuk érzi betegnek magát.${te()}`:n?`Még gyűjtjük: eddig ${n} jelzés jött az elmúlt 24 órában. ${ELEG}-nál mutatjuk meg az arányokat.${te()}`:'A hivatalos számok hetente jönnek, a torkod viszont ma kapar. Bökd be, hogy vagy, három másodperc.';
+  $('arsor').innerHTML=n>=ELEG?Object.keys(TU).map(k=>[k,(O[k]||0)/n*100]).sort((a,b)=>b[1]-a[1]).map(([k,p])=>`<div><span>${TU[k][2]}</span><s style="--c:${TU[k][1]}"><i style="width:${p}%"></i></s><b>${Math.round(p)}%</b></div>`).join(''):'';
+  const F=(A&&A.friss||[]).slice(0,4);$('efriss').innerHTML=F.map(f=>`<li class="${!elso&&!lattuk.has(f.id)?'uj':''}"><i class="pont" style="--c:${TU[f.t[0]][1]}"></i><span>${f.perc?f.perc+' perce':'most'}: ${f.t.filter(k=>TU[k]).map(k=>TU[k][2]).join(', ')}${f.m&&T.mk[f.m]?' · '+f.m:''}</span></li>`).join('');
+  for(const f of A&&A.friss||[]){if(!lattuk.has(f.id)&&!elso)hull.push({m:T.mk[f.m]?f.m:null,c:TU[f.t[0]][1],t0:0});lattuk.add(f.id)}elso=false;j.ujra()};
+ const jo2=d=>d&&d.orszag&&d.megye&&Array.isArray(d.friss)&&d.friss.every(f=>Array.isArray(f.t)&&f.t.length&&f.t.every(k=>TU[k]));
+ const hoz=async()=>{try{const r=await fetch(B.elo+'/ma',{cache:'no-store',credentials:'omit',referrerPolicy:'origin'});const d=await r.json();if(!r.ok||!jo2(d))throw 0;A=d;hibas=false;rajzol()}catch(e){hibas=!A;if(!A)rajzol()}};
+ let latszik=false,ut=0;new IntersectionObserver(e=>{latszik=e[0].isIntersecting;if(latszik&&Date.now()-ut>15e3){ut=Date.now();hoz()}},{rootMargin:'200px'}).observe($('te'));
+ setInterval(()=>{if(latszik&&!document.hidden&&Date.now()-ut>19e3){ut=Date.now();hoz()}},5e3);
+ $('kuld').onclick=async()=>{if(!be.size||!megye||kuldes)return;kuldes=true;gomb2();$('teuz').textContent='Küldöm…';let u='Nem sikerült elküldeni. Próbáld újra egy perc múlva.';
+  try{const r=await fetch(B.elo+'/jelzes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:[...be],m:megye}),credentials:'omit',referrerPolicy:'origin'}),d=await r.json();
+   if(r.ok&&d.koszi){ir2('mfl-jelzes',ma());u=be.has('ok')?'Köszönjük, beleszámoltunk. Maradj is így!':'Köszönjük, beleszámoltunk. Jobbulást!';setTimeout(hoz,5200)}else if(r.status===429)u='Innen ma már sok jelzés jött, vagy túl sokan jeleznek egyszerre. Próbáld később.'}catch(e){}
+  kuldes=false;$('teuz').textContent=u;gomb2()};
+ gomb2();rajzol()}}
+
 // ---- hasmenésjárványok ----
 if(D.jelent){const J=D.jelent,H=J.hetek,U2=H.length-1,mk=T.mk,GY=J.jarvany.map((q,i)=>({...q,i:H.findIndex(h=>h[0]===q.ev&&h[1]===q.het),s:0,x:0,y:0,r:0,f:i*1.7})).filter(q=>q.i>=0&&mk[q.m]);
  const TI={kalici:{n:'kalicivírust talált a labor',c:W.kalici.c},rota:{n:'rotavírust talált a labor',c:W.rota.c},adeno:{n:'adenovírust talált a labor',c:'#c9a3d6'},bakt:{n:'baktérium, nem vírus',c:'#e07b54'},'':{n:'ismeretlen, vagy még vizsgálták',c:'#a58bb5'}};
@@ -301,7 +345,7 @@ $('bet').onclick=e=>{const b=e.target.dataset.b;if(b){bt=b;lef=BT[b].e[0][0];olt
 
 for(const[u,n,l]of D.forrasok){const li=document.createElement('li'),a=document.createElement('a');a.href=u;a.textContent=n;li.append(a,': '+l);$('forr').append(li)}
 // ---- látogatásszámláló: süti nélkül, csak az éles címen, és csak ha a beallitas.js-ben van kód ----
-{const k=(window.BEALLITAS||{}).goatcounter,el=/(^|\.)mifertozlema\.hu$/.test(location.hostname);$('adatv').textContent=k?'Az oldal nem használ sütit. A látogatások számát a GoatCounter méri, személyes azonosító nélkül.':'Az oldal nem használ sütit, és nem gyűjt adatot rólad.';
+{const k=(window.BEALLITAS||{}).goatcounter,el=/(^|\.)mifertozlema\.hu$/.test(location.hostname);$('adatv').textContent=k?'Az oldal nem használ sütit. A látogatások számát a GoatCounter méri, személyes azonosító nélkül. ':'Az oldal nem használ sütit. ';{const b=window.BEALLITAS||{};if((b.kezelo||{}).nev&&b.kezelo.email)$('adatv').insertAdjacentHTML('beforeend','<a href="adatkezeles.html">Adatkezelési tájékoztató</a>')}
  if(k&&el&&!navigator.webdriver){let r='';try{r=document.referrer?new URL(document.referrer).origin:''}catch(e){}new Image().src=`https://${encodeURIComponent(k)}.goatcounter.com/count?p=${encodeURIComponent(location.pathname)}&t=${encodeURIComponent(document.title)}&r=${encodeURIComponent(r)}&s=${screen.width}&rnd=${Math.random().toString(36).slice(2,8)}`}}
 frissit();gfr();oltfr();requestAnimationFrame(kor);
 document.fonts&&document.fonts.ready.then(()=>{alap=null;jel.forEach(j=>j.kell=true)});
