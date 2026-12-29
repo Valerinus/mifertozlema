@@ -164,7 +164,7 @@ pj.c.addEventListener('pointermove',e=>{const b=pj.c.getBoundingClientRect(),r=p
 if(D.jelent){const J=D.jelent,H=J.hetek,U2=H.length-1,mk=T.mk,GY=J.jarvany.map((q,i)=>({...q,i:H.findIndex(h=>h[0]===q.ev&&h[1]===q.het),s:0,x:0,y:0,r:0,f:i*1.7})).filter(q=>q.i>=0&&mk[q.m]);
  const TI={kalici:{n:'kalicivírust talált a labor',c:W.kalici.c},rota:{n:'rotavírust talált a labor',c:W.rota.c},adeno:{n:'adenovírust talált a labor',c:'#c9a3d6'},bakt:{n:'baktérium, nem vírus',c:'#e07b54'},'':{n:'ismeretlen, vagy még vizsgálták',c:'#a58bb5'}};
  let hi=U2,v=GY.filter(q=>q.k==='kalici').sort((a,b)=>b.i-a.i||b.b-a.b)[0]||GY[GY.length-1],ido2=0,alap2=null;const hn=i=>`${H[i][1]}. hét`;
- $('jcs').max=U2;$('jcs').value=U2;$('jido').textContent=`a ${hn(0).replace('hét','héttől')} ${nevelo(H[U2][1])} ${hn(U2).replace('hét','hétig')}`;
+ $('jcs').max=U2;$('jcs').value=U2;$('jido').textContent=`${nevelo(H[0][1])} ${hn(0).replace('hét','héttől')} ${nevelo(H[U2][1])} ${hn(U2).replace('hét','hétig')}`;
  const j=jelenet('jcan',w=>T.h*w/1000,(x,w,h,t,dt)=>{if(!alap2)rajz2(w,h);x.drawImage(alap2,0,0,w,h);
   for(const q of GY){const cel=q.i<=hi?1:0;q.s=all?cel:q.s+(cel-q.s)*Math.min(1,dt*6);if(q.s<.02)continue;const c=TI[q.k].c,r=q.r*q.s,friss=hi-q.i<4;
    if(q.s<.97&&cel){x.fillStyle=c;x.globalAlpha=1-q.s;for(let i=0;i<9;i++){const a=i/9*TAU+q.f,z=q.r*(.5+q.s*1.2);x.beginPath();x.arc(q.x+Math.cos(a)*z,q.y+Math.sin(a)*z,2.2,0,TAU);x.fill()}x.globalAlpha=1}
@@ -201,11 +201,11 @@ else for(const i of['has','tobbi'])$(i).hidden=true;
 {const S=window.SZOMSZED,O=D.szomszed.lista,C=D.has||{},NE=C.nep||{};let r='cov',val='HU';const bv={};
  // bejelentett esetek: heti átlag 100 ezer lakosra
  const HB2=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'],raga=n=>HB2[n-1]+(/[aáoóuú][^eéiíöőüű]*$/.test(HB2[n-1])?'ban':'ben');
- const hetente=(k,db,nap,info)=>({p:db/(nap/7)/(NE[k]*10),info:`${sz(db)} eset ${info}`});
+ const hetek2=(a,b)=>`${nevelo(a)} ${a===b?a:a+'–'+b}. héten`,hetente=(k,db,nap,info)=>({p:db/(nap/7)/(NE[k]*10),info:`${sz(db)} eset ${info}`});
  for(const o of O){const k=o.k;
-  if(k==='HU'&&D.jelent){const H=D.jelent.hetek,u=H.length-1;for(const q of['rota','hepa']){const s=D.jelent.lista[q].sor.slice(-4),jo=s.filter(v=>v!=null);if(jo.length)o[q]=hetente(k,jo.reduce((a,b)=>a+b,0),jo.length*7,`a ${H[u-3][1]}–${H[u][1]}. héten`)}o.norohiany='nincs külön szám'}
+  if(k==='HU'&&D.jelent){const H=D.jelent.hetek,u=H.length-1;for(const q of['rota','hepa']){const s=D.jelent.lista[q].sor.slice(-4),jo=s.filter(v=>v!=null);if(jo.length)o[q]=hetente(k,jo.reduce((a,b)=>a+b,0),jo.length*7,hetek2(H[u-3][1],H[u][1]))}o.norohiany='nincs külön szám'}
   if(k==='AT'&&C.AT){const n=new Date(C.AT.ev,C.AT.ho,0).getDate();for(const[q,f]of[['noro','noro'],['rota','rota'],['hepa','hepa']])o[q]=hetente(k,C.AT[f],n,raga(C.AT.ho))}
-  if(k==='SI'&&C.SI){const c=C.SI.cum,z=c[c.length-1],e=c.find(v=>v[0]===z[0]&&z[1]-v[1]<=5&&v[1]<z[1]);if(e)['noro','rota'].forEach((q,i)=>o[q]=hetente(k,Math.max(0,z[2+i]-e[2+i]),(z[1]-e[1])*7,`a ${e[1]+1}–${z[1]}. héten`))}
+  if(k==='SI'&&C.SI){const c=C.SI.cum,z=c[c.length-1],e=c.find(v=>v[0]===z[0]&&z[1]-v[1]<=5&&v[1]<z[1]);if(e)['noro','rota'].forEach((q,i)=>o[q]=hetente(k,Math.max(0,z[2+i]-e[2+i]),(z[1]-e[1])*7,hetek2(e[1]+1,z[1])))}
   if(k==='SK'&&C.SK){const h=C.SK.hepa;o.hepa=hetente(k,h.db,h.nap,`egy hét alatt, ${raga(+h.ig.slice(5,7))}`)}
   if(C.kanyaro&&C.kanyaro.db[k]!=null)o.morb={p:C.kanyaro.db[k]/NE[k],info:`${sz(C.kanyaro.db[k])} eset 12 hónap alatt`}}
  const RE={cov:{n:'Koronavírus',c:V.cov.c,v:'cov'},inf:{n:'Influenza',c:V.infa.c,v:'infa'},rsv:{n:'RSV',c:V.rsv.c,v:'rsv'},noro:{n:'Norovírus (kalici)',c:W.kalici.c,v:'kalici'},rota:{n:'Rotavírus',c:W.rota.c,v:'rota'},hepa:{n:'Hepatitis A',c:W.hepa.c,v:'hepa'},morb:{n:'Kanyaró',c:W.morb.c,v:'morb'}};
