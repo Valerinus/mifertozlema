@@ -30,7 +30,7 @@ def osszeg(sorok, ev, oszlopok):
     """Az adott év intézményeinek összege oszloponként; az oszlopot a fejléc eleje azonosítja."""
     i = next((i for i, r in enumerate(sorok) if simit(r.get("A")) == "surveillance év"), None)
     if i is None: raise Hiba(f"{ev}: nincs fejléc")
-    ki = []; adat = [r for r in sorok[i + 1:] if simit(r.get("A")).split(".")[0] == str(ev) and simit(r.get("B")) and not simit(r.get("B")).startswith(("össz", "orsz"))]
+    ki = []; adat = [r for r in sorok[i + 1:] if simit(r.get("A")).split(".")[0] == str(ev) and simit(r.get("B")) and not re.match(r"(országos )?össz", simit(r.get("B")))]
     if not 40 <= len(adat) <= 200: raise Hiba(f"{ev}: {len(adat)} intézmény")
     for o in oszlopok:
         b = [k for k, v in sorok[i].items() if simit(v).startswith(o)]
