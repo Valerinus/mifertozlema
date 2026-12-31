@@ -2,6 +2,7 @@
 // Tartósan csak óránkénti, megyénkénti összesített számokat tárol. IP-címet, nevet, eszközazonosítót nem ír lemezre és nem naplóz.
 // A Durable Object pár másodperc tétlenség után kikerül a memóriából, ezért ami kell, az a tárban van, és az ébresztő takarítja.
 import { DurableObject } from 'cloudflare:workers';
+export { Hirek } from './hirek.js';
 
 export const TUNET = ['ok', 'torok', 'natha', 'kohoges', 'laz', 'has'];
 export const MEGYE = ['Bács-Kiskun', 'Baranya', 'Békés', 'Borsod-Abaúj-Zemplén', 'Budapest', 'Csongrád-Csanád', 'Fejér', 'Győr-Moson-Sopron', 'Hajdú-Bihar', 'Heves', 'Jász-Nagykun-Szolnok', 'Komárom-Esztergom', 'Nógrád', 'Pest', 'Somogy', 'Szabolcs-Szatmár-Bereg', 'Tolna', 'Vas', 'Veszprém', 'Zala'];
@@ -22,6 +23,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...H, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
     const elo = env.ELO.get(env.ELO.idFromName('mifertozlema'));
     if (req.method === 'GET' && u.pathname === '/ma') return ki(await elo.ma());
+    if (req.method === 'GET' && u.pathname === '/hirek') return ki(await env.HIREK.get(env.HIREK.idFromName('hirek')).lista(), 200, { 'Cache-Control': 'public, max-age=60' });
     if (req.method === 'POST' && u.pathname === '/jelzes') {
       if (!jo(o) && !helyi) return ki({ hiba: 'innen nem lehet jelezni' }, 403);
       if (!(req.headers.get('Content-Type') || '').startsWith('application/json') || +(req.headers.get('Content-Length') || 0) > 300) return ki({ hiba: 'rossz kérés' }, 400);
@@ -33,6 +35,7 @@ export default {
     }
     return ki({ hiba: 'nincs ilyen' }, 404);
   },
+  async scheduled(_, env) { await env.HIREK.get(env.HIREK.idFromName('hirek')).frissit(); },
 };
 
 export class Elo extends DurableObject {

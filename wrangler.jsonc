@@ -6,6 +6,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
-  "durable_objects": { "bindings": [{ "name": "ELO", "class_name": "Elo" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Elo"] }]
+  "durable_objects": { "bindings": [{ "name": "ELO", "class_name": "Elo" }, { "name": "HIREK", "class_name": "Hirek" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Elo"] }, { "tag": "v2", "new_sqlite_classes": ["Hirek"] }],
+  "triggers": { "crons": ["*/20 * * * *"] }
 }
