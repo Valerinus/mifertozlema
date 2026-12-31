@@ -72,13 +72,14 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--i
  <div class="fej">
   <div>
    <h1 aria-label="Mi fertőz le ma?">MI FERTŐZ LE MA<svg viewBox="0 0 58 100" aria-hidden="true"><path d="M9 33C9 14 20 7 30 7s21 8 21 21c0 17-21 17-21 36" fill="none" stroke="#f8eef4" stroke-width="13"/><path d="M19.500 58h21v9h-21z" fill="#d3bfd0"/><path class="csepp" d="M30 66c4 6 5 8 5 10a5 5 0 0 1-10 0c0-2 1-4 5-10z" fill="#8fb7a8"/><g class="viri"><g id="hviri" stroke="#ea5f92" stroke-width="2.400" stroke-linecap="round"></g><circle cx="30" cy="91" r="7.500" fill="#ea5f92"/><circle cx="27.500" cy="88.500" r="2" fill="#f9b3cb"/></g></svg></h1>
-   <p style="font-size:18px;color:var(--ink2)">Heti helyzetjelentés arról, mi kering az országban: a szennyvízből, a rendelőkből és a kórházakból.</p>
+   <p style="font-size:18px;color:var(--ink2)">Mi kering az országban? Heti mérések a szennyvízből, a rendelőkből és a kórházakból, közben friss hírek és élő jelzések.</p>
   </div>
   <div class="het"><div class="sor" style="justify-content:space-between"><b id="hetcim"></b><span id="kora" style="font-size:14px;color:var(--ink2)"></span></div>
    <div class="ut"><span>mintavétel<br><i id="ut1"></i></span><span>közlés<br><i id="ut2"></i></span><span>következő<br><i id="ut3"></i></span></div></div>
  </div>
  <p id="mio"><i class="eb" aria-hidden="true"></i><span>Mióta itt vagy, <b class="num" id="miosz">0</b> ember fordult orvoshoz légúti panasszal.<small id="miof"></small></span></p>
- <nav aria-label="Tartalom"><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi vírus</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
+<p id="hisor" hidden><a href="#hirek"><b>Friss hír</b><span id="hicim"></span></a></p>
+ <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi vírus</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
 </div></header>
 
 <style>
@@ -119,9 +120,21 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 .tun{display:flex;flex-wrap:wrap;gap:8px}.tun button{display:flex;gap:9px;align-items:center;min-height:48px}.tun i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 .tj label{display:block;font-weight:600;margin:18px 0 6px}.tj select{width:100%;max-width:340px;min-height:48px;font:600 16px/1.2 var(--body,"Sofia Sans",system-ui,sans-serif);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
 #kuld{margin-top:16px;min-height:52px;padding:12px 22px;font-size:17px;font-weight:700;background:var(--ink);color:#22142b}#kuld:disabled{opacity:.45}#teuz{min-height:1.4em;margin:12px 0 0;font-weight:600}
+#hican{cursor:pointer;touch-action:pan-y}#hisor{margin:14px 0 0}#hisor a{display:flex;gap:12px;align-items:baseline;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4}#hisor b{flex:none;font:700 12.5px/1 var(--body);background:#f0413c;color:#fff;padding:5px 8px;border-radius:3px;position:relative;top:-1px}#hisor span{min-width:0;transition:opacity .35s}#hisor small{color:var(--ink3);font-size:13.5px;white-space:nowrap}
+#hilist{list-style:none;margin:0;padding:0}#hilist li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}#hilist a{color:var(--ink);text-decoration:none}#hilist a:hover,#hilist a:focus-visible{text-decoration:underline}#hilist small{display:flex;gap:8px;align-items:baseline;color:var(--ink3);font-size:13.5px;margin-bottom:3px}#hilist small .pont{flex:none}#hirek .mi .eb{display:inline-block;margin-right:8px}#hirek .tk{align-items:start}@media(min-width:900px){#hirek .tk{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:44px}}#hitobb{margin-top:12px}
 #telcan{cursor:pointer;touch-action:pan-y}.arsor{display:grid;gap:9px;margin-top:14px}.arsor div{display:grid;grid-template-columns:150px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px;color:var(--ink2)}.arsor s{display:block;height:10px;background:rgba(255,255,255,.07);border-radius:2px;text-decoration:none}.arsor s i{display:block;height:100%;background:var(--c);border-radius:0 3px 3px 0;transition:width .6s}.arsor b{font:700 18px/1 var(--disp);color:var(--ink);text-align:right}
 #efriss{list-style:none;margin:12px 0 0;padding:0;font-size:15px;color:var(--ink2)}#efriss li{display:flex;gap:9px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}#efriss li.uj{animation:fu .7s}@keyframes fu{from{background:rgba(234,95,146,.35)}}
 </style>
+<section class="band b2" id="hirek" hidden><div class="in">
+ <p class="mi"><i class="eb"></i> <span id="hiido"></span></p>
+ <h2>Mi történt az elmúlt napokban?</h2>
+ <p class="lead" id="hilead" aria-live="polite"></p>
+ <div class="tk"><canvas id="hican" role="img" aria-label="Magyarország térképe: melyik megyéből jött friss hír fertőzésről vagy látogatási tilalomról. A hírek a térkép melletti listában is szerepelnek."></canvas>
+  <div><ul id="hilist"></ul><button id="hitobb" hidden></button></div></div>
+ <div class="jel" id="hijel"></div>
+ <p class="apro">Ezek sajtóhírek és hatósági közlemények címei, nem mérések. Gép válogatja őket a megyei lapokból, néhány országos lapból és az ONI közleményeiből, ezért becsúszhat oda nem illő, és ki is maradhat valami. Az a megye világít, amelyikről a cím szól, vagy amelyiknek a lapja helyi hírként közölte. Látogatás előtt a kórház honlapján nézd meg, él-e még a tilalom.</p>
+</div></section>
+
 <section class="band b3" id="te" hidden><div class="in">
  <p class="mi"><i class="eb" style="display:inline-block;margin-right:9px" aria-hidden="true"></i>Élő jelzések a látogatóktól, az elmúlt 24 órából</p>
  <h2>Te hogy vagy ma?</h2>

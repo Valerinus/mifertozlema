@@ -165,6 +165,37 @@ pj.c.addEventListener('pointermove',e=>{const b=pj.c.getBoundingClientRect(),r=p
  $('miof').textContent=`Becslés, nem élő mérés: ${nevelo(h)} ${h}. heti ${sz(a)} esetből számolt átlag.`;
  setInterval(()=>{const n=Math.floor((Date.now()-k0)/1000*a/604800);if(n===v)return;v=n;e.textContent=sz(n);e.classList.remove('ug');void e.offsetWidth;e.classList.add('ug')},250)}
 
+// ---- friss hírek ----
+{const B=window.BEALLITAS||{};if(B.elo){const FA={til:['látogatási tilalom','#f0413c'],leg:['légúti','#a36fd6'],has:['hányás, hasmenés','#93a52e'],mas:['más fertőzés','#e6a13a'],fel:['feloldott tilalom','#4c9f70']},HN=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+ const MI=['Szabolcs-Szatmár-Bereg','Békés','Hajdú-Bihar','Csongrád-Csanád','Csongrád-Csanád','Győr-Moson-Sopron','Vas','Bács-Kiskun','Zala','Somogy','Baranya','Borsod-Abaúj-Zemplén','Nógrád','Komárom-Esztergom','Pest','Jász-Nagykun-Szolnok','Fejér','Veszprém','Tolna','Heves'];
+ let H=null,megye='',mind=false,sor=0,j=null;const mikor=t=>{const p=Math.max(0,Math.round((Date.now()-t)/6e4)),d=new Date(t);return p<2?'most':p<60?p+' perce':p<1440?Math.floor(p/60)+' órája':`${HN[d.getMonth()]} ${d.getDate()}.`};
+ const pt=(p,x,y)=>{let b=false;for(let i=0,k=p.length-2;i<p.length;k=i,i+=2)if(p[i+1]>y!==p[k+1]>y&&x<(p[k]-p[i])*(y-p[i+1])/(p[k+1]-p[i+1])+p[i])b=!b;return b};
+ // megyénként a legfontosabb hír színe: tilalom, aztán a legfrissebb
+ const M={},el=(n,a,...g)=>{const e=document.createElement(n);Object.assign(e,a);e.append(...g);return e},jel2=k=>{const i=el('i',{className:'pont'});i.style.setProperty('--c',FA[k][1]);return i};
+ const lista=()=>{const L=H.hir.filter(h=>!megye||h.m===megye),n=mind?L.length:6;$('hilist').replaceChildren(...L.slice(0,n).map(h=>{const a=el('a',{href:h.u,rel:'noopener',target:'_blank',textContent:h.c});return el('li',{},el('small',{},jel2(h.k),el('span',{textContent:`${FA[h.k][0]} · ${h.m&&T.mk[h.m]?h.m+' · ':''}${h.f}${h.n>1?` és még ${h.n-1} lap`:''} · ${mikor(h.t)}`})),a)}));
+  $('hitobb').hidden=!megye&&L.length<=6;$('hitobb').textContent=megye?`Minden megye (${H.hir.length} hír)`:mind?'Kevesebb':`Mind a ${L.length} hír`};
+ $('hitobb').onclick=()=>{if(megye)megye='';else mind=!mind;lista();j.ujra()};
+ const rajz=(x,w,h,t)=>{const s=w/1000,sm=w<560;x.lineJoin='round';vonal(x,T.hatar,s,0,1);x.fillStyle='#33203f';x.fill();
+  T.megye.forEach((p,i)=>{const q=M[MI[i]];vonal(x,p,s,0,1);if(q){x.fillStyle=rgba(FA[q.k][1],all?.42:.34+.12*Math.sin(t*2+i));x.fill()}x.strokeStyle='#6b4a78';x.lineWidth=.8;x.stroke()});
+  for(const[n,p]of T.lyuk){const q=M[n];vonal(x,p,s,0,1);x.fillStyle='#33203f';x.fill();if(q){x.fillStyle=rgba(FA[q.k][1],.42);x.fill()}x.strokeStyle=n==='Budapest'?'#8d679b':'rgba(107,74,120,.45)';x.lineWidth=.8;x.stroke()}
+  vonal(x,T.hatar,s,0,1);x.strokeStyle='#cdb0d2';x.lineWidth=sm?1.2:1.7;x.stroke();
+  for(const m in M){const q=M[m],[a,b]=T.mk[m],X=a*s,Y=b*s,R=sm?10:17,c=FA[q.k][1];if(!all){const f=(t*.55+a*.003)%1;x.strokeStyle=rgba(c,1-f);x.lineWidth=2;x.beginPath();x.arc(X,Y,R+f*R*1.5,0,TAU);x.stroke()}
+   x.fillStyle=c;x.beginPath();x.arc(X,Y,R,0,TAU);x.fill();if(m===megye){x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke()}
+   if(q.k==='til'){x.fillStyle='#fff';x.fillRect(X-R*.58,Y-R*.17,R*1.16,R*.34)}else{x.fillStyle='#1d1225';x.font=`900 ${R*1.25}px ${DISP}`;x.textAlign='center';x.textBaseline='middle';x.fillText(q.n,X,Y+R*.06);x.textAlign='left';x.textBaseline='alphabetic'}}};
+ const kiir=()=>{for(const k in M)delete M[k];for(const h of H.hir)if(h.m&&T.mk[h.m]){const q=M[h.m]||(M[h.m]={k:h.k,n:0});q.n++;if(h.k==='til'&&q.k!=='fel')q.k='til'}
+  const het=H.hir.filter(h=>Date.now()-h.t<6048e5).length,ti=Object.keys(M).filter(m=>M[m].k==='til');
+  $('hiido').textContent=`Utoljára ${mikor(H.ido)} néztük át, ${H.jo} forrásból`;
+  $('hilead').textContent=`Az elmúlt hét napban ${het} hír szólt fertőzésekről. `+(ti.length?`Látogatási tilalomról innen írtak: ${ti.join(', ')}. `:'')+'Bökj egy világító megyére, vagy görgess a listában.';
+  const van=new Set(H.hir.map(h=>h.k));$('hijel').innerHTML=Object.keys(FA).filter(k=>van.has(k)).map(k=>`<span><i class="pont" style="--c:${FA[k][1]}"></i>${FA[k][0]}</span>`).join('')+'<span>a szám a hírek száma</span>';lista()};
+ const cim=()=>{const L=H.hir.slice(0,5),h=L[sor++%L.length];$('hisor').querySelector('b').textContent=Date.now()-h.t<1728e5?'Friss hír':'Hír';$('hicim').replaceChildren(h.c+' ',el('small',{textContent:`${h.f}, ${mikor(h.t)}`}))};
+ const jo3=d=>d&&Array.isArray(d.hir)&&d.hir.length&&d.ido&&d.hir.every(h=>FA[h.k]&&typeof h.c==='string'&&/^https:\/\//.test(h.u)&&h.t>0);
+ const hoz=async()=>{try{const r=await fetch(B.elo+'/hirek',{credentials:'omit',referrerPolicy:'origin'}),d=await r.json();if(!r.ok||!jo3(d))return;const e=!H;H=d;if(megye&&!d.hir.some(h=>h.m===megye))megye='';
+  if(e){$('hirek').hidden=$('hinav').hidden=$('hisor').hidden=false;j=jelenet('hican',w=>T.h*w/1000,rajz);j.c.addEventListener('click',v=>{const b=j.c.getBoundingClientRect(),px=(v.clientX-b.left)/b.width*1000,py=(v.clientY-b.top)/b.width*1000;
+    const q=T.mk.Budapest,l=T.lyuk.find(z=>pt(z[1],px,py)),i=T.megye.findIndex(p=>pt(p,px,py)),m=Math.hypot(px-q[0],py-q[1])<34?'Budapest':l?l[0]:i>=0?MI[i]:'';megye=M[m]&&m!==megye?m:'';lista();j.ujra()});
+   cim();if(!all)setInterval(()=>{if(document.hidden||H.hir.length<2)return;$('hicim').style.opacity=0;setTimeout(()=>{cim();$('hicim').style.opacity=1},350)},7e3);if(location.hash==='#hirek')$('hirek').scrollIntoView()}
+  kiir();j.ujra()}catch(e){}};
+ hoz();setInterval(()=>{if(!document.hidden)hoz()},6e5)}}
+
 // ---- te hogy vagy ma? ----
 {const B=window.BEALLITAS||{},K=B.kezelo||{};if(B.elo&&K.nev&&K.email){$('te').hidden=$('tenav').hidden=false;
  const TU={ok:['Jól vagyok','#4c9f70','jól van'],torok:['Kapar a torkom','#f0913a','kapar a torka'],natha:['Folyik az orrom','#c9a3d6','folyik az orra'],kohoges:['Köhögök','#3f97e0','köhög'],laz:['Lázas vagyok','#f0413c','lázas'],has:['Hányok, megy a hasam','#8fae33','hányás, hasmenés']};

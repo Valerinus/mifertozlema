@@ -11,13 +11,38 @@ export const FORRAS = [
 ];
 const NAP = 864e5, KOR = 14 * NAP;
 // állatbetegség, külföld, tőzsde és hasonlók nem ide valók
-const NEM = /mad[áa]rinfluenz|sert[ée]s|k[öo]r[öo]mf[áa]j|baromfi|pulyka|kacsa|\bliba|ty[úu]k|[áa]llatj[áa]rv|szarvasmarh|juh|kuty|macsk|\bHIV\b|szabadalm|r[ée]szv[ée]ny|t[őo]zsd|kiber|hacker|zsarol[óo]v[íi]rus|v[íi]rusirt|v[íi]rusvide|amerika|\bUSA\b|k[íi]na\b|k[íi]nai|brit|angli|afrik|kong[óo]|indi[aá]|orosz|ukr[áa]n|n[ée]metorsz|spanyol|olasz|franci|lengyel|horoszk/i;
+const NEM = /mad[áa]rinfluenz|sert[ée]s|k[öo]r[öo]mf[áa]j|baromfi|pulyka|kacsa|\bliba|ty[úu]k|[áa]llatj[áa]rv|szarvasmarh|juh|kuty|macsk|\bHIV\b|szabadalm|r[ée]szv[ée]ny|t[őo]zsd|kiber|hacker|zsarol[óo]v[íi]rus|v[íi]rusirt|v[íi]rusvide|amerika|\bUSA\b|k[íi]na\b|k[íi]nai|brit|angli|afrik|kong[óo]|indi[aá]|orosz|ukr[áa]n|n[ée]metorsz|spanyol|olasz|franci|lengyel|london|horoszk/i;
+const NEMUT = /\/(nagyvilag|kulfold|vilag|sport|bulvar|gasztro|horoszkop|eletmod|tv|filmklub)[\/-]/;
+// a címben szereplő település vagy kórház megyéje; a többértelmű neveket (Gyula, Mór, Baja) csak ragozva vesszük figyelembe
+const HELY = Object.entries({
+  'Budapest': 'budapest|budapesti|budapesten|bajcsy|semmelweis egyetem|szent imre kórház|szent lászló kórház|honvédkórház|uzsoki|heim pál|péterfy|jahn ferenc',
+  'Pest': 'váci|vácott|vácon|cegléd|ceglédi|cegléden|kistarcsa|kistarcsai|kistarcsán|gödöllő|gödöllői|gödöllőn|érdi|érden',
+  'Bács-Kiskun': 'kecskemét|kecskeméti|kecskeméten|bajai|baján|kalocsa|kalocsai|kalocsán|kiskunhalas|kiskunhalasi|kiskunhalason|kiskunfélegyháza|kiskunfélegyházi|kiskunfélegyházán',
+  'Baranya': 'pécs|pécsi|pécsett|pécsen|mohács|mohácsi|mohácson|siklós|siklósi|siklóson|szigetvár|szigetvári|szigetváron|komlói|komlón',
+  'Békés': 'békéscsaba|békéscsabai|békéscsabán|gyulai|gyulán|orosháza|orosházi|orosházán|szarvasi|szarvason',
+  'Borsod-Abaúj-Zemplén': 'miskolc|miskolci|miskolcon|ózd|ózdi|ózdon|kazincbarcika|kazincbarcikai|kazincbarcikán|sátoraljaújhely|sátoraljaújhelyi|sátoraljaújhelyen|edelényi|edelényben',
+  'Csongrád-Csanád': 'szeged|szegedi|szegeden|hódmezővásárhely|hódmezővásárhelyi|hódmezővásárhelyen|szentesi|szentesen|makói|makón',
+  'Fejér': 'székesfehérvár|székesfehérvári|székesfehérváron|fehérvári|fehérváron|dunaújváros|dunaújvárosi|dunaújvárosban|móri|móron',
+  'Győr-Moson-Sopron': 'győr|győri|győrben|győrött|sopron|soproni|sopronban|mosonmagyaróvár|mosonmagyaróvári|mosonmagyaróváron|kapuvár|kapuvári|kapuváron|csorna|csornai|csornán',
+  'Hajdú-Bihar': 'debrecen|debreceni|debrecenben|berettyóújfalu|berettyóújfalui|berettyóújfaluban|hajdúböszörmény|hajdúböszörményi|kenézy',
+  'Heves': 'egri|egerben|gyöngyös|gyöngyösi|gyöngyösön|hatvani|hatvanban',
+  'Jász-Nagykun-Szolnok': 'szolnok|szolnoki|szolnokon|karcag|karcagi|karcagon|jászberény|jászberényi|jászberényben|mezőtúr|mezőtúri|mezőtúron',
+  'Komárom-Esztergom': 'tatabánya|tatabányai|tatabányán|esztergom|esztergomi|esztergomban|oroszlány|oroszlányi|oroszlányban|kisbéri|kisbéren',
+  'Nógrád': 'salgótarján|salgótarjáni|salgótarjánban|balassagyarmat|balassagyarmati|balassagyarmaton|pásztói|pásztón',
+  'Somogy': 'kaposvár|kaposvári|kaposváron|siófok|siófoki|siófokon|nagyatád|nagyatádi|nagyatádon|marcaliban',
+  'Szabolcs-Szatmár-Bereg': 'nyíregyháza|nyíregyházi|nyíregyházán|kisvárda|kisvárdai|kisvárdán|mátészalka|mátészalkai|mátészalkán|fehérgyarmat|fehérgyarmati|fehérgyarmaton',
+  'Tolna': 'szekszárd|szekszárdi|szekszárdon|dombóvár|dombóvári|dombóváron|bonyhád|bonyhádi|bonyhádon|paksi|pakson',
+  'Vas': 'szombathely|szombathelyi|szombathelyen|sárvár|sárvári|sárváron|celldömölk|celldömölki|celldömölkön|körmend|körmendi|körmenden|szentgotthárd|szentgotthárdi|szentgotthárdon',
+  'Veszprém': 'veszprém|veszprémi|veszprémben|ajkai|ajkán|pápai kórház|pápán|tapolca|tapolcai|tapolcán|zirci|zircen|balatonfüred|balatonfüredi|balatonfüreden',
+  'Zala': 'zalaegerszeg|zalaegerszegi|zalaegerszegen|nagykanizsa|nagykanizsai|nagykanizsán|keszthely|keszthelyi|keszthelyen',
+}).map(([m, n]) => [m, new RegExp(`(^|[^\\p{L}])(${n})(?=[^\\p{L}]|$)`, 'iu')]);
+export const hely = c => { const t = HELY.filter(h => h[1].test(c)); return t.length === 1 ? t[0][0] : null; };
 const FAJTA = [
   ['fel', /felold.*l[áa]togat|l[áa]togat.*(felold|megsz[űu]n)|[úu]jra l[áa]togathat|enyh[íi]t.*l[áa]togat/i],
   ['til', /l[áa]togat[áa]si (tilal|korl[áa]toz|stop|rend)|l[áa]togat[áa]st? .{0,20}(tilt|korl[áa]toz|felf[üu]ggeszt)|nem l[áa]togathat/i],
   ['has', /norov[íi]rus|[ck]alic[íi]v|rotav[íi]rus|hasmen|gyomorfert|szalmonell|[ée]telm[ée]rgez|[ée]telfert/i],
   ['leg', /influenz|covid|koronav[íi]rus|sars|l[ée]g[úu]ti|\bRSV\b|megf[áa]z[áa]s|t[üu]d[őo]gyullad|n[áa]tha|szam[áa]rk[öo]h|szennyv[íi]z.*v[íi]rus|v[íi]rus.*szennyv[íi]z/i],
-  ['mas', /kanyar[óo]|meningoco|agyh[áa]rty|hepatitis|b[áa]r[áa]nyhiml|skarl[áa]t|dift[ée]ri|t[íi]fusz|legionell|mpox|majomhiml|\br[üu]h|n[íi]lusi|(fert[őo]z|j[áa]rv[áa]ny).*(k[óo]rh[áa]z|iskol|[óo]vod|n[ée]peg[ée]szs|tisztif|beteg)|(k[óo]rh[áa]z|iskol|[óo]vod|n[ée]peg[ée]szs|tisztif).*(fert[őo]z|j[áa]rv[áa]ny)/i],
+  ['mas', /kanyaró|meningoco|agyh[áa]rty|hepatitis|b[áa]r[áa]nyhiml|skarl[áa]t|dift[ée]ri|t[íi]fusz|legionell|mpox|majomhiml|(^|[^\p{L}])rüh(es|ess|e|ö|atk|[^\p{L}]|$)|tetanus|n[íi]lusi|(fert[őo]z|j[áa]rv[áa]ny).*(k[óo]rh[áa]z|iskol|[óo]vod|n[ée]peg[ée]szs|tisztif|beteg)|(k[óo]rh[áa]z|iskol|[óo]vod|n[ée]peg[ée]szs|tisztif).*(fert[őo]z|j[áa]rv[áa]ny)/iu],
 ];
 export const fajta = c => NEM.test(c) ? null : FAJTA.find(f => f[1].test(c))?.[0] || null;
 const tiszta = s => (s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => { const k = parseInt(n, x ? 16 : 10); return k > 0 && k < 1114112 ? String.fromCodePoint(k) : ''; })
@@ -27,7 +52,7 @@ export function tetelek(xml, F, most) {
   for (const [b] of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/g)) {
     const c = mezo(b, 'title').slice(0, 180), k = fajta(c); if (!k) continue;
     let u; try { u = new URL(mezo(b, 'link')); } catch { continue; }
-    const h = F.h || F.f; if (u.protocol === 'http:') u.protocol = 'https:'; if (u.protocol !== 'https:' || (u.hostname !== h && u.hostname !== 'www.' + h)) continue;
+    const h = F.h || F.f; if (u.protocol === 'http:') u.protocol = 'https:'; if (u.protocol !== 'https:' || (u.hostname !== h && u.hostname !== 'www.' + h) || NEMUT.test(u.pathname)) continue;
     const t = Date.parse(mezo(b, 'pubDate')); if (!(t > most - KOR) || t > most + 36e5) continue;
     u.search = ''; u.hash = ''; ki.push({ k, c, u: u.href, f: F.f, m: F.m || null, t: Math.min(t, most) });
   }
@@ -56,14 +81,16 @@ export class Hirek extends DurableObject {
     return { jo, hiba };
   }
   lista() {
-    const k = this.sql.exec('SELECT ido, jo, hiba FROM kor WHERE id = 1').toArray()[0], L = new Map(), p = this.sql.exec('SELECT ido FROM kor WHERE id = 2').toArray()[0]?.ido || 0;
+    const e = this.sql.exec('SELECT ido, jo, hiba FROM kor WHERE id = 1').toArray()[0], L = new Map(), p = this.sql.exec('SELECT ido FROM kor WHERE id = 2').toArray()[0]?.ido || 0;
     // ha az időzítő kimarad, egy látogató is elindítja az átnézést, legfeljebb háromnegyed óránként
     if (Date.now() - p > 27e5) this.ctx.waitUntil(this.frissit());
     // ugyanaz a cikk sok megyei lapban megjelenik: ezeket összevonjuk, és nem kötjük egy megyéhez
     for (const r of this.sql.exec('SELECT u, k, c, f, m, t FROM hir ORDER BY t DESC LIMIT 400')) {
+      // a szabályok javítása a már eltett címekre is érvényes
+      const k = fajta(r.c); if (!k || NEMUT.test(new URL(r.u).pathname)) continue; r.k = k; r.m = hely(r.c) || (r.u.includes('/helyi') ? r.m : null);
       const n = r.c.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim(), v = L.get(n);
       if (v) { v.n++; if (v.m !== r.m) v.m = null; } else L.set(n, { ...r, n: 1 });
     }
-    return { ido: k?.ido || 0, jo: k?.jo || 0, ossz: FORRAS.length, hiba: k?.hiba || '', hir: [...L.values()].slice(0, 40) };
+    return { ido: e?.ido || 0, jo: e?.jo || 0, ossz: FORRAS.length, hiba: e?.hiba || '', hir: [...L.values()].slice(0, 40) };
   }
 }
