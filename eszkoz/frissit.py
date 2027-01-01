@@ -12,7 +12,7 @@ import copy, csv, html, io, json, os, pathlib, re, sys, tempfile, time, urllib.e
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
-from nyilak import nyilak
+from nyilak import nyilak, szintek
 import jarvany
 import korhazi
 ONI = "https://nngyk.gov.hu"; ECDC = "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/"
@@ -66,8 +66,11 @@ def szennyviz(a):
         ut[n] = tmp / f"{n}.png"; u = abra[n]; ut[n].write_bytes(le(u if u.startswith("http") else ONI + "/" + u.lstrip("/")))
     uj, regi = hoterkep(ut[3]), {h["n"]: h["sor"] for h in a["helyek"]}
     elt = sum(x != y for n in SOR for x, y in zip(uj[n][:52 - lep], regi[n][lep:]))
-    if elt > 25: raise Hiba(f"a hőtérkép {elt} cellában eltér a régitől")
-    ny = nyilak(ut[2])
+    ny, sz = nyilak(ut[2]), szintek(ut[2]); szovegbol(T, ny, sz)
+    if elt > 25 or any(int(uj[n][-1]) != sz[n] for n in SOR):   # megváltozott a 3. ábra: a régi heteket megtartjuk, az új oszlop a 2. ábra színeiből jön
+        if lep != 1: raise Hiba(f"a hőtérkép {elt} cellában eltér a régitől, és {lep} hét maradt ki")
+        if sum(abs(int(regi[n][-1]) - sz[n]) > 1 for n in SOR) > 3: raise Hiba("a térkép szintjei túl nagyot ugranak az előző héthez képest")
+        print(f"  a hőtérkép {elt} cellában eltér a régitől, ezért a szintek a térképről jönnek"); uj = {n: regi[n][1:] + str(sz[n]) for n in SOR}
     for h in a["helyek"]: h["sor"], h["irany"] = uj[h["n"]], ny[h["n"]]
     for k, n in (("cov", 1), ("infa", 4), ("infb", 6), ("rsv", 7)):
         g, hiba = gorbe(ut[n], k, a["gorbe"][k], lep); print(f"  {k}: illesztési hiba {hiba:.3f}")
@@ -79,6 +82,17 @@ def szennyviz(a):
     h1 = hetfo(ev, het); a.update(ev=ev, het=het, tol=str(h1), ig=str(h1 + timedelta(days=6)), kozles=os.environ.get("FRISSIT_MA") or str(date.today()))
     a["forrasok"][0] = [url, f"ONI (korábban NNGYK), szennyvízvizsgálat, {het}. hét", "szintek, irányok, görbék"]
     return True
+
+def szovegbol(T, ny, sz):
+    """A jelentés mondataival is egyeznie kell annak, amit a térképről leolvastunk."""
+    m = re.search(r"SARS-CoV-2 koncentrációja(.{0,1500}?)(?:A szennyvíz eredmények alapján|1\. ábra)", T, re.S); S = m[1] if m else ""
+    nev = {n: r"Budapest\D{0,40}?" + {"Budapest Észak": "Észak", "Budapest Dél": r"\bDél", "Budapest Központ": "Közpon", "Budapest agglomeráció": "agglomer"}[n] if n.startswith("Budapest") else n[:-1] for n in SOR}
+    van = lambda r: (lambda q: {n for n in SOR if re.search(nev[n], q[1])} if q else set())(re.search(r, S, re.S))
+    fel = van(r"[Ee]melkedés[t]?([^.]*?)(?:eset[eé]|mint[aá]|volt)"); le_ = van(r"[Cc]sökkenés[t]?([^.]*?)(?:eset[eé]|mint[aá]|volt)"); magas = van(r"([^.]*)\bmagas\b")
+    rossz = [n for n in fel if ny[n] != 1] + [n for n in le_ if ny[n] != -1] + [n for n in magas if sz[n] != 4 and not n.startswith("Budapest")]
+    if rossz: raise Hiba(f"a térkép és a jelentés szövege mást mond: {', '.join(rossz)}")
+    if not fel | le_ | magas: print("  a jelentés szövegében nem találtam települést az irányokhoz, ezt a próbát kihagytam"); return
+    print(f"  a szöveggel egyezik: {len(fel)} emelkedés, {len(le_)} csökkenés, {len(magas)} magas")
 
 def kimutatas(T, virus):
     s = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ])|\n", T) if "kimutatási határ" in x and re.search(virus, x, re.I)]
