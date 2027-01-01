@@ -79,7 +79,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--i
  </div>
  <p id="mio"><i class="eb" aria-hidden="true"></i><span>Mióta itt vagy, <b class="num" id="miosz">0</b> ember fordult orvoshoz légúti panasszal.<small id="miof"></small></span></p>
 <p id="hisor" hidden><a href="#hirek"><b>Friss hír</b><span id="hicim"></span></a></p>
- <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi vírus</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
+ <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi kórokozó</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
 </div></header>
 
 <style>
@@ -210,11 +210,16 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 .keves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 20px;margin-top:16px}.keves div{font-size:15px;color:var(--ink2);line-height:1.35}.keves b{display:block;font:900 30px/1 var(--disp);color:var(--ink)}.keves small{display:block;font-size:13.5px;color:var(--ink3)}
 </style>
 <section class="band" id="tobbi"><div class="in">
- <p class="mi">Az orvosok által kötelezően jelentett vírusbetegségek, <span id="tido"></span></p>
+ <p class="mi">Az orvosok által kötelezően jelentett fertőző betegségek, <span id="tido"></span></p>
  <h2>Mi jár még körbe?</h2>
  <p class="lead" data-t="tobbi"></p>
  <div class="tob" id="tob"></div>
  <p class="apro">Egy oszlop egy hét, a fehér a legfrissebb. A sárga szaggatott vonal a 2020 és 2024 közötti évek ugyanezen hetének középső értéke, benne a járványos éveké is.</p>
+ <div id="bakt" hidden>
+ <h3 style="margin-top:48px">Baktériumok, amikre antibiotikum is lehet</h3>
+ <p class="lead" data-t="bakt"></p>
+ <div class="tob" id="bob"></div>
+ </div>
  <h3 style="margin-top:40px">A ritkábbak, az év eleje óta</h3>
  <div class="keves" id="keves"></div>
  <p class="apro">A számok bejelentett gyanús esetek, a labor csak egy részüket igazolja, és utólag változhatnak. A hétnél a bejelentés ideje számít, nem a megbetegedésé. Ez a jelentés rendszerint egy héttel a szennyvízé mögött jár.</p>
@@ -307,6 +312,13 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
  <div class="agyf" id="agyf"></div>
  <p class="lead" data-t="korhaz2"></p>
  <p class="apro">Ez nem az ország összes kórháza, csak a figyelőszolgálat 24 intézménye. Akinél mindkét vírust kimutatták, az kétszer is szerepelhet, ezért a harmadik szelet alsó becslés.</p>
+ <div id="mento" hidden>
+ <p class="mi" style="margin-top:56px">Mentőhívások, heti adat napi átlagra számolva</p>
+ <h3>Naponta ennyien hívnak mentőt influenzaszerű tünetekkel</h3>
+ <p class="lead" id="mlead"></p>
+ <canvas id="mentocan" role="img" aria-label="Mentőautók oszlopokban, minden hét egy oszlop"></canvas>
+ <p class="apro">Egy mentőautó tíz napi hívás. Ez a hívások száma, nem azoké, akiket kórházba vittek. A hívás oka a bejelentett tünet, labor nem igazolta.</p>
+ </div>
  <div id="kj">
  <p class="mi" style="margin-top:64px">Fertőzés, amit a kórházban kap el valaki: éves adat, a kórházak kötelező jelentéseiből</p>
  <h3>Minden ablak egy kórházi járvány</h3>

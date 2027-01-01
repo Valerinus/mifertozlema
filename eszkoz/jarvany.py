@@ -18,6 +18,8 @@ tomor = lambda s: re.sub(r"\s+", "", s)
 SOROK = [("vari", "Varicella"), ("rota", "Rotavírus-gastroenteritis"), ("hepa", "Hepatitis A"), ("hepe", "Hepatitis E"), ("hepb", "Hepatitis B (heveny)"),
          ("hepc", "Hepatitis C (heveny)"), ("menin", "Meningitis serosa"), ("enc", "Encephalitis infectiosa"), ("morb", "Morbilli"), ("rub", "Rubeola"),
          ("mumpsz", "Parotitis epidemica"), ("hanta", "Hantavírus-nephropathia"), ("vhl", "Vírusos haemorrh. láz*")]
+BAKT = [("skar", "Scarlatina"), ("camp", "Campylobacteriosis"), ("salm", "Salmonellosis"), ("ecol", "Pathogen E.coli által okozott megbet."), ("lyme", "Lyme-kór"), ("legi", "Legionellosis"), ("gmen", "Meningitis purulenta"),
+        ("pert", "Pertussis"), ("yers", "Yersiniosis"), ("shig", "Shigellosis"), ("list", "Listeriosis"), ("lept", "Leptospirosis"), ("orni", "Ornithosis"), ("qlaz", "Q-láz"), ("tula", "Tularemia")]
 MEGYE = {"Bács": "Bács-Kiskun", "Baranya": "Baranya", "Békés": "Békés", "Borsod": "Borsod-Abaúj-Zemplén", "Csongrád": "Csongrád-Csanád", "Fejér": "Fejér", "Győr": "Győr-Moson-Sopron",
          "Hajdú": "Hajdú-Bihar", "Heves": "Heves", "Jász": "Jász-Nagykun-Szolnok", "Komárom": "Komárom-Esztergom", "Nógrád": "Nógrád", "Pest": "Pest", "Somogy": "Somogy",
          "Szabolcs": "Szabolcs-Szatmár-Bereg", "Tolna": "Tolna", "Vas": "Vas", "Veszprém": "Veszprém", "Zala": "Zala", "Budapest": "Budapest", "főváros": "Budapest"}
@@ -25,10 +27,10 @@ SZO = {"egy": 1, "két": 2, "kettő": 2, "három": 3, "négy": 4, "öt": 5, "hat
 SZOK = "|".join(sorted(SZO, key=len, reverse=True))
 
 # ---------- a PDF két része ----------
-def tabla(T):
+def tabla(T, lista=SOROK):
     """{kulcs: (ez a hét, tavaly ilyenkor, medián, idén eddig, tavaly eddig, medián eddig)}"""
     ki = {}
-    for k, nev in SOROK:
+    for k, nev in lista:
         m = re.search(r"^\s*" + re.escape(nev).replace(r"\ ", r"\s*") + r"\s+((?:-|●|\d)[-●\d \t]*)$", T, re.M)
         if not m: raise Hiba(f"nincs meg a sor: {nev}")
         # az ezres szóköz csak a három összesített oszlopban fordul elő; a hat mezőt így bontjuk szét
@@ -83,7 +85,7 @@ def heti(b):
     m = re.search(r"(20\d\d)\.(\d{1,2})\.hét", tomor(P[0])); T = next((p for p in P if "Varicella" in p and "Medi" in p), None)
     szov = "\n".join(p for p in P if "Varicella" not in p)
     if not m or not T: raise Hiba("más a heti PDF felépítése")
-    return int(m[1]), int(m[2]), tabla(T), szov
+    return int(m[1]), int(m[2]), tabla(T), szov, T
 
 # ---------- frissítés ----------
 def pdf_le(le, ev, het):
@@ -103,7 +105,7 @@ def hazai(a, le, elso=None):
         e, w = h.isocalendar()[:2]; b = le(JARVPUB + L[ev, het]) if (e, w) == (ev, het) else pdf_le(le, e, w)
         if b is None: print(f"  a {w}. hét PDF-je nem található, kimarad"); t = None
         else:
-            e2, w2, t, sz = heti(b)
+            e2, w2, t, sz, _ = heti(b)
             if (e2, w2) != (e, w): raise Hiba(f"{e}/{w} helyett {e2}/{w2} van a PDF-ben")
             ujj = jarvanyok(sz, w); mp = mpox(sz)
             if mp is None: print("  mpox: nem olvasható ki a szám")
@@ -120,6 +122,30 @@ def hazai(a, le, elso=None):
     elsoh = hetfo(*j["hetek"][0]); j["jarvany"] = [x for x in j["jarvany"] if hetfo(x["ev"], x["het"]) >= elsoh]
     if not 0 < j["lista"]["vari"]["sor"][-1] < 5000 or j["lista"]["rota"]["sor"][-1] > 3000: raise Hiba("gyanús heti esetszám")
     a["jelent"] = j; return True
+
+def bakteriumok(a, le):
+    """Ugyanannak a heti táblának a baktériumos sorai. Külön fut, hogy egy átnevezett sor ne állítsa meg a vírusokat."""
+    j = a.get("jelent"); B = j and j.get("bakt")
+    if not j or B and B["hetek"][-1] == j["hetek"][-1]: return False
+    kesz = {tuple(h): i for i, h in enumerate(B["hetek"])} if B else {}; L = None; uj = {"hetek": j["hetek"], "lista": {k: {"sor": []} for k, _ in BAKT}}; jo = 0
+    for e, w in j["hetek"]:
+        if (e, w) in kesz:
+            for k, _ in BAKT: uj["lista"][k]["sor"].append(B["lista"][k]["sor"][kesz[e, w]])
+            continue
+        b = pdf_le(le, e, w)
+        if b is None and [e, w] == j["hetek"][-1]:
+            m = re.findall(rf'"(/uploads/[^"\\]*?_{e}_{w}_het[^"\\]*\.pdf)', le(JARVPUB + "/hu/fertozo-betegsegek-heti-adatai").decode("utf8", "replace")); b = le(JARVPUB + m[0]) if m else None
+        t = None
+        if b:
+            e2, w2, _, _, T = heti(b)
+            if (e2, w2) != (e, w): raise Hiba(f"{e}/{w} helyett {e2}/{w2} van a PDF-ben")
+            t = tabla(T, BAKT); jo += 1
+        for k, _ in BAKT:
+            uj["lista"][k]["sor"].append(t[k][0] if t else None)
+            if t: uj["lista"][k].update(tavaly=t[k][1], med=t[k][2], ossz=t[k][3], osszTavaly=t[k][4], osszMed=t[k][5])
+    if uj["lista"]["skar"]["sor"][-1] is None: raise Hiba("a legfrissebb hét PDF-je nem olvasható")
+    if any((v["sor"][-1] or 0) > 3000 for v in uj["lista"].values()): raise Hiba("gyanús heti esetszám a baktériumoknál")
+    j["bakt"] = uj; print(f"baktériumok: {jo} hét beolvasva, a legfrissebb {j['hetek'][-1]}:", {k: v["sor"][-1] for k, v in uj["lista"].items()}); return True
 
 def szoveg(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style).*?</\1>", " ", h))))
@@ -168,6 +194,16 @@ def kanyaro(a, le):
 # ---------- mondatok ----------
 NEVEK = {"vari": "bárányhimlő", "rota": "rotavírus", "hepa": "hepatitis A", "hepe": "hepatitis E", "hepb": "hepatitis B", "hepc": "hepatitis C", "menin": "savós agyhártyagyulladás", "enc": "agyvelőgyulladás",
          "morb": "kanyaró", "rub": "rubeola", "mumpsz": "mumpsz", "hanta": "hantavírus", "vhl": "behurcolt vérzéses láz"}
+NEVEB = {"skar": "skarlát", "camp": "campylobacter", "salm": "szalmonella", "ecol": "kórokozó E. coli", "lyme": "Lyme-kór", "legi": "legionella", "gmen": "gennyes agyhártyagyulladás"}
+def baktmondat(a):
+    j = a["jelent"]; L = {k: v for k, v in j["bakt"]["lista"].items() if k in NEVEB}; het = j["bakt"]["hetek"][-1][1]; nev = lambda x: "az" if x[0] in "aáeéiíoóöőuúüű" else "a"
+    r = sorted(((v["sor"][-1] or 0, k) for k, v in L.items()), reverse=True); T = f"{'Az' if het == 1 or str(het)[0] == '5' else 'A'} {het}. héten {nev(NEVEB[r[0][1]])} {NEVEB[r[0][1]]} vezetett {r[0][0]} új esettel, utána {nev(NEVEB[r[1][1]])} {NEVEB[r[1][1]]} jött {r[1][0]} esettel. "
+    q = sorted(((v["sor"][-1] / v["med"], k) for k, v in L.items() if v.get("med") and (v["sor"][-1] or 0) >= 10), reverse=True)
+    if q and q[0][0] >= 1.5: k = q[0][1]; T += f"A szokásosnál jóval több {nev(NEVEB[k])} {NEVEB[k]}: ilyenkor {L[k]['med']} eset a megszokott, most {L[k]['sor'][-1]} van."
+    elif q and q[0][0] <= 1: T += "A gyakoribbak közül egyik sincs a szokásos szint fölött."
+    else: T += "A gyakoribbak közül egyik sem lóg ki a megszokottból."
+    a["szoveg"]["bakt"] = T
+
 def mondatok(a):
     j, s = a["jelent"], a["szoveg"]; J = j["jarvany"]; het = j["hetek"][-1][1]; nev = "az" if het == 1 or str(het)[0] == "5" else "a"; ez = lambda n: f"{n:,}".replace(",", "\u00a0") if n > 9999 else str(n)
     kal, bak = sum(x["k"] == "kalici" for x in J), sum(x["k"] == "bakt" for x in J); H = [tuple(x) for x in j["hetek"]]; volt = [H.index((x["ev"], x["het"])) for x in J]; csend = len(H) - 1 - max(volt) if volt else len(H)
@@ -183,7 +219,7 @@ def mondatok(a):
 def frissit(a, le):
     """Mindegyik forrás külön: ha az egyik hibázik, annak a része marad a régi, a többi megy tovább."""
     volt = False
-    for f in (hazai, szlovenia, ausztria, kanyaro):
+    for f in (hazai, bakteriumok, szlovenia, ausztria, kanyaro):
         regi = {k: copy.deepcopy(a.get(k)) for k in ("jelent", "has")}
         try: volt |= bool(f(a, le))
         except Exception as x:
@@ -195,6 +231,7 @@ def frissit(a, le):
     if sk and (date.today() - date.fromisoformat(sk["hepa"]["ig"])).days > 70: del a["has"]["SK"]; a["forrasok"] = [f for f in a["forrasok"] if f[0] != sk["hepa"]["url"]]; volt = True
     if volt and a.get("jelent"):
         mondatok(a)
+        if a["jelent"].get("bakt"): baktmondat(a)
         for f in a["forrasok"]:
             if "ages.at" in f[0]: f[0] = a["has"]["AT"]["url"]
     return volt

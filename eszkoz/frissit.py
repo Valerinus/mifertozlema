@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
 from nyilak import nyilak, szintek
 import jarvany
-import korhazi
+import korhazi, mento
 ONI = "https://nngyk.gov.hu"; ECDC = "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/"
 WHO = "https://xmart-api-public.who.int/FLUMART/VIW_FNT"
 NEPESSEG = 9_541_000      # az ONI becsült betegszáma / 100 000 főre jutó aránya
@@ -247,6 +247,8 @@ if __name__ == "__main__":
     tobbi = jarvany.frissit(a, le)
     try: tobbi |= korhazi.frissit(a, le)
     except Exception as x: hibak.append(f"korhazi: {x}"); print(f"::warning::{hibak[-1]}"); komoly |= not isinstance(x, OSError) and date.today().weekday() == 0   # éves adat: elég hetente egyszer szólni
+    try: tobbi |= mento.frissit(a, le)
+    except Exception as x: print(f"::warning::mentőhívások: {x!r}")   # kiegészítő adat: a hibája miatt nem küldünk levelet
     j = a.get("jelent")
     if not j or (date.today() - hetfo(*j["hetek"][-1])).days > 35: hibak.append("a heti fertőző jelentés egy hónapja nem frissült"); komoly = True
     kor = (date.today() - date.fromisoformat(a["ig"])).days

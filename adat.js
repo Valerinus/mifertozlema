@@ -3,7 +3,7 @@ window.ADAT={
  "het": 52,
  "tol": "2026-12-21",
  "ig": "2026-12-27",
- "kozles": "2027-01-01",
+ "kozles": "2026-12-31",
  "szoveg": {
   "ev": "Játszd le, és látszik, hogyan vonul végig a hullám az országon.",
   "versenycim": "A koronavírus és az influenza fej fej mellett halad",
@@ -11,7 +11,7 @@ window.ADAT={
   "egyik": "Van valamid, de egyik sem ezek közül? Nem vagy egyedül. Az 50. héten 327 légúti mintából 191 esetben a labor egyetlen keresett vírust sem talált. Tízből nagyjából hat beteg mintája maradt üresen.",
   "egyikde": "Németországban szélesebb körben keresnek: ott az 51. héten a minták 36 százaléka maradt üresen, és gyakori volt a rhinovírus meg a szezonális koronavírus. Valószínűleg nálunk is ezek köröznek, csak alig látszanak a számokban. A többi lehet olyan kórokozó, amit nem kerestek, vagy túl későn vett minta.",
   "szomszed": "A koronavírus nálunk jóval az uniós átlag fölött jár: 25,2 százalék, az EU-ban 13,1. Az influenza nálunk az uniós átlag közelében jár: 23,9 százalék, az EU-ban 25,7. A környéken koronavírusból Szlovákiában, influenzából Romániában a legmagasabb az arány.",
-  "cso": "Egy liter szennyvízben most nagyjából 320 ezer példány van a koronavírus örökítőanyagából. Négy hét alatt a 4,1-szeresére nőtt. Ilyen magas az elmúlt közel két évben nem volt. Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső.",
+  "cso": "Egy liter szennyvízben most nagyjából 340 ezer példány van a koronavírus örökítőanyagából. Négy hét alatt a 4,1-szeresére nőtt. Ilyen magas az elmúlt közel két évben nem volt. Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső.",
   "ili": "közülük influenzaszerű panasszal, egy hét alatt 20 százalékkal több",
   "harmadikszam": "+5%",
   "harmadik": "ennyivel változott egy hét alatt az összes légúti panasszal orvoshoz fordulók száma",
@@ -353,18 +353,18 @@ window.ADAT={
    0.9,
    1.1,
    1.33,
-   1.39,
-   1.33,
-   1.32,
-   1.42,
+   1.43,
+   1.29,
+   1.29,
+   1.41,
    1.56,
-   1.72,
-   1.9,
-   2.16,
-   2.42,
-   2.66,
-   2.84,
-   2.96
+   1.7,
+   1.92,
+   2.19,
+   2.47,
+   2.69,
+   2.87,
+   2.99
   ],
   "infa": [
    0.29,
@@ -449,17 +449,17 @@ window.ADAT={
    0,
    0,
    0.01,
-   0.01,
-   0.01,
-   0.01,
+   0.02,
+   0.03,
+   0.02,
    0.01,
    0.01,
    0.04,
-   0.18,
-   0.36,
-   0.58,
-   0.76,
-   0.93
+   0.14,
+   0.37,
+   0.57,
+   0.77,
+   0.95
   ],
   "infb": [
    0.3,
@@ -543,7 +543,8 @@ window.ADAT={
    0.03,
    0.02,
    0.01,
-   0.01,
+   0.0,
+   0.0,
    0.01,
    0.01,
    0.01,
@@ -552,9 +553,8 @@ window.ADAT={
    0.01,
    0.02,
    0.02,
-   0.02,
-   0.02,
-   0.03
+   0.03,
+   0.04
   ],
   "rsv": [
    0.56,
@@ -638,18 +638,18 @@ window.ADAT={
    0.08,
    0.11,
    0.12,
-   0.13,
    0.14,
    0.13,
-   0.12,
-   0.1,
+   0.11,
+   0.09,
    0.07,
-   0.07,
+   0.06,
+   0.06,
    0.08,
    0.11,
-   0.16,
-   0.23,
-   0.29
+   0.14,
+   0.19,
+   0.24
   ]
  },
  "hetek": [
@@ -1014,6 +1014,11 @@ window.ADAT={
    "https://jarvpub.nngyk.gov.hu/hu/egeszsegugyi-fertozesek-es-jarvanyok",
    "ONI, kórházi fertőzések és járványok, 2025",
    "éves adatok a kórházakból"
+  ],
+  [
+   "https://jarvpub.nngyk.gov.hu/hu/szennyviz-jelentes",
+   "ONI, szennyvízjelentés számokkal",
+   "országos mennyiségek, mentőhívások"
   ]
  ],
  "allapot": {
@@ -1742,5 +1747,79 @@ window.ADAT={
   "cov": "További emelkedés várható.",
   "infa": "További emelkedés várható.",
   "infb": "Az ONI most nem vár emelkedést."
+ },
+ "mento": {
+  "hetek": [
+   [
+    2026,
+    41
+   ],
+   [
+    2026,
+    42
+   ],
+   [
+    2026,
+    43
+   ],
+   [
+    2026,
+    44
+   ],
+   [
+    2026,
+    45
+   ],
+   [
+    2026,
+    46
+   ],
+   [
+    2026,
+    47
+   ],
+   [
+    2026,
+    48
+   ],
+   [
+    2026,
+    49
+   ],
+   [
+    2026,
+    50
+   ],
+   [
+    2026,
+    51
+   ]
+  ],
+  "inf": [
+   82.57,
+   69.71,
+   63.86,
+   63.0,
+   66.86,
+   75.29,
+   72.57,
+   79.57,
+   81.29,
+   107.0,
+   128.57
+  ],
+  "cov": [
+   7.14,
+   4.57,
+   5.86,
+   6.86,
+   5.29,
+   5.71,
+   4.0,
+   6.29,
+   8.43,
+   7.71,
+   8.0
+  ]
  }
 };
