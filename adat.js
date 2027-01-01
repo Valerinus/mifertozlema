@@ -22,7 +22,8 @@ window.ADAT={
   "jarvany": "Köhögve, lázasan most ne látogass. Egy enyhe nátha is járványt indíthat egy osztályon.",
   "megjegyzes": "A telepenkénti szinteket, az irányokat és a görbéket program olvassa le az ONI ábráiról. Ha egy ábra nem illeszkedik a korábbi hetekhez, az oldal nem frissül.",
   "has": "Az elmúlt 15 hétben 18 tömeges hányós-hasmenéses járványt jelentettek, összesen 1644 beteggel. Közülük 7 mögött kalicivírust talált a labor. Az utolsó 3 jelentésben nincs új.",
-  "tobbi": "A jelentendő vírusbetegségek közül az 50. héten bárányhimlő (79 eset) és rotavírus (35 eset) volt a legtöbb. A leginkább a hepatitis A lóg ki: a szokásos 3 helyett 28 új esetet jelentettek."
+  "tobbi": "A jelentendő vírusbetegségek közül az 50. héten bárányhimlő (79 eset) és rotavírus (35 eset) volt a legtöbb. A leginkább a hepatitis A lóg ki: a szokásos 3 helyett 28 új esetet jelentettek.",
+  "bakt": "Az 50. héten a skarlát vezetett 80 új esettel, utána a campylobacter jött 71 esettel. A szokásosnál jóval több a kórokozó E. coli: ilyenkor 5 eset a megszokott, most 14 van."
  },
  "kartya": [
   [
@@ -1583,7 +1584,433 @@ window.ADAT={
    1,
    1,
    0
-  ]
+  ],
+  "bakt": {
+   "hetek": [
+    [
+     2026,
+     36
+    ],
+    [
+     2026,
+     37
+    ],
+    [
+     2026,
+     38
+    ],
+    [
+     2026,
+     39
+    ],
+    [
+     2026,
+     40
+    ],
+    [
+     2026,
+     41
+    ],
+    [
+     2026,
+     42
+    ],
+    [
+     2026,
+     43
+    ],
+    [
+     2026,
+     44
+    ],
+    [
+     2026,
+     45
+    ],
+    [
+     2026,
+     46
+    ],
+    [
+     2026,
+     47
+    ],
+    [
+     2026,
+     48
+    ],
+    [
+     2026,
+     49
+    ],
+    [
+     2026,
+     50
+    ]
+   ],
+   "lista": {
+    "skar": {
+     "sor": [
+      9,
+      21,
+      28,
+      19,
+      22,
+      25,
+      39,
+      37,
+      35,
+      38,
+      57,
+      55,
+      47,
+      48,
+      80
+     ],
+     "tavaly": 132,
+     "med": 109,
+     "ossz": 2648,
+     "osszTavaly": 3664,
+     "osszMed": 1484
+    },
+    "camp": {
+     "sor": [
+      130,
+      106,
+      107,
+      105,
+      107,
+      85,
+      132,
+      105,
+      115,
+      133,
+      139,
+      104,
+      137,
+      102,
+      71
+     ],
+     "tavaly": 112,
+     "med": 100,
+     "ossz": 5043,
+     "osszTavaly": 5397,
+     "osszMed": 5526
+    },
+    "salm": {
+     "sor": [
+      183,
+      124,
+      83,
+      97,
+      100,
+      95,
+      93,
+      91,
+      103,
+      62,
+      81,
+      57,
+      49,
+      41,
+      41
+     ],
+     "tavaly": 75,
+     "med": 57,
+     "ossz": 3856,
+     "osszTavaly": 4439,
+     "osszMed": 3948
+    },
+    "ecol": {
+     "sor": [
+      28,
+      22,
+      31,
+      20,
+      13,
+      29,
+      22,
+      27,
+      10,
+      24,
+      22,
+      25,
+      15,
+      17,
+      14
+     ],
+     "tavaly": 11,
+     "med": 5,
+     "ossz": 796,
+     "osszTavaly": 671,
+     "osszMed": 273
+    },
+    "lyme": {
+     "sor": [
+      32,
+      28,
+      35,
+      14,
+      24,
+      19,
+      21,
+      14,
+      28,
+      22,
+      12,
+      19,
+      18,
+      27,
+      7
+     ],
+     "tavaly": 15,
+     "med": 14,
+     "ossz": 1577,
+     "osszTavaly": 1769,
+     "osszMed": 1510
+    },
+    "legi": {
+     "sor": [
+      5,
+      5,
+      3,
+      4,
+      5,
+      6,
+      0,
+      4,
+      3,
+      5,
+      5,
+      7,
+      6,
+      4,
+      4
+     ],
+     "tavaly": 5,
+     "med": 3,
+     "ossz": 199,
+     "osszTavaly": 175,
+     "osszMed": 126
+    },
+    "gmen": {
+     "sor": [
+      2,
+      2,
+      0,
+      3,
+      5,
+      8,
+      8,
+      3,
+      10,
+      6,
+      2,
+      3,
+      2,
+      3,
+      4
+     ],
+     "tavaly": 1,
+     "med": 4,
+     "ossz": 205,
+     "osszTavaly": 246,
+     "osszMed": 184
+    },
+    "pert": {
+     "sor": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "tavaly": 0,
+     "med": 0,
+     "ossz": 43,
+     "osszTavaly": 258,
+     "osszMed": 3
+    },
+    "yers": {
+     "sor": [
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      5,
+      1,
+      1,
+      1,
+      0,
+      2,
+      3
+     ],
+     "tavaly": 3,
+     "med": 3,
+     "ossz": 70,
+     "osszTavaly": 78,
+     "osszMed": 71
+    },
+    "shig": {
+     "sor": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "tavaly": 0,
+     "med": 0,
+     "ossz": 9,
+     "osszTavaly": 5,
+     "osszMed": 21
+    },
+    "list": {
+     "sor": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2
+     ],
+     "tavaly": 1,
+     "med": 0,
+     "ossz": 58,
+     "osszTavaly": 39,
+     "osszMed": 48
+    },
+    "lept": {
+     "sor": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "tavaly": 0,
+     "med": 0,
+     "ossz": 23,
+     "osszTavaly": 13,
+     "osszMed": 5
+    },
+    "orni": {
+     "sor": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "tavaly": 0,
+     "med": 0,
+     "ossz": 25,
+     "osszTavaly": 28,
+     "osszMed": 26
+    },
+    "qlaz": {
+     "sor": [
+      1,
+      3,
+      1,
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      1,
+      3,
+      3,
+      3,
+      1
+     ],
+     "tavaly": 0,
+     "med": 1,
+     "ossz": 84,
+     "osszTavaly": 74,
+     "osszMed": 68
+    },
+    "tula": {
+     "sor": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "tavaly": 0,
+     "med": 0,
+     "ossz": 23,
+     "osszTavaly": 15,
+     "osszMed": 22
+    }
+   }
+  }
  },
  "has": {
   "SI": {
