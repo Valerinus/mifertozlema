@@ -26,13 +26,13 @@ def olvas(T, k):
     r["szezon"] = szezon(T)
     for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÖŐÚÜŰ])|\n", T):
         if not re.search(r"\d", s) or len(s) > 700: continue
-        if "adag" not in r and (m := re.search(r"(?:eddig|összesen)\s+(?:mintegy |több mint |közel |csaknem )?" + SZ + r"\s*adag", s)): r["adag"] = szam(m)
-        if "plusz" not in r and (m := re.search(r"további\s+" + SZ + r"\s*adag[^.]*\b(lehetőség|igény)", s)): r["plusz"] = szam(m)   # csak a kiszállítotton felüli tartalék
+        if "adag" not in r and (m := re.search(r"(?:[Ee]ddig|[Öö]sszesen)\s+(?:mintegy |több mint |közel |csaknem )?" + SZ + r"\s*adag", s)): r["adag"] = szam(m)
+        if "plusz" not in r and (m := re.search(r"[Tt]ovábbi\s+" + SZ + r"\s*adag[^.]*\b(lehetőség|igény)", s)): r["plusz"] = szam(m)   # csak a kiszállítotton felüli tartalék
         m = next((m for m in re.finditer(SZ + r"(?:\s*(fő|ember|személy)\b)?", s) if (m[3] or m[2] in ("ezren", "millióan")) and re.match(r"[^.]{0,70}?\b(kapott|kapták|kaptak|oltatta|oltatták|vette fel|vették fel|kérte|kérték)\b", s[m.end():])), None)
         if m and re.search(r"olt[áa]s|vakcin|oltat", s) and 1000 <= szam(m) <= 4e6:
             z = szezon(s)
             if z and z != r["szezon"]: r["elozo"] = {"szezon": z, "db": szam(m)}
-            elif re.search(r"eddig|már|idén|ebben a szezonban", s): r["eddig"] = szam(m)
+            elif re.search(r"eddig|már|idén|ebben a szezonban", s, re.I): r["eddig"] = szam(m)
     return r
 
 def frissit(a, le):
