@@ -69,7 +69,7 @@ const fej=i=>HE.filter(h=>szint(h,i)>=3).length;
  $('tlead').textContent=`A 22 mérőpontból ${f} helyen emelkedett vagy magas a koronavírus szintje. Négy hete, ${nevelo(r)} ${r}. héten még ${fej(U-4)} ilyen volt. `+(m.length?`A legtöbb vírust ${m.join(m.length===2?' és ':', ')} szennyvizében mérték. `:'')+`A mennyiség ${fel} ponton nőtt, ${le} ponton csökkent, a többin stagnált.`}
 $('reteg').innerHTML=VK.map(k=>`<button data-k="${k}" aria-pressed="${k==='cov'}"><i style="--c:${V[k].c}"></i>${V[k].n}</button>`).join('');
 $('reteg').onclick=e=>{const b=e.target.closest('button');if(!b)return;valt(b.dataset.k)};
-function valt(k){reteg=k;for(const b of $('reteg').children)b.setAttribute('aria-pressed',b.dataset.k===k);if(k!=='cov'){allj();het=U;const v=HE.findIndex(h=>van(k,h));if(v>=0&&!van(k,HE[ki]))ki=v}frissit()}
+function valt(k){reteg=k;for(const b of $('reteg').children)b.setAttribute('aria-pressed',b.dataset.k===k);if(k!=='cov'){const v=HE.findIndex(h=>van(k,h));if(v>=0&&!van(k,HE[ki]))ki=v}frissit()}
 const vonal=(x,p,s,oy,zar)=>{x.beginPath();for(let i=0;i<p.length;i+=2)i?x.lineTo(p[i]*s,p[i+1]*s+oy):x.moveTo(p[i]*s,p[i+1]*s+oy);if(zar)x.closePath()};
 const bpx=T.varos.Budapest,bk=[(Math.min(...bpx.filter((_,i)=>i%2<1))+Math.max(...bpx.filter((_,i)=>i%2<1)))/2,(Math.min(...bpx.filter((_,i)=>i%2))+Math.max(...bpx.filter((_,i)=>i%2)))/2];
 let L={};
@@ -77,7 +77,7 @@ function elrend(w){const sm=w<640,s=w/1000,oy=sm?98:0,l=sm?{x:w*.2+8,y:76,r:68}:
 const tj=jelenet('tcan',w=>{L=elrend(w);return T.h*L.s+L.oy},terkepRajz);
 let alap=null;tj.uj=()=>{alap=null};
 function hely(h){return h.lupe?[L.l.x+h.lupe[0]*L.l.r,L.l.y+h.lupe[1]*L.l.r]:[h.xy[0]*L.s,h.xy[1]*L.s+L.oy]}
-const allapot=h=>reteg==='cov'?szint(h,het):van(reteg,h)?3:0,szin=h=>reteg==='cov'?SZ[szint(h,het)]:van(reteg,h)?V[reteg].c:'#6b5578';
+const allapot=h=>reteg==='cov'?szint(h,U):van(reteg,h)?3:0,szin=h=>reteg==='cov'?SZ[szint(h,U)]:van(reteg,h)?V[reteg].c:'#6b5578';
 const sugar=h=>{const a=allapot(h),f=L.sm?1:clamp(L.s*1.05,.8,1.15);return(L.sm?[4,6.5,8.5,11,14]:[6,11,15,20,27])[a]*f};
 function alaprajz(w,h){const c=document.createElement('canvas');c.width=w*tj.d;c.height=h*tj.d;const x=c.getContext('2d');x.scale(tj.d,tj.d);const{s,oy,l}=L;
   x.lineJoin='round';vonal(x,T.hatar,s,oy,1);const g=x.createLinearGradient(0,oy,0,h);g.addColorStop(0,'#38204a');g.addColorStop(1,'#2a1636');x.fillStyle=g;x.fill();
@@ -109,18 +109,18 @@ function terkepRajz(x,w,h,t){
   if(!alap)alap=alaprajz(w,h);x.drawImage(alap,0,0,w,h);
   x.fillStyle='#c4e6dc';for(const f of nagyf){const H=f.o[f.o.length-1];for(let d=(t*26)%34;d<H;d+=34){const[a,b]=pont(f,d);x.globalAlpha=.85;x.beginPath();x.arc(a*L.s,b*L.s+L.oy,L.sm?1.1:1.8,0,TAU);x.fill()}}x.globalAlpha=1;
   HE.forEach((v,i)=>{const[p,q]=hely(v),r=sugar(v),a=allapot(v),c=szin(v);
-    if(a>=(reteg==='cov'?4:3)||(reteg==='cov'&&a===3&&het===U&&v.irany>0)){const f=(t*.45+i*.37)%1;x.strokeStyle=rgba(c,(1-f)*.75);x.lineWidth=1.6;x.beginPath();x.arc(p,q,r*(1+f*(a===4?1.5:.7)),0,TAU);x.stroke()}
+    if(a>=(reteg==='cov'?4:3)||(reteg==='cov'&&a===3&&v.irany>0)){const f=(t*.45+i*.37)%1;x.strokeStyle=rgba(c,(1-f)*.75);x.lineWidth=1.6;x.beginPath();x.arc(p,q,r*(1+f*(a===4?1.5:.7)),0,TAU);x.stroke()}
     x.fillStyle=a?'#1d1225':'#2a1636';x.beginPath();x.arc(p,q,r,0,TAU);x.fill();x.fillStyle=rgba(c,a?.38:.15);x.fill();x.lineWidth=i===ki?3:1.8;x.strokeStyle=i===ki?'#fff':c;x.stroke();
     if(i===ki){x.lineWidth=2;x.strokeStyle=c;x.beginPath();x.arc(p,q,r-3,0,TAU);x.stroke()}
     const n=[0,1,2,4,7][a],m=L.sm?6.5:9.5;for(let j=0;j<n;j++){const o=i*1.7+j*2.39,k=r*.62*Math.sqrt((j+.4)/n);uszo(x,reteg,p+Math.cos(o+t*(.35+j*.05)*(j%2?1:-1))*k,q+Math.sin(o*1.3+t*(.4+j*.04))*k,m,t*.5+o)}
-    if(reteg==='cov'&&het===U){const y=q-r*.72,z=p+r*.85,e=L.sm?4:6;x.fillStyle=INK;x.strokeStyle='#170e1e';x.lineWidth=2.5;x.beginPath();if(v.irany>0){x.moveTo(z,y-e);x.lineTo(z+e,y+e*.7);x.lineTo(z-e,y+e*.7)}else if(v.irany<0){x.moveTo(z,y+e);x.lineTo(z+e,y-e*.7);x.lineTo(z-e,y-e*.7)}else x.rect(z-e,y-e*.3,e*2,e*.65);x.closePath();x.stroke();x.fill()}
+    if(reteg==='cov'){const y=q-r*.72,z=p+r*.85,e=L.sm?4:6;x.fillStyle=INK;x.strokeStyle='#170e1e';x.lineWidth=2.5;x.beginPath();if(v.irany>0){x.moveTo(z,y-e);x.lineTo(z+e,y+e*.7);x.lineTo(z-e,y+e*.7)}else if(v.irany<0){x.moveTo(z,y+e);x.lineTo(z+e,y-e*.7);x.lineTo(z-e,y-e*.7)}else x.rect(z-e,y-e*.3,e*2,e*.65);x.closePath();x.stroke();x.fill()}
   })}
 function legkoz(e){const b=tj.c.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let m=1e9,r=-1;HE.forEach((h,i)=>{const[a,c]=hely(h),d=Math.hypot(a-px,c-py);if(d<m){m=d;r=i}});return m<46?r:-1}
 tj.c.addEventListener('click',e=>{const i=legkoz(e);if(i>=0){ki=i;frissit()}});
 tj.c.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const i=legkoz(e);if(i>=0&&i!==ki){ki=i;frissit()}}});
-function lap(){const h=HE[ki],s=szint(h,het);$('lap').style.setProperty('--sz',reteg==='cov'?SZ[s]:van(reteg,h)?V[reteg].c:LINE);
-  const ir=h.irany>0?'▲ emelkedik':h.irany<0?'▼ csökken':'■ stagnál',masik=VK.slice(1).filter(k=>van(k,h)).map(k=>V[k].n);let e=1;while(e<=het&&h.sor[het-e]===h.sor[het])e++;
-  $('lap').innerHTML=`<h3>${h.n}</h3><dl><dt>Hét</dt><dd>${hetnev(het)}</dd><dt>Koronavírus</dt><dd><i class="pont" style="--c:${SZ[s]}"></i> ${SN[s]}</dd>${het===U?`<dt>Irány</dt><dd>${ir}</dd>`:''}<dt>Ezen a szinten</dt><dd>${e>het?'legalább ':''}${e} hete</dd>${het===U?`<dt>Kimutatható még</dt><dd>${masik.join(', ')||'más nem'}</dd>`:''}</dl><p class="apro" style="text-align:left">Koppints egy másik mérőpontra a térképen vagy a hőtérképen.</p>`}
+function lap(){const h=HE[ki],s=szint(h,U);$('lap').style.setProperty('--sz',reteg==='cov'?SZ[s]:van(reteg,h)?V[reteg].c:LINE);
+  const ir=h.irany>0?'▲ emelkedik':h.irany<0?'▼ csökken':'■ stagnál',masik=VK.slice(1).filter(k=>van(k,h)).map(k=>V[k].n);let e=1;while(e<=U&&h.sor[U-e]===h.sor[U])e++;
+  $('lap').innerHTML=`<h3>${h.n}</h3><dl><dt>Hét</dt><dd>${hetnev(U)}</dd><dt>Koronavírus</dt><dd><i class="pont" style="--c:${SZ[s]}"></i> ${SN[s]}</dd><dt>Irány</dt><dd>${ir}</dd><dt>Ezen a szinten</dt><dd>${e>U?'legalább ':''}${e} hete</dd><dt>Kimutatható még</dt><dd>${masik.join(', ')||'más nem'}</dd></dl><p class="apro" style="text-align:left">Koppints egy másik mérőpontra a térképen.</p>`}
 // ---- hőtérkép ----
 let HB=96;const hj=jelenet('hcan',w=>22*(w<640?17:20)+20,(x,w,h)=>{const sm=w<640,rh=sm?17:20;HB=sm?98:170;const cw=(w-HB)/52;x.textBaseline='middle';
   HE.forEach((v,r)=>{x.font=`${r===ki?700:400} ${sm?13:14.5}px ${BODY}`;x.fillStyle=r===ki?'#fff':INK2;x.fillText(sm?v.n.replace('Budapest agglomeráció','Bp. agglom.').replace('Budapest','Bp.'):v.n,0,r*rh+rh/2+1);
@@ -128,13 +128,22 @@ let HB=96;const hj=jelenet('hcan',w=>22*(w<640?17:20)+20,(x,w,h)=>{const sm=w<64
     if(r===ki){x.strokeStyle='#fff';x.lineWidth=1.5;x.strokeRect(HB-1,r*rh+.5,w-HB,rh-1)}});
   x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(HB+het*cw-1,0,Math.max(cw,4)+1,22*rh);
   x.font=`400 13px ${BODY}`;x.fillStyle=INK3;let em2=-1;for(let i=0;i<52;i++){const d=nap(D.tol,(i-51)*7);if(d.getMonth()%3===0&&d.getMonth()!==em2&&d.getDate()<9&&i<49){em2=d.getMonth();x.fillText(HO[em2],HB+i*cw,22*rh+12)}}});
-const hval=e=>{const b=hj.c.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-HB)/((b.width-HB)/52)),r=clamp(Math.floor((e.clientY-b.top)/(hj.w<640?17:20)),0,21);allj();ki=r;if(i>=0)het=clamp(i,0,51);if(reteg!=='cov')valt('cov');else frissit()};
+const hval=e=>{const b=hj.c.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-HB)/((b.width-HB)/52)),r=clamp(Math.floor((e.clientY-b.top)/(hj.w<640?17:20)),0,21);allj();ki=r;if(i>=0)het=clamp(i,0,51);frissit()};
 let huz=false;hj.c.addEventListener('pointerdown',e=>{huz=true;hval(e)});hj.c.addEventListener('pointermove',e=>{if(huz)hval(e)});addEventListener('pointerup',()=>huz=false);addEventListener('pointercancel',()=>huz=false);
 let ido=0;function allj(){clearInterval(ido);ido=0;$('lejatsz').textContent='Lejátszás'}
-$('lejatsz').onclick=()=>{if(ido)return allj();if(reteg!=='cov')valt('cov');if(het>=U)het=0;$('lejatsz').textContent='Megállít';ido=setInterval(()=>{if(het>=U)return allj();het++;frissit()},230);frissit()};
-$('hetcs').oninput=e=>{allj();const v=+e.target.value;if(reteg!=='cov')valt('cov');het=v;frissit()};
-function frissit(){alap=null;tj.ujra();hj.ujra();$('hetcs').value=het;$('hetfelirat').textContent=`${hetnev(het)}: ${fej(het)} helyen emelkedett vagy magas`;lap();
-  $('jel').innerHTML=[1,2,3,4].map(i=>`<span><i class="pont" style="--c:${SZ[i]}"></i>${SN[i]}</span>`).join('')+'<span>▲ emelkedik</span><span>▬ stagnál</span>'}
+$('lejatsz').onclick=()=>{if(ido)return allj();if(het>=U)het=0;$('lejatsz').textContent='Megállít';ido=setInterval(()=>{if(het>=U)return allj();het++;evfr()},230);evfr()};
+$('hetcs').oninput=e=>{allj();het=+e.target.value;evfr()};
+// az év saját kis térképe: a pöttyök a kiválasztott hét szintjéhez igazodnak
+const er=HE.map(h=>szint(h,U)),ej=jelenet('evcan',w=>T.h*w/1000,(x,w,h,t,dt)=>{const s=w/1000,f=clamp(w/480,.75,1.25);x.lineJoin='round';vonal(x,T.hatar,s,0,1);x.fillStyle='#2f1b3c';x.fill();x.strokeStyle='#553a66';x.lineWidth=.7;for(const m of T.megye){vonal(x,m,s,0,1);x.stroke()}
+  x.fillStyle='#4f7a80';for(const q of T.to){vonal(x,q,s,0,1);x.fill()}vonal(x,T.hatar,s,0,1);x.strokeStyle='#b99ac6';x.lineWidth=1.3;x.stroke();
+  const hol=v=>v.lupe?[bk[0]*s+v.lupe[0]*24*f,bk[1]*s+v.lupe[1]*24*f]:[v.xy[0]*s,v.xy[1]*s];
+  HE.forEach((v,i)=>{const a=szint(v,het);er[i]=all?a:er[i]+(a-er[i])*Math.min(1,(dt||.016)*9);const[p,q]=hol(v),r=[0,5,8,12,17][Math.floor(er[i])]*(1-er[i]%1)+[5,8,12,17,17][Math.floor(er[i])]*(er[i]%1),R=r*f*(v.lupe?.72:1);
+   if(a===4&&!all){const k=(t*.6+i*.3)%1;x.strokeStyle=rgba(SZ[4],1-k);x.lineWidth=1.5;x.beginPath();x.arc(p,q,R*(1+k),0,TAU);x.stroke()}
+   x.fillStyle=SZ[a];x.beginPath();x.arc(p,q,R,0,TAU);x.fill();x.strokeStyle=i===ki?'#fff':'#1d1225';x.lineWidth=i===ki?2.5:1.2;x.stroke()});
+  const v=HE[ki],[p,q]=hol(v);x.font=`700 ${w<640?14:15}px ${BODY}`;x.textBaseline='middle';const b=x.measureText(v.n).width,y=q<34?q+26*f:q-22*f,X=clamp(p-b/2,3,w-b-3);x.strokeStyle='rgba(23,14,30,.9)';x.lineWidth=4;x.strokeText(v.n,X,y);x.fillStyle='#fff';x.fillText(v.n,X,y)});
+const SJ=[1,2,3,4].map(i=>`<span><i class="pont" style="--c:${SZ[i]}"></i>${SN[i]}</span>`).join('');$('jel').innerHTML=SJ+'<span>▲ emelkedik</span><span>▼ csökken</span><span>▬ stagnál</span>';$('jel2').innerHTML=SJ;
+function evfr(){hj.ujra();ej.ujra();$('hetcs').value=het;$('hetfelirat').textContent=`${hetnev(het)}: ${fej(het)} helyen emelkedett vagy magas`;$('evhely').textContent=`${HE[ki].n} ezen a héten: ${SN[szint(HE[ki],het)]}. Bökj a hőtérkép egy sorára, ha másik hely érdekel.`}
+function frissit(){alap=null;tj.ujra();lap();evfr()}
 $('ttab').innerHTML='<tr><th>Mérőpont</th><th>Koronavírus</th><th>Irány</th><th>Más kimutatott vírus</th></tr>'+HE.map(h=>`<tr><td>${h.n}</td><td>${SN[szint(h,U)]}</td><td>${h.irany>0?'emelkedik':h.irany<0?'csökken':'stagnál'}</td><td>${VK.slice(1).filter(k=>van(k,h)).map(k=>V[k].n).join(', ')||'nincs'}</td></tr>`).join('');
 
 // ---- víruskártyák ----

@@ -66,7 +66,7 @@ h1 svg{height:.86em;width:auto;vertical-align:-.13em;margin-left:.05em;overflow:
 .eb{flex:none;width:11px;height:11px;border-radius:50%;background:#f0413c;box-shadow:0 0 0 0 rgba(240,65,60,.7);animation:eb 1.6s infinite}@keyframes eb{70%{box-shadow:0 0 0 11px rgba(240,65,60,0)}to{box-shadow:0 0 0 0 rgba(240,65,60,0)}}@keyframes ug{40%{transform:translateY(-6px) scale(1.18)}}@media(prefers-reduced-motion:reduce){.eb,#mio .num.ug{animation:none}}
 nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--ink2);text-decoration:none;font-weight:600;padding:9px 0;border-bottom:2px solid var(--line)}nav a:hover{color:#fff;border-color:var(--cov)}
 @media(min-width:900px){.fej{grid-template-columns:1.55fr 1fr;gap:36px}h1{font-size:min(8.9vw,114px)}}
-@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4.5vw,16px));padding-inline:max(4.5vw,16px);gap:18px;scrollbar-width:none}nav a{flex:none}#terkep{padding-top:22px}#terkep .in{display:flex;flex-direction:column}#terkep .in>*{order:3}#terkep .in>.mi,#terkep .in>h2{order:0}#terkep .in>.lay{order:1}#terkep .in>.tk{order:2}.lay button{padding:8px 11px}}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4.5vw,16px));padding-inline:max(4.5vw,16px);gap:18px;scrollbar-width:none}nav a{flex:none}#terkep{padding-top:22px}#terkep .in{display:flex;flex-direction:column}#terkep .in>*{order:3}#terkep .in>.mi,#terkep .in>h2{order:0}#terkep .in>.lay{order:1}#terkep .in>.tk,#terkep .in>.jel{order:2}.lay button{padding:8px 11px}}
 </style>
 <header><div class="in">
  <div class="fej">
@@ -79,7 +79,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--i
  </div>
  <p id="mio"><i class="eb" aria-hidden="true"></i><span>Mióta itt vagy, <b class="num" id="miosz">0</b> ember fordult orvoshoz légúti panasszal.<small id="miof"></small></span></p>
 <p id="hisor" hidden><a href="#hirek"><b>Friss hír</b><span id="hicim"></span></a></p>
- <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi kórokozó</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas" id="oltnav">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
+ <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#ev">Egy év</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi kórokozó</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas" id="oltnav">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
 </div></header>
 
 <style>
@@ -91,6 +91,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--i
 .adatlap dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:15.500px}.adatlap dt{color:var(--ink3)}.adatlap dd{margin:0;font-weight:600}
 .lej{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}.lej .num{font-size:30px}
 #hcan{cursor:crosshair;touch-action:pan-y}
+.evr{display:grid;gap:8px 40px;margin-top:10px;align-items:start}@media(min-width:960px){.evr{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
 .jel{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-top:10px}.jel span{display:flex;gap:6px;align-items:center}
 @media(min-width:960px){.tk{grid-template-columns:minmax(0,1fr) 270px;align-items:end}}
 details{margin-top:16px}summary{cursor:pointer;color:var(--ink2);font-weight:600;padding:10px 0}
@@ -103,14 +104,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
  <div class="sor lay" id="reteg" role="group" aria-label="Vírus választása" style="margin-top:16px"></div>
  <div class="tk"><canvas id="tcan" role="img" aria-label="Magyarország térképe a szennyvízmérő pontokkal. Az adatok táblázatban is elérhetők lejjebb."></canvas>
   <div class="adatlap" id="lap" aria-live="polite"></div></div>
- <div id="evblokk">
-  <h3 style="margin-top:34px">Egy év 22 helyen</h3>
-  <p class="lead" data-t="ev"></p>
-  <div class="lej"><button id="lejatsz">Lejátszás</button><div><span class="num" id="hetfelirat"></span></div></div>
-  <input type="range" id="hetcs" min="0" max="51" value="51" aria-label="Hét kiválasztása">
-  <canvas id="hcan" role="img" aria-label="Hőtérkép: a koronavírus heti szintje 22 mérőponton, 52 héten át"></canvas>
-  <div class="jel" id="jel"></div>
- </div>
+ <div class="jel" id="jel"></div>
  <details><summary>A legutóbbi hét táblázatban</summary><div style="overflow-x:auto"><table id="ttab"></table></div></details>
 </div></section>
 
@@ -133,6 +127,20 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
   <div><ul id="hilist"></ul><button id="hitobb" hidden></button></div></div>
  <div class="jel" id="hijel"></div>
  <p class="apro">Ezek sajtóhírek és hatósági közlemények címei, nem mérések. Gép válogatja őket a megyei lapokból, néhány országos lapból és az ONI közleményeiből, ezért becsúszhat oda nem illő, és ki is maradhat valami. Az a megye világít, amelyikről a cím szól, vagy amelyiknek a lapja helyi hírként közölte. Látogatás előtt a kórház honlapján nézd meg, él-e még a tilalom.</p>
+</div></section>
+
+<section class="band" id="ev"><div class="in">
+ <p class="mi">Koronavírus a szennyvízben, az elmúlt 52 hét</p>
+ <h2>Egy év 22 helyen</h2>
+ <p class="lead" data-t="ev"></p>
+ <div class="lej"><button id="lejatsz">Lejátszás</button><div><span class="num" id="hetfelirat"></span></div></div>
+ <div class="evr">
+  <div><canvas id="evcan" role="img" aria-label="Magyarország térképe a 22 mérőponttal, a kiválasztott hét szintjeivel. Az adatok a hőtérképen is látszanak."></canvas>
+   <p class="apro" id="evhely" aria-live="polite"></p></div>
+  <div><input type="range" id="hetcs" min="0" max="51" value="51" aria-label="Hét kiválasztása">
+   <canvas id="hcan" role="img" aria-label="Hőtérkép: a koronavírus heti szintje 22 mérőponton, 52 héten át"></canvas>
+   <div class="jel" id="jel2"></div></div>
+ </div>
 </div></section>
 
 <section class="band b3" id="te" hidden><div class="in">
