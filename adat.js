@@ -9,7 +9,7 @@ window.ADAT={
   "versenycim": "A koronavírus és az influenza fej fej mellett halad",
   "verseny": "A háziorvosok által beküldött minták hány százalékában találtak vírust. Az 51. héten a koronavírus aránya 25,2, az influenzáé 23,9 százalék. Két hét alatt a koronavírus alig változik, az influenza emelkedik.",
   "egyik": "Van valamid, de egyik sem ezek közül? Nem vagy egyedül. Az 50. héten 327 légúti mintából 191 esetben a labor egyetlen keresett vírust sem talált. Tízből nagyjából hat beteg mintája maradt üresen.",
-  "egyikde": "Németországban szélesebb körben keresnek: ott az 51. héten a minták 36 százaléka maradt üresen, és gyakori volt a rhinovírus meg a szezonális koronavírus. Valószínűleg nálunk is ezek köröznek, csak alig látszanak a számokban. A többi lehet olyan kórokozó, amit nem kerestek, vagy túl későn vett minta.",
+  "egyikde": "Németországban szélesebb körben keresnek: ott az 51. héten a minták 22 százaléka maradt üresen, és gyakori volt a rhinovírus meg a szezonális koronavírus. Valószínűleg nálunk is ezek köröznek, csak alig látszanak a számokban. A többi lehet olyan kórokozó, amit nem kerestek, vagy túl későn vett minta.",
   "szomszed": "A koronavírus nálunk jóval az uniós átlag fölött jár: 25,2 százalék, az EU-ban 13,1. Az influenza nálunk az uniós átlag közelében jár: 23,9 százalék, az EU-ban 25,7. A környéken koronavírusból Szlovákiában, influenzából Romániában a legmagasabb az arány.",
   "cso": "Egy liter szennyvízben most nagyjából 340 ezer példány van a koronavírus örökítőanyagából. Négy hét alatt a 4,1-szeresére nőtt. A 2025 márciusáig visszanyúló görbén ez a legmagasabb érték. Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső.",
   "ili": "közülük influenzaszerű panasszal, egy hét alatt 20 százalékkal több",
@@ -769,15 +769,12 @@ window.ADAT={
    "ev": 2026,
    "het": 51,
    "minta": 174,
-   "uresSzazalek": 36,
-   "cov": 10,
-   "inf": 27,
-   "hcov": 17,
-   "rhino": 17,
-   "piv": 9,
-   "adeno": 6,
+   "uresSzazalek": 22,
    "hmpv": 4,
-   "rsv": 2
+   "piv": 9,
+   "rhino": 17,
+   "hcov": 17,
+   "adeno": 6
   }
  },
  "szomszed": {
@@ -971,6 +968,11 @@ window.ADAT={
    "https://www.portfolio.hu/gazdasag/20260929/melyponton-stagnal-az-influenza-elleni-vedelem-a-65-ev-felettiek-alig-tobb-mint-egyhatoda-kapott-ingyenes-oltast-865966",
    "Portfolio, 2026. szeptember",
    "influenzaoltások a 2025/26-os szezonban, az ONI elődjének adatai"
+  ],
+  [
+   "https://www.portfolio.hu/en/economy/20251031/heres-the-covid-vaccine-hungarians-will-receive-this-year-796750",
+   "Portfolio, 2025. október",
+   "a 2024/25-ös végleges átoltottság"
   ],
   [
    "https://www.portfolio.hu/en/economy/20250929/ever-smaller-share-of-hungarians-feel-the-need-for-influenza-shots-789524",

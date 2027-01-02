@@ -23,7 +23,7 @@ def frissit(a, le):
     g = a["egyeb"]["de"]
     if date.today() < date.fromisocalendar(g["ev"], g["het"], 1) + timedelta(days=17): return False
     ev, het, t = tabla("\n".join(p.extract_text() for p in PdfReader(io.BytesIO(le(URL))).pages))
-    if (ev, het) <= (g["ev"], g["het"]): print("német minták: nincs új hét, a legfrissebb", ev, het, "| egyezik" if all(g.get(k) == v for k, v in t.items()) else f"| eltér: {t}"); return False
+    if (ev, het) < (g["ev"], g["het"]) or (ev, het) == (g["ev"], g["het"]) and all(g.get(k) == v for k, v in t.items()): print("német minták: nincs új, a legfrissebb", ev, het); return False
     if t["minta"] < 60: print(f"német minták: {ev}/{het}, de csak {t['minta']} minta van, marad az előző hét"); return False
     a["egyeb"]["de"] = {"ev": ev, "het": het, **t}
     for f in a["forrasok"]:
