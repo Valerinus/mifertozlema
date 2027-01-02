@@ -24,7 +24,7 @@ window.ADAT={
   "has": "Az elmúlt 15 hétben 18 tömeges hányós-hasmenéses járványt jelentettek, összesen 1644 beteggel. Közülük 7 mögött kalicivírust talált a labor. Az utolsó 3 jelentésben nincs új.",
   "tobbi": "Az 50. héten a vírusos betegségek közül bárányhimlőből (79) és rotavírus-fertőzésből (35) jelentették a legtöbb új esetet. A szokásoshoz képest hepatitis A-fertőzésből van a legtöbb: ilyenkor 3 eset a megszokott, most 28 jött.",
   "bakt": "Az 50. héten skarlátból jelentették a legtöbb új esetet (80), utána campylobacter-fertőzésből (71). E. coli okozta bélfertőzésből jóval több van a szokásosnál: ilyenkor 5 eset a megszokott, most 14 jött.",
-  "oltas": "A 65 fölöttiek 17,4 százaléka kapott influenzaoltást a legfrissebb, 2025-ös uniós statisztika szerint. Az uniós átlag 45,5 százalék (2024). Nálunk 2004-ben volt a legmagasabb, 38,9 százalék. A kanyaróoltást viszont a kisgyerekek 99 százaléka megkapja. Húzd a fecskendőt, és indíts járványt: kiderül, mit számít a különbség."
+  "oltas": "A 65 fölöttiek 17,4 százaléka kapott influenzaoltást a legfrissebb, 2025-ös uniós statisztika szerint. Az uniós átlag 45,5 százalék (2024). Nálunk 2004-ben volt a legmagasabb, 38,9 százalék. A kanyaróoltást viszont a kisgyerekek 99 százaléka megkapja."
  },
  "kartya": [
   [
@@ -958,7 +958,12 @@ window.ADAT={
   [
    "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-az-influenza-elleni-vedooltas-a-haziorvosoknal.html",
    "ONI, influenzaoltás",
-   "kinek jár ingyen"
+   "oltóanyag a 2026/27-es szezonra, kinek jár"
+  ],
+  [
+   "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-a-covid-19-elleni-vedooltas.html",
+   "ONI, Covid-oltás",
+   "oltóanyag a 2026/27-es szezonra, kinek jár"
   ],
   [
    "https://ec.europa.eu/eurostat/databrowser/view/hlth_ps_immu/default/table",
@@ -2634,6 +2639,29 @@ window.ADAT={
   "kan": {
    "ev": 2025,
    "p": 99.0
+  }
+ },
+ "oltoanyag": {
+  "latott": [
+   "https://nngyk.gov.hu/hu/tovabbi-hirek/a-koznevelesi-intezmenyek-dolgozoi-is-teritesmentesen-igenyelhetik-az-influenza-elleni-vedooltast.html",
+   "https://nngyk.gov.hu/hu/tovabbi-hirek/megkezdodhet-a-kisgyermekek-influenza-elleni-vedooltasa.html",
+   "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-az-influenza-elleni-vedooltas-a-haziorvosoknal.html",
+   "https://nngyk.gov.hu/hu/hirek/a-koznevelesi-intezmenyek-dolgozoi-is-teritesmentesen-igenyelhetik-az-influenza-elleni-vedooltast.html",
+   "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-a-covid-19-elleni-vedooltas.html"
+  ],
+  "inf": {
+   "kelt": "2026-11-05",
+   "szezon": "2026/27",
+   "adag": 650000,
+   "plusz": 200000,
+   "url": "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-az-influenza-elleni-vedooltas-a-haziorvosoknal.html"
+  },
+  "cov": {
+   "kelt": "2026-12-02",
+   "szezon": "2026/27",
+   "adag": 100800,
+   "plusz": 800,
+   "url": "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-a-covid-19-elleni-vedooltas.html"
   }
  }
 };
