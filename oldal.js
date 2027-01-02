@@ -291,7 +291,6 @@ else for(const i of['has','tobbi'])$(i).hidden=true;
   if(k==='HU'&&D.jelent){const H=D.jelent.hetek,u=H.length-1;for(const q of['rota','hepa']){const s=D.jelent.lista[q].sor.slice(-4),jo=s.filter(v=>v!=null);if(jo.length)o[q]=hetente(k,jo.reduce((a,b)=>a+b,0),jo.length*7,hetek2(H[u-3][1],H[u][1]))}o.norohiany='nincs külön szám'}
   if(k==='AT'&&C.AT){const n=new Date(C.AT.ev,C.AT.ho,0).getDate();for(const[q,f]of[['noro','noro'],['rota','rota'],['hepa','hepa']])o[q]=hetente(k,C.AT[f],n,raga(C.AT.ho))}
   if(k==='SI'&&C.SI){const c=C.SI.cum,z=c[c.length-1],e=c.find(v=>v[0]===z[0]&&z[1]-v[1]<=5&&v[1]<z[1]);if(e)['noro','rota'].forEach((q,i)=>o[q]=hetente(k,Math.max(0,z[2+i]-e[2+i]),(z[1]-e[1])*7,hetek2(e[1]+1,z[1])))}
-  if(k==='SK'&&C.SK){const h=C.SK.hepa;o.hepa=hetente(k,h.db,h.nap,`egy hét alatt, ${raga(+h.ig.slice(5,7))}`)}
   if(C.kanyaro&&C.kanyaro.db[k]!=null)o.morb={p:C.kanyaro.db[k]/NE[k],info:`${sz(C.kanyaro.db[k])} eset 12 hónap alatt`}}
  const RE={cov:{n:'Koronavírus',c:V.cov.c,v:'cov'},inf:{n:'Influenza',c:V.infa.c,v:'infa'},rsv:{n:'RSV',c:V.rsv.c,v:'rsv'},noro:{n:'Norovírus (kalici)',c:W.kalici.c,v:'kalici'},rota:{n:'Rotavírus',c:W.rota.c,v:'rota'},hepa:{n:'Hepatitis A',c:W.hepa.c,v:'hepa'},morb:{n:'Kanyaró',c:W.morb.c,v:'morb'}};
  for(const k in RE)if(!O.some(o=>o[k]))delete RE[k];
@@ -340,7 +339,8 @@ gj.c.addEventListener('pointerdown',e=>{gz=true;gv(e)});gj.c.addEventListener('p
 {let s='';for(let i=0;i<36;i++){const be=(i*7)%5<2;s+=`<circle ${be?'class="vil"':'opacity=".28"'} cx="${6+i%6*10}" cy="${6+(i/6|0)*10}" r="3.800" fill="${be?'#ea5f92':'#d3bfd0'}"/>`}$('pcr').innerHTML=s}
 
 // ---- rendelő ----
-const MX=Math.max(...D.ari,D.viszony.ertek)*1.08,U7=D.ari.length-1;$('arisz').textContent=sz(D.ari[U7]);$('arisz').dataset.sz=D.ari[U7];$('ilisz').textContent=sz(D.ili[U7]);$('ilisz').dataset.sz=D.ili[U7];$('arif').textContent=`ember fordult orvoshoz akut légúti tünetekkel ${nevelo(D.hetek[U7])} ${D.hetek[U7]}. héten, nagyjából minden ${Math.round(9541000/D.ari[U7])}. lakos`;
+document.querySelectorAll('[data-f]').forEach(e=>{const v=D.figyelo&&D.figyelo[e.dataset.f];e.textContent=v?sz(v)+' ':''});
+const MX=Math.max(...D.ari,D.viszony.ertek)*1.08,U7=D.ari.length-1;$('arisz').textContent=sz(D.ari[U7]);$('arisz').dataset.sz=D.ari[U7];$('ilisz').textContent=sz(D.ili[U7]);$('ilisz').dataset.sz=D.ili[U7];$('arif').textContent=`ember fordult orvoshoz akut légúti tünetekkel ${nevelo(D.hetek[U7])} ${D.hetek[U7]}. héten, nagyjából minden ${Math.round(D.nepesseg/D.ari[U7])}. lakos`;
 $('osz').innerHTML=D.ari.map((v,i)=>`<div><i style="height:${v/MX*88}%;animation-delay:${i*70}ms"><u style="height:${D.ili[i]/v*100}%"></u><b>${sz(Math.round(v/1000))}</b></i></div>`).join('')+`<div class="von" style="bottom:${D.viszony.ertek/MX*88}%;height:0;display:block"><span>${D.viszony.felirat}</span></div>`;
 $('hetf').innerHTML=D.hetek.map(h=>`<span>${h}. hét</span>`).join('');
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('osz').parentNode.classList.add('van');o.disconnect()}},{threshold:.2}).observe($('osz'));
@@ -400,8 +400,9 @@ jelenet('kcan',w=>w<640?230:290,(x,w,h,t)=>{x.strokeStyle='#241430';x.lineWidth=
 
 // ---- fecskendő és szimuláció ----
 {const m=new Date().getMonth();$('oltt').hidden=m>1&&m<9}   // az oltási tanács csak októbertől februárig látszik
-const BT={inf:{n:'influenza',R:1.3,h:.5,c:'#3f97e0',e:[[15.9,'60+ nálunk, 2025/26'],[29.5,'60+ nálunk, 2011/12'],[47,'uniós medián, 2024/25'],[75,'uniós cél']],m:'Feltevés: egy beteg átlagosan 1,3 embert fertőz meg, az oltás az esetek felében véd. Kerekített irodalmi értékek.'},kan:{n:'kanyaró',R:15,h:.97,c:'#f0413c',e:[[98,'nálunk'],[95,'95%'],[80,'80%'],[50,'50%']],m:'Feltevés: egy beteg átlagosan 15 embert fertőz meg, a két adag oltás 97 százalékban véd. Kerekített irodalmi értékek.'}};
-let bt='inf',lef=15.9;const NE=400,kusz=b=>(1-1/b.R)/b.h*100;let em=[],hul=[],nyil=[],sall='vár',kv=0;
+const OL=D.oltas;$('oltas').hidden=$('oltnav').hidden=!OL;
+const BT={inf:{n:'influenza',R:1.3,h:.5,c:'#3f97e0',e:[...(OL?[[OL.inf.p,`65+ nálunk, ${OL.inf.ev}`],...(OL.inf.csucs.ev!==OL.inf.ev?[[OL.inf.csucs.p,`65+ nálunk, ${OL.inf.csucs.ev}`]]:[]),[OL.inf.eu.p,`uniós átlag, ${OL.inf.eu.ev}`]]:[]),[75,'uniós cél']],m:'Feltevés: egy beteg átlagosan 1,3 embert fertőz meg, az oltás az esetek felében véd. Kerekített irodalmi értékek.'},kan:{n:'kanyaró',R:15,h:.97,c:'#f0413c',e:[...(OL?[[OL.kan.p,`nálunk, ${OL.kan.ev}`]]:[]),[95,'95%'],[80,'80%'],[50,'50%']],m:'Feltevés: egy beteg átlagosan 15 embert fertőz meg, a két adag oltás 97 százalékban véd. Kerekített irodalmi értékek.'}};
+let bt='inf',lef=BT.inf.e[0][0];const NE=400,kusz=b=>(1-1/b.R)/b.h*100;let em=[],hul=[],nyil=[],sall='vár',kv=0;
 const fj=jelenet('fcan',()=>158,(x,w,h,t)=>{const l=w*.13,r=w*.86,y=46,H=54,X=v=>l+v/100*(r-l),b=BT[bt],p=X(lef);x.strokeStyle=INK2;x.lineWidth=2.5;x.beginPath();x.moveTo(0,y+H/2);x.lineTo(l-16,y+H/2);x.stroke();x.fillStyle=INK2;x.fillRect(l-18,y+H/2-7,18,14);
   x.fillStyle='#1d1225';x.fillRect(l,y,r-l,H);if(p>l){const g=x.createLinearGradient(0,y,0,y+H);g.addColorStop(0,'#fbe3ee');g.addColorStop(.45,'#e9a9c6');g.addColorStop(1,'#b96a93');x.fillStyle=g;x.fillRect(l,y,p-l,H);x.fillStyle='rgba(255,255,255,.65)';for(let i=0;i<9;i++){const q=(i*61+7)%97/97*(p-l),f=(t*.22*(1+i%3*.3)+i*.21)%1;x.beginPath();x.arc(l+q,y+H-4-f*(H-8),1.6+i%3,0,TAU);x.fill()}}
   x.strokeStyle='#3b2348';x.lineWidth=2;for(let v=10;v<100;v+=10){x.strokeStyle=v<lef?'#5a2b45':'#8f7a92';x.beginPath();x.moveTo(X(v),y+H);x.lineTo(X(v),y+H-(v%50?12:20));x.stroke()}

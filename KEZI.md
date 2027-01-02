@@ -9,6 +9,7 @@ A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz
 | `a hőtérkép N cellában eltér a régitől, ezért a szintek a térképről jönnek` | nem hiba: átrajzolták a 3. ábrát, az új hét szintjei a 2. ábra színeiből jöttek | nincs |
 | `a térkép és a jelentés szövege mást mond` | a leolvasott nyíl vagy szín nem egyezik az ONI mondataival | `szovegbol()`; a hivatalos számok: https://jarvpub.nngyk.gov.hu/hu/szennyviz-jelentes |
 | sárga: `mennyiseg`, `országos mennyiségek: nincs meg minden számsor` | a számos ONI-oldal szerkezete változott | `eszkoz/mennyiseg.py`; addig az ábráról leolvasott, „kb.” jelű érték látszik |
+| sárga: `influenza`, `kanyaro`, `nepesseg` | nem érhető el vagy megváltozott az Eurostat vagy a WHO lekérdezése | `eszkoz/eves.py`; addig a legutóbbi évi szám marad, évszámmal |
 | sárga: `nemet` | más lett a német táblázat | `eszkoz/nemet.py`; 45 nap után az összevetés magától eltűnik |
 | `bizonytalan nyíl`, `más méretű térkép` | megváltozott a 2. ábra | az `eszkoz/nyilak.py` helyei |
 | `nem ismerem fel a helyeket` | új megfogalmazás a szövegben | `kimutatas()` |
@@ -20,4 +21,4 @@ A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz
 
 Kézzel is indítható: Actions → Frissítés és feltöltés → Run workflow.
 
-**Amit nem frissít magától:** a mentőhívások (`mento`), ha a napló szerint az ismert hetek nincsenek az oldalon (hét hét után maguktól eltűnnek), a szlovák hepatitis A (`has.SK`, tíz hét után magától eltűnik, mert a szlovák hivatal oldala elutasítja a gépi lekérést), az oltási számok (`index.html`, `#oltas`: őszi adagok, előző szezon átoltottsága) és az „előző tél csúcsa” vonal (`viszony`). Ezeket szezononként egyszer-kétszer érdemes átnézni.
+**Kézzel felvitt adat nincs az oldalon.** Ami nem jön magától hivatalos forrásból, az nem kerül ki. Az évente frissülő számokat (influenza-átoltottság, kanyaróoltás, népesség) hétfőnként kérdezi le az `eszkoz/eves.py`, az előző tél csúcsát az ECDC táblájából számolja az `ecdc()`. Az elavuló részek maguktól eltűnnek: a német összevetés 45 nap, a mentőhívások nyolc hét után.

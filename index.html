@@ -79,7 +79,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}nav a{color:var(--i
  </div>
  <p id="mio"><i class="eb" aria-hidden="true"></i><span>Mióta itt vagy, <b class="num" id="miosz">0</b> ember fordult orvoshoz légúti panasszal.<small id="miof"></small></span></p>
 <p id="hisor" hidden><a href="#hirek"><b>Friss hír</b><span id="hicim"></span></a></p>
- <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi kórokozó</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
+ <nav aria-label="Tartalom"><a href="#hirek" id="hinav" hidden>Friss hírek</a><a href="#te" id="tenav" hidden>Te hogy vagy?</a><a href="#terkep">Térkép</a><a href="#virusok">Vírusok</a><a href="#egyik">Egyik sem?</a><a href="#has">Hasmenés</a><a href="#tobbi">Többi kórokozó</a><a href="#szomszed">Szomszédok</a><a href="#cso">Csatorna</a><a href="#rendelo">Rendelő</a><a href="#korhaz">Kórház</a><a href="#oltas" id="oltnav">Oltás</a><a href="#teendo">Teendő</a><a href="#forrasok">Források</a></nav>
 </div></header>
 
 <style>
@@ -214,7 +214,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
  <h2>Mi jár még körbe?</h2>
  <p class="lead" data-t="tobbi"></p>
  <div class="tob" id="tob"></div>
- <p class="apro">Egy oszlop egy hét, a fehér a legfrissebb. A sárga szaggatott vonal a 2020 és 2024 közötti évek ugyanezen hetének középső értéke, benne a járványos éveké is.</p>
+ <p class="apro">Egy oszlop egy hét, a fehér a legfrissebb. A sárga szaggatott vonal öt korábbi év ugyanezen hetének középső értéke, az ONI számítása szerint.</p>
  <div id="bakt" hidden>
  <h3 style="margin-top:48px">És a baktériumok</h3>
  <p class="lead" data-t="bakt"></p>
@@ -286,7 +286,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 .van .osz i{animation:no .9s cubic-bezier(.2,.8,.2,1) backwards}@keyframes no{from{transform:scaleY(0)}}
 </style>
 <section class="band" id="rendelo"><div class="in">
- <p class="mi">Légúti figyelőszolgálat, 1290 kijelölt háziorvos és gyermekorvos adataiból becsülve</p>
+ <p class="mi">Légúti figyelőszolgálat, <span data-f="orvos"></span>kijelölt háziorvos és gyermekorvos adataiból becsülve</p>
  <h2>Hányan ülnek a váróban?</h2>
  <div class="nagy"><div><div class="num" id="arisz"></div><span id="arif"></span></div><div><div class="num" id="ilisz"></div><span data-t="ili"></span></div><div><div class="num" data-t="harmadikszam"></div><span data-t="harmadik"></span></div></div>
  <h3 style="margin-top:44px" data-t="rendelocim"></h3>
@@ -303,7 +303,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 .agyf{display:flex;gap:3px;font-size:14px;color:var(--ink2);line-height:1.3;margin-top:6px}.agyf div{padding-right:6px}
 </style>
 <section class="band b2" id="korhaz"><div class="in">
- <p class="mi">24 kijelölt kórház, súlyos akut légúti fertőzés miatt felvettek</p>
+ <p class="mi"><span data-f="korhaz"></span>kijelölt kórház, súlyos akut légúti fertőzés miatt felvettek</p>
  <h2>Kiből lesz kórházi eset?</h2>
  <p class="lead" data-t="korhaz"></p>
  <canvas id="kcan" role="img" aria-label="Heti kórházi felvételek az utolsó hét hétben"></canvas>
@@ -311,7 +311,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
  <div class="agy" id="agy"></div>
  <div class="agyf" id="agyf"></div>
  <p class="lead" data-t="korhaz2"></p>
- <p class="apro">Ez nem az ország összes kórháza, csak a figyelőszolgálat 24 intézménye. Akinél mindkét vírust kimutatták, az kétszer is szerepelhet, ezért a harmadik szelet alsó becslés.</p>
+ <p class="apro">Ez nem az ország összes kórháza, csak a figyelőszolgálat <span data-f="korhaz"></span>intézménye. Akinél mindkét vírust kimutatták, az kétszer is szerepelhet, ezért a harmadik szelet alsó becslés.</p>
  <div id="mento" hidden>
  <p class="mi" style="margin-top:56px">Mentőhívások, heti adat napi átlagra számolva</p>
  <h3>Naponta ennyien hívnak mentőt influenzaszerű tünetekkel</h3>
@@ -342,16 +342,14 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
 <section class="band b3" id="oltas"><div class="in">
  <p class="mi">Átoltottság és nyájimmunitás</p>
  <h2>Mennyi védelem jut ránk?</h2>
- <p class="lead">A 60 fölöttieknek csak 15,9 százaléka kapott ingyenes influenzaoltást a 2025/26-os szezonban, egy évvel korábban 16,2 százalék. 2011/12-ben még 29,5 százalék volt. A gyerekkori kanyaróoltás ezzel szemben 98 százalékon áll. Húzd a fecskendőt, és indíts járványt: kiderül, mit számít a különbség.</p>
+ <p class="lead" data-t="oltas"></p>
  <div class="sor" id="bet" role="group" aria-label="Betegség a szimulációban" style="margin-top:18px"><button data-b="inf" aria-pressed="true">Influenza</button><button data-b="kan" aria-pressed="false">Kanyaró</button></div>
- <div class="fecs"><canvas id="fcan" aria-hidden="true"></canvas><input type="range" id="lefed" min="0" max="100" step="0.1" value="15.9" aria-label="Átoltottság százalékban"></div>
+ <div class="fecs"><canvas id="fcan" aria-hidden="true"></canvas><input type="range" id="lefed" min="0" max="100" step="0.1" value="50" aria-label="Átoltottság százalékban"></div>
  <div class="sor" id="elore" style="margin-top:6px"></div>
  <div class="sim"><canvas id="scan" role="img" aria-label="Szimuláció: 400 ember, oltottak és oltatlanok, terjedő fertőzés"></canvas>
   <div><button id="indit" style="background:var(--ink);color:#1d1225;border-color:var(--ink);font-size:17px;padding-inline:20px">Indíts járványt</button>
    <p aria-live="polite" id="simki" style="font-size:17px"></p><p class="apro" id="simmag"></p></div></div>
- <h3 style="margin-top:46px">Az oltások számokban</h3>
- <div class="adag"><div><div class="num">650 000</div><span>influenzaadag ment ki a rendelőkbe a 2026/27-es szezonra, igény szerint további 200 ezer kérhető. A 60 fölöttiek nagyjából negyedének elég.</span></div><div><div class="num">100 800</div><span>frissített Covid-adag (XFG-variáns) az egész országra. Körülbelül minden 95. emberre jut egy.</span></div><div><div class="num">559 154</div><span>ingyenes influenzaoltást adtak be a 2025/26-os szezonban. Ez a lakosság 6 százaléka.</span></div><div><div class="num">16,6%</div><span>az egészségügyi dolgozók influenza-átoltottsága 2024/25-ben. A várandósoké 2 százalék alatt volt.</span></div></div>
- <p class="apro">A 2026/27-es szezonban eddig beadott oltásokról nem találtunk közölt számot, ezért a legfrissebb teljes szezon adatai szerepelnek. Az uniós medián 2024/25-ös, és országonként a 60 vagy a 65 fölöttiekre vonatkozik, így az összevetés nagyságrendi.</p>
+ <p class="apro">Influenza: Eurostat, a 65 fölöttiek aránya. Kanyaró: a WHO és az UNICEF becslése a kisgyerekek első oltásáról. Mindkettő évente egyszer jelenik meg, a fenti számok a legfrissebb közölt évből valók.</p>
 </div></section>
 
 <style>
@@ -367,7 +365,7 @@ table{border-collapse:collapse;width:100%;font-size:14.500px}th,td{text-align:le
   <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M6 5h32v34H6zM22 5v34M14 14v16M30 14v16"/></svg><div><b>Kórházba, idősotthonba ne</b><span data-t="jarvany"></span></div></li>
   <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path class="fo" d="M4 15h24c8 0 8-10 1-10M4 24h32M4 33h20c7 0 7 8 1 8" stroke-dasharray="12 4"/></svg><div><b>Szellőztess</b>A zárt, zsúfolt helyiség kedvez a vírusnak. Friss levegő, kézmosás, szükség esetén maszk.</div></li>
   <li id="oltt"><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="m6 38 8-8m-3-3 6 6 17-17-6-6zM25 7l12 12M31 13l7-7"/></svg><div><b>Az oltás még nem késő</b>A teljes védettséghez nagyjából két hét kell. A kétféle oltás egyszerre is kérhető.</div></li>
-  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M22 38C8 28 5 21 5 15a8 8 0 0 1 17-3 8 8 0 0 1 17 3c0 6-3 13-17 23z"/></svg><div><b>Kinek jár ingyen?</b>Influenza ellen minden 60 éven felülinek, a krónikus betegeknek és a várandósoknak is. Covid ellen bárkinek. Mindkettőt a háziorvosnál kérd.</div></li>
+  <li><svg viewBox="0 0 44 44" fill="none" stroke="#f8eef4" stroke-width="3"><path d="M22 38C8 28 5 21 5 15a8 8 0 0 1 17-3 8 8 0 0 1 17 3c0 6-3 13-17 23z"/></svg><div><b>Kinek jár ingyen?</b>Influenza ellen a 60 fölöttieknek, a krónikus betegeknek és a várandósoknak. A Covid-oltásról is a háziorvosod tud friss választ adni.</div></li>
   <li><svg viewBox="0 0 44 44" fill="none" stroke="#f0413c" stroke-width="3"><circle cx="22" cy="22" r="17"/><path d="M22 12v13M22 30v3"/></svg><div><b>Mikor hívd a 112-t?</b>Nehézlégzésnél, mellkasi fájdalomnál, zavartságnál ne várj a rendelésre.</div></li>
  </ul>
  <p class="lead" style="margin-top:26px">A tünetek alapján az influenza és a Covid sokszor nem különböztethető meg. Ez az oldal helyzetkép, nem diagnózis: ha bizonytalan vagy, a háziorvosod tud segíteni.</p>

@@ -228,8 +228,6 @@ def frissit(a, le):
                 if v is None: a.pop(k, None)
                 else: a[k] = v
             print(f"::warning::{f.__name__}: {x!r}. Ez a rész a régi héten maradt.")
-    sk = a.get("has", {}).get("SK")   # kézi adat, nincs gépi forrása: tíz hét után lejár
-    if sk and (date.today() - date.fromisoformat(sk["hepa"]["ig"])).days > 70: del a["has"]["SK"]; a["forrasok"] = [f for f in a["forrasok"] if f[0] != sk["hepa"]["url"]]; volt = True
     if volt and a.get("jelent"):
         mondatok(a)
         if a["jelent"].get("bakt"): baktmondat(a)

@@ -14,10 +14,9 @@ from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
 from nyilak import nyilak, szintek
 import jarvany
-import korhazi, mennyiseg, mento, nemet
+import eves, korhazi, mennyiseg, mento, nemet
 ONI = "https://nngyk.gov.hu"; ECDC = "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/"
 WHO = "https://xmart-api-public.who.int/FLUMART/VIW_FNT"
-NEPESSEG = 9_541_000      # az ONI becsült betegszáma / 100 000 főre jutó aránya
 class Hiba(Exception): pass
 
 def le(url):
@@ -123,7 +122,9 @@ def ecdc(a):
     hetek = sorted(h for h in {k[3] for k in s if k[0] == "Hungary"} if teljes(h))[-7:]   # ünnepi hét kimaradhat: csak a teljes hetek számítanak
     if len(hetek) < 7: raise Hiba("ECDC: nincs hét teljes magyar hét")
     ut = hetek[-1]
-    if ut <= al.get("ecdc", ""): print("ECDC: nincs új hét, a legfrissebb", ut); return False
+    ev, het = int(ut[:4]), int(ut[-2:]); sz = ev if het >= 30 else ev - 1; cs, cw = max((v, h) for (h, i), v in R.items() if i == "ARIconsultationrate" and f"{sz - 1}-W30" <= h < f"{sz}-W30")
+    cs = int(round(cs * a["nepesseg"] / 1e5, -2)); viszony = {"ertek": cs, "felirat": f"az előző tél csúcsa, {cw[:4]}. {int(cw[-2:])}. hét: {ezres(cs)}"}; csere = viszony != a.get("viszony"); a["viszony"] = viszony
+    if ut <= al.get("ecdc", ""): print("ECDC: nincs új hét, a legfrissebb", ut, "| " + viszony["felirat"] if csere else ""); return csere
     print("ECDC: új hét", ut); lista = {o["k"]: o for o in a["szomszed"]["lista"]}
     def adat(o, v):
         for t, mas in ((s, 0), (n, 1)):
@@ -136,11 +137,10 @@ def ecdc(a):
     for k, o in {"HU": "Hungary", "SK": "Slovakia", "SI": "Slovenia", "AT": "Austria", "RO": "Romania", "HR": "Croatia"}.items():
         for v in VIR: lista[k][v] = adat(o, v)
     sor = lambda v: [s.get(("Hungary", *VIR[v], h, "positivity")) for h in hetek]
-    fo = lambda i: [int(round(R[h, i] * NEPESSEG / 1e5, -2)) if (h, i) in R else None for h in hetek]
+    fo = lambda i: [int(round(R[h, i] * a["nepesseg"] / 1e5, -2)) if (h, i) in R else None for h in hetek]
     pc, pi, ari, ili = sor("cov"), sor("inf"), fo("ARIconsultationrate"), fo("ILIconsultationrate"); eu = {v: s.get(("EU/EEA", *VIR[v], ut, "positivity")) for v in VIR}
     if None in pc + pi + ari + ili + [eu["cov"], eu["inf"]]: raise Hiba("ECDC: hiányzik egy magyar vagy uniós érték")
     a.update(hetek=[int(h[-2:]) for h in hetek], pozCov=pc, pozInf=pi, ari=ari, ili=ili); a["szomszed"].update(het=int(ut[-2:]), eu=eu)
-    ev, het = int(ut[:4]), int(ut[-2:])
     for k in ("UA", "RS"):
         c = {"UA": "UKR", "RS": "SRB"}[k]; lista[k]["cov"] = lista[k]["rsv"] = None
         try: v = json.loads(le(f"{WHO}?$format=json&$filter=ISO_YEAR ge {ev - 1} and COUNTRY_CODE eq '{c}' and ORIGIN_SOURCE eq 'SENTINEL' and SPEC_PROCESSED_NB ge 20&$select=ISO_YEAR,ISO_WEEK,SPEC_PROCESSED_NB,INF_ALL&$orderby=ISO_YEAR desc,ISO_WEEK desc&$top=1"))["value"]
@@ -156,13 +156,17 @@ def integralt(a):
     m = {(int(e), int(h)): u for u, e, h in re.findall(r'href="([^"]*/integralt[^"]*?-(20\d\d)-(\d{1,2})-het[^"]*\.html)"', lista)}
     if not m: print("integrált jelentés: nincs a listában"); return False
     ev, het = max(m); kod = f"{ev}-{het:02}"
-    if kod <= al.get("integralt", ""): print("integrált jelentés: nincs új, a legfrissebb", kod); return False
+    if kod <= al.get("integralt", "") and "figyelo" in a: print("integrált jelentés: nincs új, a legfrissebb", kod); return False
     print("integrált jelentés: új hét", kod); u = m[ev, het]; url = u if u.startswith("http") else ONI + u; TT = Tabla(le(url).decode("utf8", "replace")).t
     def keres(*sz):
         for t in TT:
             fej = " ".join(t[0]).lower() if t else ""
             if all(x in fej for x in sz): return t
         raise Hiba(f"integrált jelentés: nincs meg a tábla: {sz}")
+    A = [[szam(x) for x in r[1:4]] for r in keres("jelentésre kijelölt", "akut légúti")[1:]]; K = keres("figyelőszolgálatban résztvevő kórházak", "intenzív")
+    nep = round(sum(r[1] for r in A) / sum(r[2] for r in A) * 1e5, -3); figyelo = {"orvos": int(A[-1][0]), "korhaz": int(szam(K[-1][1]))}
+    if not 9e6 < nep < 1.02e7 or not 100 < figyelo["orvos"] < 9000 or not 3 < figyelo["korhaz"] < 200: raise Hiba(f"integrált jelentés: furcsa alapadatok {nep} {figyelo}")
+    a["nepesseg"], a["figyelo"] = int(nep), figyelo
     kor = [[r[0], szam(r[1])] for r in keres("korcsoport")[1:]]
     if len(kor) != 4 or not kor[0][0].startswith("0-14"): raise Hiba("integrált jelentés: más korcsoportok")
     v = {r[0].lower(): [int(szam(x)) for x in r[1:]] for r in keres("azonosított vírusok")[1:]}
@@ -174,7 +178,7 @@ def integralt(a):
     if kod >= al.get("sari", ""):
         evvel = lambda w: (ev - (w > het + 1), w)   # a jelentés hetének számánál nagyobb hét még a tavalyi évé
         d = {evvel(w): x for w, x in zip(a["sariHetek"], zip(a["sari"], a["intenziv"]))}
-        for r in keres("figyelőszolgálatban résztvevő kórházak", "intenzív")[1:]:
+        for r in K[1:]:
             w = int(re.search(r"(\d+)\. ?hét", r[0])[1]); d[evvel(w)] = (int(szam(r[2])), int(szam(r[3])))
         k = sorted(d)[-7:]; a["sariHetek"], a["sari"], a["intenziv"] = [x[1] for x in k], [d[x][0] for x in k], [d[x][1] for x in k]
         a["korhaz"] = {"cov": int(szam(keres("sari", "sars")[1][1])), "inf": int(szam(keres("sari", "influenza")[1][1]))}
@@ -209,7 +213,6 @@ def mondatok(a):
     v = lambda x: (x[-1] / x[-2] - 1) * 100; g1 = tav(h, -2); szo = lambda p: f"{hetalatt(g1)} {abs(round(p))} százalékkal {'több' if p > 0 else 'kevesebb'}" if abs(p) >= 1.5 else f"nagyjából annyi, mint {'egy' if g1 == 1 else ora(g1).lower()} hete"
     s["ili"] = f"közülük influenzaszerű panasszal, {szo(v(a['ili']))}"; p = v(a["ari"]); s["harmadikszam"] = f"{'+' if p > 0 else '−' if p < 0 else ''}{abs(round(p))}%"; unnep = u in (52, 53, 1); s["harmadik"] = f"ennyivel változott {hetalatt(g1)} az összes légúti panasszal orvoshoz fordulók száma" + (". Az ünnepek alatt kevesebb a rendelés, ez erősen torzítja a számot" if unnep or u == 2 else "")
     ref = a["viszony"]["ertek"]; m = a["ari"][-1]
-    if date.fromisoformat(a["ig"]) > date(2027, 8, 31): ref = 1e9   # az „előző tél” ekkor már másik szezont jelent: új csúcsértéket kell írni a viszony mezőbe
     s["rendelocim"] = "Többen vannak a rendelőkben, mint az előző tél csúcsán" if m > ref * 1.03 else "Ott tartunk, ahol az előző tél csúcsán" if m > ref * .97 else "Hétről hétre többen fordulnak orvoshoz" if p > 3 else "Az ünnepek alatt kevesebben jutnak orvoshoz" if p < -3 and unnep else "Kezd kiürülni a váró" if p < -3 else "Alig változik a betegek száma"
     k = a["kor"]; q = k[0][1] / k[3][1]; sz = {2: "kétszer", 3: "háromszor", 4: "négyszer", 5: "ötször", 6: "hatszor", 7: "hétszer", 8: "nyolcszor", 9: "kilencszer", 10: "tízszer"}.get(round(q))
     s["kor"] = (f"A gyerekek arányosan {sz} annyian kerülnek a rendelőbe, mint a 60 fölöttiek." if sz else "Száz emberből ennyien mentek orvoshoz, korosztályonként.") + f" A kormegoszlás {nevelo(e['het'])} {e['het']}. hétről való."
@@ -247,7 +250,7 @@ if __name__ == "__main__":
         regi = copy.deepcopy(a)
         try: legut |= bool(f(a))
         except (Exception, SystemExit) as x: a = regi; komoly |= not isinstance(x, OSError); hibak.append(f"{f.__name__}: {x}"); print(f"::warning::{hibak[-1]}")
-    for m in (mennyiseg, nemet):
+    for m in (mennyiseg, nemet, eves):
         regi = copy.deepcopy(a)
         try: legut |= bool(m.frissit(a, le))
         except Exception as x: a = regi; print(f"::warning::{m.__name__}: {x!r}")   # nélkülük is teljes az oldal: a régi szám marad, ami lejár, azt az oldal elrejti

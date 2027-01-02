@@ -681,8 +681,8 @@ window.ADAT={
   55400
  ],
  "viszony": {
-  "ertek": 286900,
-  "felirat": "az előző tél csúcsa, 2026. 5. hét: 286 900"
+  "ertek": 285600,
+  "felirat": "az előző tél csúcsa, 2026. 5. hét: 285 600"
  },
  "pozCov": [
   8.1,
@@ -957,37 +957,22 @@ window.ADAT={
   [
    "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-az-influenza-elleni-vedooltas-a-haziorvosoknal.html",
    "ONI, influenzaoltás",
-   "a 2026/27-es adagok, jogosultak"
+   "kinek jár ingyen"
   ],
   [
-   "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-a-covid-19-elleni-vedooltas.html",
-   "ONI, Covid-oltás",
-   "a 2026/27-es adagok, jogosultak"
+   "https://ec.europa.eu/eurostat/databrowser/view/hlth_ps_immu/default/table",
+   "Eurostat",
+   "a 65 fölöttiek influenza-átoltottsága, az országok népessége"
   ],
   [
-   "https://www.portfolio.hu/gazdasag/20260929/melyponton-stagnal-az-influenza-elleni-vedelem-a-65-ev-felettiek-alig-tobb-mint-egyhatoda-kapott-ingyenes-oltast-865966",
-   "Portfolio, 2026. szeptember",
-   "influenzaoltások a 2025/26-os szezonban, az ONI elődjének adatai"
+   "https://www.who.int/data/gho",
+   "WHO és UNICEF",
+   "kanyaróoltás"
   ],
   [
-   "https://www.portfolio.hu/en/economy/20251031/heres-the-covid-vaccine-hungarians-will-receive-this-year-796750",
-   "Portfolio, 2025. október",
-   "a 2024/25-ös végleges átoltottság"
-  ],
-  [
-   "https://www.portfolio.hu/en/economy/20250929/ever-smaller-share-of-hungarians-feel-the-need-for-influenza-shots-789524",
-   "Portfolio, 2025. szeptember",
-   "a 2011/12-es átoltottság"
-  ],
-  [
-   "https://www.ecdc.europa.eu/sites/default/files/documents/seasonal-influenza-recommendation-coverage-2025.pdf",
-   "ECDC, 2024/25",
-   "uniós medián, 75 százalékos cél, egészségügyi dolgozók, várandósok"
-  ],
-  [
-   "https://infostart.hu/belfold/2026/02/06/surjan-orsolya-odaveszett-az-ovatossagunk-meg-mindig-itt-van-a-pandemias-faradtsag",
-   "Infostart, 2026. február",
-   "kanyaróoltás, 98 százalék"
+   "https://www.ecdc.europa.eu/en/publications-data/survey-report-national-seasonal-influenza-vaccination-recommendations-and",
+   "ECDC",
+   "a 75 százalékos uniós oltási cél"
   ],
   [
    "https://jarvpub.nngyk.gov.hu/hu/fertozo-betegsegek-heti-adatai",
@@ -1003,11 +988,6 @@ window.ADAT={
    "https://nijz.si/nalezljive-bolezni/tedensko-spremljanje-virusnih-crevesnih-bolezni/",
    "NIJZ, szlovén heti jelentés",
    "norovírus, rotavírus"
-  ],
-  [
-   "https://www.teraz.sk/zdravie/zdravotnici-eviduju-30-novych-ochoren/1009007-clanok.html",
-   "TASR, a szlovák ÚVZ közlése (2026. november 20.)",
-   "szlovák hepatitis A"
   ],
   [
    "https://measles-rubella-monthly.ecdc.europa.eu/",
@@ -2064,14 +2044,6 @@ window.ADAT={
    "morb": 1,
    "url": "https://www.ages.at/en/human/disease/ages-radar-for-infectious-diseases/details/ages-radar-for-infectious-diseases-17-december-2026"
   },
-  "SK": {
-   "hepa": {
-    "db": 30,
-    "nap": 7,
-    "ig": "2026-11-15",
-    "url": "https://www.teraz.sk/zdravie/zdravotnici-eviduju-30-novych-ochoren/1009007-clanok.html"
-   }
-  },
   "nep": {
    "HU": 9.54,
    "SK": 5.42,
@@ -2638,5 +2610,6 @@ window.ADAT={
    2362.5,
    2617.95
   ]
- }
+ },
+ "nepesseg": 9541000
 };
