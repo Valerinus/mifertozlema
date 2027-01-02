@@ -2660,7 +2660,6 @@ window.ADAT={
    "kelt": "2026-12-02",
    "szezon": "2026/27",
    "adag": 100800,
-   "plusz": 800,
    "url": "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-a-covid-19-elleni-vedooltas.html"
   }
  }
