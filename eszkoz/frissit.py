@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
 from nyilak import nyilak, szintek
 import jarvany
-import eves, korhazi, mennyiseg, mento, nemet
+import eves, korhazi, mennyiseg, mento, nemet, oltoanyag
 ONI = "https://nngyk.gov.hu"; ECDC = "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/"
 WHO = "https://xmart-api-public.who.int/FLUMART/VIW_FNT"
 class Hiba(Exception): pass
@@ -250,7 +250,7 @@ if __name__ == "__main__":
         regi = copy.deepcopy(a)
         try: legut |= bool(f(a))
         except (Exception, SystemExit) as x: a = regi; komoly |= not isinstance(x, OSError); hibak.append(f"{f.__name__}: {x}"); print(f"::warning::{hibak[-1]}")
-    for m in (mennyiseg, nemet, eves):
+    for m in (mennyiseg, nemet, eves, oltoanyag):
         regi = copy.deepcopy(a)
         try: legut |= bool(m.frissit(a, le))
         except Exception as x: a = regi; print(f"::warning::{m.__name__}: {x!r}")   # nélkülük is teljes az oldal: a régi szám marad, ami lejár, azt az oldal elrejti

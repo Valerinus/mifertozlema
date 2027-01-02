@@ -10,6 +10,7 @@ A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz
 | `a térkép és a jelentés szövege mást mond` | a leolvasott nyíl vagy szín nem egyezik az ONI mondataival | `szovegbol()`; a hivatalos számok: https://jarvpub.nngyk.gov.hu/hu/szennyviz-jelentes |
 | sárga: `mennyiseg`, `országos mennyiségek: nincs meg minden számsor` | a számos ONI-oldal szerkezete változott | `eszkoz/mennyiseg.py`; addig az ábráról leolvasott, „kb.” jelű érték látszik |
 | sárga: `influenza`, `kanyaro`, `nepesseg` | nem érhető el vagy megváltozott az Eurostat vagy a WHO lekérdezése | `eszkoz/eves.py`; addig a legutóbbi évi szám marad, évszámmal |
+| sárga: `oltoanyag`, `ONI-hírfolyam` | nem olvasható az ONI hírfolyama vagy oltásos közleménye | `eszkoz/oltoanyag.py`; addig az előző közlemény számai maradnak, dátummal, a szezon végén eltűnnek |
 | sárga: `nemet` | más lett a német táblázat | `eszkoz/nemet.py`; 45 nap után az összevetés magától eltűnik |
 | `bizonytalan nyíl`, `más méretű térkép` | megváltozott a 2. ábra | az `eszkoz/nyilak.py` helyei |
 | `nem ismerem fel a helyeket` | új megfogalmazás a szövegben | `kimutatas()` |

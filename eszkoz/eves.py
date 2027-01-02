@@ -47,11 +47,11 @@ def mondat(a):
     i, k = a["oltas"]["inf"], a["oltas"]["kan"]; E, c = i["eu"], i["csucs"]
     T = f"A 65 fölöttiek {t1(i['p'])} százaléka kapott influenzaoltást a legfrissebb, {eves_(i['ev'])} uniós statisztika szerint. Az uniós átlag {t1(E['p'])} százalék" + (f" ({E['ev']})" if E["ev"] != i["ev"] else "") + ". "
     if c["ev"] != i["ev"]: T += f"Nálunk {evben(c['ev'])} volt a legmagasabb, {t1(c['p'])} százalék. "
-    a["szoveg"]["oltas"] = T + f"A kanyaróoltást viszont a kisgyerekek {t1(k['p'])} százaléka megkapja. Húzd a fecskendőt, és indíts járványt: kiderül, mit számít a különbség."
+    a["szoveg"]["oltas"] = T + f"A kanyaróoltást viszont a kisgyerekek {t1(k['p'])} százaléka megkapja."
 
 def frissit(a, le):
     O = a.get("oltas", {})
-    if date.today().weekday() and {"inf", "kan"} <= set(O) and a.get("has", {}).get("nepauto"): return False
+    if date.today().weekday() and {"inf", "kan"} <= set(O) and a.get("has", {}).get("nepauto"): r = a["szoveg"].get("oltas"); mondat(a); return a["szoveg"]["oltas"] != r
     regi = copy.deepcopy((O, a["has"].get("nep"), a["has"].get("nepauto")))
     for f in (influenza, kanyaro):
         try: O = {**O, **f(a, le)}
