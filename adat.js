@@ -23,7 +23,8 @@ window.ADAT={
   "megjegyzes": "A mérőpontok szintjét és irányát program olvassa le az ONI heti térképéről, és összeveti a jelentés szövegével. Ha a kettő mást mond, az új hét nem kerül ki. Az országos mennyiségek és a mentőhívások az ONI közölt számai.",
   "has": "Az elmúlt 15 hétben 18 tömeges hányós-hasmenéses járványt jelentettek, összesen 1644 beteggel. Közülük 7 mögött kalicivírust talált a labor. Az utolsó 3 jelentésben nincs új.",
   "tobbi": "Az 50. héten a vírusos betegségek közül bárányhimlőből (79) és rotavírus-fertőzésből (35) jelentették a legtöbb új esetet. A szokásoshoz képest hepatitis A-fertőzésből van a legtöbb: ilyenkor 3 eset a megszokott, most 28 jött.",
-  "bakt": "Az 50. héten skarlátból jelentették a legtöbb új esetet (80), utána campylobacter-fertőzésből (71). E. coli okozta bélfertőzésből jóval több van a szokásosnál: ilyenkor 5 eset a megszokott, most 14 jött."
+  "bakt": "Az 50. héten skarlátból jelentették a legtöbb új esetet (80), utána campylobacter-fertőzésből (71). E. coli okozta bélfertőzésből jóval több van a szokásosnál: ilyenkor 5 eset a megszokott, most 14 jött.",
+  "oltas": "A 65 fölöttiek 17,4 százaléka kapott influenzaoltást a legfrissebb, 2025-ös uniós statisztika szerint. Az uniós átlag 45,5 százalék (2024). Nálunk 2004-ben volt a legmagasabb, 38,9 százalék. A kanyaróoltást viszont a kisgyerekek 99 százaléka megkapja. Húzd a fecskendőt, és indíts járványt: kiderül, mit számít a különbség."
  },
  "kartya": [
   [
@@ -932,7 +933,7 @@ window.ADAT={
   [
    "https://nngyk.gov.hu/hu/integralt-felugyeleti-rendszer-eredmenyei/integralt-felugyeleti-rendszer-eredmenyei-2026-50-het.html",
    "ONI, integrált jelentés, 50. hét",
-   "rendelői és kórházi adatok, korcsoportok, minden vizsgált vírus"
+   "kórházi adatok, korcsoportok, minden vizsgált vírus"
   ],
   [
    "https://github.com/EU-ECDC/Respiratory_viruses_weekly_data",
@@ -2045,12 +2046,12 @@ window.ADAT={
    "url": "https://www.ages.at/en/human/disease/ages-radar-for-infectious-diseases/details/ages-radar-for-infectious-diseases-17-december-2026"
   },
   "nep": {
-   "HU": 9.54,
-   "SK": 5.42,
-   "SI": 2.13,
-   "AT": 9.2,
+   "HU": 9.49,
+   "SK": 5.41,
+   "SI": 2.14,
+   "AT": 9.22,
    "RO": 19.04,
-   "HR": 3.87
+   "HR": 3.88
   },
   "kanyaro": {
    "ig": "2026-10-31",
@@ -2063,7 +2064,8 @@ window.ADAT={
     "HR": 1
    },
    "eu": 5.3
-  }
+  },
+  "nepauto": 1
  },
  "korjarv": {
   "ev": [
@@ -2611,5 +2613,27 @@ window.ADAT={
    2617.95
   ]
  },
- "nepesseg": 9541000
+ "nepesseg": 9540000,
+ "figyelo": {
+  "orvos": 1290,
+  "korhaz": 24
+ },
+ "oltas": {
+  "inf": {
+   "ev": 2025,
+   "p": 17.4,
+   "eu": {
+    "ev": 2024,
+    "p": 45.5
+   },
+   "csucs": {
+    "ev": 2004,
+    "p": 38.9
+   }
+  },
+  "kan": {
+   "ev": 2025,
+   "p": 99.0
+  }
+ }
 };
