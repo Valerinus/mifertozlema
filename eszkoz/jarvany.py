@@ -194,12 +194,12 @@ def kanyaro(a, le):
 # ---------- mondatok ----------
 NEVEK = {"vari": "bárányhimlő", "rota": "rotavírus", "hepa": "hepatitis A", "hepe": "hepatitis E", "hepb": "hepatitis B", "hepc": "hepatitis C", "menin": "savós agyhártyagyulladás", "enc": "agyvelőgyulladás",
          "morb": "kanyaró", "rub": "rubeola", "mumpsz": "mumpsz", "hanta": "hantavírus", "vhl": "behurcolt vérzéses láz"}
-NEVEB = {"skar": "skarlát", "camp": "campylobacter", "salm": "szalmonella", "ecol": "kórokozó E. coli", "lyme": "Lyme-kór", "legi": "legionella", "gmen": "gennyes agyhártyagyulladás"}
+BOL = {"skar": "skarlátból", "camp": "campylobacter-fertőzésből", "salm": "szalmonellából", "ecol": "E. coli okozta bélfertőzésből", "lyme": "Lyme-kórból", "legi": "legionellából", "gmen": "gennyes agyhártyagyulladásból"}
 def baktmondat(a):
-    j = a["jelent"]; L = {k: v for k, v in j["bakt"]["lista"].items() if k in NEVEB}; het = j["bakt"]["hetek"][-1][1]; nev = lambda x: "az" if x[0] in "aáeéiíoóöőuúüű" else "a"
-    r = sorted(((v["sor"][-1] or 0, k) for k, v in L.items()), reverse=True); T = f"{'Az' if het == 1 or str(het)[0] == '5' else 'A'} {het}. héten {nev(NEVEB[r[0][1]])} {NEVEB[r[0][1]]} vezetett {r[0][0]} új esettel, utána {nev(NEVEB[r[1][1]])} {NEVEB[r[1][1]]} jött {r[1][0]} esettel. "
+    j = a["jelent"]; L = {k: v for k, v in j["bakt"]["lista"].items() if k in BOL}; het = j["bakt"]["hetek"][-1][1]
+    r = sorted(((v["sor"][-1] or 0, k) for k, v in L.items()), reverse=True); T = f"{'Az' if het == 1 or str(het)[0] == '5' else 'A'} {het}. héten {BOL[r[0][1]]} jelentették a legtöbb új esetet ({r[0][0]}), utána {BOL[r[1][1]]} ({r[1][0]}). "
     q = sorted(((v["sor"][-1] / v["med"], k) for k, v in L.items() if v.get("med") and (v["sor"][-1] or 0) >= 10), reverse=True)
-    if q and q[0][0] >= 1.5: k = q[0][1]; T += f"A szokásosnál jóval több {nev(NEVEB[k])} {NEVEB[k]}: ilyenkor {L[k]['med']} eset a megszokott, most {L[k]['sor'][-1]} van."
+    if q and q[0][0] >= 1.5: k = q[0][1]; T += f"{BOL[k][0].upper() + BOL[k][1:]} jóval több van a szokásosnál: ilyenkor {L[k]['med']} eset a megszokott, most {L[k]['sor'][-1]} jött."
     elif q and q[0][0] <= 1: T += "A gyakoribbak közül egyik sincs a szokásos szint fölött."
     else: T += "A gyakoribbak közül egyik sem lóg ki a megszokottból."
     a["szoveg"]["bakt"] = T
@@ -211,9 +211,10 @@ def mondatok(a):
     if kal: T += f"Közülük {kal} mögött kalicivírust talált a labor. "
     if J: T += f"A legfrissebb, {het}. heti jelentésben {uj} új járvány van." if uj else "Az utolsó jelentésben nincs új." if csend == 1 else f"Az utolsó {csend} jelentésben nincs új."
     s["has"] = T.strip(); L = j["lista"]; r = sorted(((L[k]["sor"][-1] or 0, k) for k in L), reverse=True)
-    T = f"A jelentendő vírusbetegségek közül {nev} {het}. héten {NEVEK[r[0][1]]} ({r[0][0]} eset) és {NEVEK[r[1][1]]} ({r[1][0]} eset) volt a legtöbb. "
+    bol = {"vari": "bárányhimlőből", "rota": "rotavírus-fertőzésből", "menin": "savós agyhártyagyulladásból", "enc": "agyvelőgyulladásból", "morb": "kanyaróból", "rub": "rubeolából", "mumpsz": "mumpszból", "hanta": "hantavírus-fertőzésből", "vhl": "vérzéses lázból"}; bol_ = lambda k: bol.get(k) or NEVEK[k] + "-fertőzésből"
+    T = f"{'Az' if nev == 'az' else 'A'} {het}. héten a vírusos betegségek közül {bol_(r[0][1])} ({r[0][0]}) és {bol_(r[1][1])} ({r[1][0]}) jelentették a legtöbb új esetet. "
     q = [(v["sor"][-1] / v["med"], k) for k, v in L.items() if v["med"] and (v["sor"][-1] or 0) >= 10]
-    if q and max(q)[0] >= 2: k = max(q)[1]; T += f"A leginkább {'a' if NEVEK[k][0] not in 'aáeéiíoóöőuúüű' else 'az'} {NEVEK[k]} lóg ki: a szokásos {L[k]['med']} helyett {L[k]['sor'][-1]} új esetet jelentettek."
+    if q and max(q)[0] >= 2: k = max(q)[1]; T += f"A szokásoshoz képest {bol_(k)} van a legtöbb: ilyenkor {L[k]['med']} eset a megszokott, most {L[k]['sor'][-1]} jött."
     s["tobbi"] = T.strip()
 
 def frissit(a, le):

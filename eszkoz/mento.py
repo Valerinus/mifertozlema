@@ -12,6 +12,11 @@ def ertek(s):
     try: return float(s)
     except ValueError: return None
 
+_H = {}
+def oldal(le):
+    if URL not in _H: _H[URL] = le(URL).decode("utf8", "replace")
+    return _H[URL]
+
 def sorok(H):
     """Minden számsor az oldalban: a számtömbök és az egyforma nevű mezők értékei egymás után."""
     S = html.unescape(H).replace('\\"', '"'); ki = [[ertek(x) for x in re.findall(SZAM, m[0])] for m in re.finditer(r"\[" + SZAM + r"(?:\s*,\s*" + SZAM + r"){3,}\s*\]", S)]; k = {}
@@ -35,7 +40,7 @@ def folytatas(L, ismert):
 def frissit(a, le):
     m = a.get("mento")
     if not m: return False
-    L = sorok(le(URL).decode("utf8", "replace")); u = {k: folytatas(L, m[k]) for k in ("inf", "cov")}
+    L = sorok(oldal(le)); u = {k: folytatas(L, m[k]) for k in ("inf", "cov")}
     if None in u.values(): print(f"mentőhívások: {len(L)} számsor van az oldalon, de az ismert hetek nincsenek köztük"); return False
     n = min(len(x) for x in u.values()); utolso = date.fromisocalendar(*m["hetek"][-1], 1)
     if not n: print("mentőhívások: nincs új hét, a legfrissebb", *m["hetek"][-1]); return False

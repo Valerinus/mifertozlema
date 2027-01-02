@@ -8,6 +8,8 @@ A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz
 | `a görbéje nem illeszkedik`, `a hőtérkép … eltér` | más az ábra színe vagy tengelye | nézd meg az ábrát; a színek az `eszkoz/leolvas.py` elején |
 | `a hőtérkép N cellában eltér a régitől, ezért a szintek a térképről jönnek` | nem hiba: átrajzolták a 3. ábrát, az új hét szintjei a 2. ábra színeiből jöttek | nincs |
 | `a térkép és a jelentés szövege mást mond` | a leolvasott nyíl vagy szín nem egyezik az ONI mondataival | `szovegbol()`; a hivatalos számok: https://jarvpub.nngyk.gov.hu/hu/szennyviz-jelentes |
+| sárga: `mennyiseg`, `országos mennyiségek: nincs meg minden számsor` | a számos ONI-oldal szerkezete változott | `eszkoz/mennyiseg.py`; addig az ábráról leolvasott, „kb.” jelű érték látszik |
+| sárga: `nemet` | más lett a német táblázat | `eszkoz/nemet.py`; 45 nap után az összevetés magától eltűnik |
 | `bizonytalan nyíl`, `más méretű térkép` | megváltozott a 2. ábra | az `eszkoz/nyilak.py` helyei |
 | `nem ismerem fel a helyeket` | új megfogalmazás a szövegben | `kimutatas()` |
 | `gyanús betegszám` | nagy ugrás vagy elírás a forrásban | ellenőrizd az ECDC-nél; ha igaz, írd be kézzel |
@@ -18,4 +20,4 @@ A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz
 
 Kézzel is indítható: Actions → Frissítés és feltöltés → Run workflow.
 
-**Amit nem frissít magától:** a mentőhívások (`mento`), ha a napló szerint az ismert hetek nincsenek az oldalon (hét hét után maguktól eltűnnek), a szlovák hepatitis A (`has.SK`, tíz hét után magától eltűnik, mert a szlovák hivatal oldala elutasítja a gépi lekérést), a német összehasonlítás (`egyeb.de`), az idei oltási adagok és az „előző tél csúcsa” vonal (`viszony`). Ezeket szezononként egyszer-kétszer érdemes átnézni.
+**Amit nem frissít magától:** a mentőhívások (`mento`), ha a napló szerint az ismert hetek nincsenek az oldalon (hét hét után maguktól eltűnnek), a szlovák hepatitis A (`has.SK`, tíz hét után magától eltűnik, mert a szlovák hivatal oldala elutasítja a gépi lekérést), az oltási számok (`index.html`, `#oltas`: őszi adagok, előző szezon átoltottsága) és az „előző tél csúcsa” vonal (`viszony`). Ezeket szezononként egyszer-kétszer érdemes átnézni.

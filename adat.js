@@ -11,7 +11,7 @@ window.ADAT={
   "egyik": "Van valamid, de egyik sem ezek közül? Nem vagy egyedül. Az 50. héten 327 légúti mintából 191 esetben a labor egyetlen keresett vírust sem talált. Tízből nagyjából hat beteg mintája maradt üresen.",
   "egyikde": "Németországban szélesebb körben keresnek: ott az 51. héten a minták 36 százaléka maradt üresen, és gyakori volt a rhinovírus meg a szezonális koronavírus. Valószínűleg nálunk is ezek köröznek, csak alig látszanak a számokban. A többi lehet olyan kórokozó, amit nem kerestek, vagy túl későn vett minta.",
   "szomszed": "A koronavírus nálunk jóval az uniós átlag fölött jár: 25,2 százalék, az EU-ban 13,1. Az influenza nálunk az uniós átlag közelében jár: 23,9 százalék, az EU-ban 25,7. A környéken koronavírusból Szlovákiában, influenzából Romániában a legmagasabb az arány.",
-  "cso": "Egy liter szennyvízben most nagyjából 340 ezer példány van a koronavírus örökítőanyagából. Négy hét alatt a 4,1-szeresére nőtt. Ilyen magas az elmúlt közel két évben nem volt. Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső.",
+  "cso": "Egy liter szennyvízben most nagyjából 340 ezer példány van a koronavírus örökítőanyagából. Négy hét alatt a 4,1-szeresére nőtt. A 2025 márciusáig visszanyúló görbén ez a legmagasabb érték. Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső.",
   "ili": "közülük influenzaszerű panasszal, egy hét alatt 20 százalékkal több",
   "harmadikszam": "+5%",
   "harmadik": "ennyivel változott egy hét alatt az összes légúti panasszal orvoshoz fordulók száma",
@@ -20,10 +20,10 @@ window.ADAT={
   "korhaz": "Hat hét alatt nőtt a heti felvételek száma: 77 helyett most 288 beteg. A monitoron minden szívverés egy hét.",
   "korhaz2": "24 beteg szorult intenzív vagy szubintenzív ellátásra. A felvettek közül 85 embernél koronavírust, 81 embernél influenzát igazoltak.",
   "jarvany": "Köhögve, lázasan most ne látogass. Egy enyhe nátha is járványt indíthat egy osztályon.",
-  "megjegyzes": "A telepenkénti szinteket, az irányokat és a görbéket program olvassa le az ONI ábráiról. Ha egy ábra nem illeszkedik a korábbi hetekhez, az oldal nem frissül.",
+  "megjegyzes": "A mérőpontok szintjét és irányát program olvassa le az ONI heti térképéről, és összeveti a jelentés szövegével. Ha a kettő mást mond, az új hét nem kerül ki. Az országos mennyiségek és a mentőhívások az ONI közölt számai.",
   "has": "Az elmúlt 15 hétben 18 tömeges hányós-hasmenéses járványt jelentettek, összesen 1644 beteggel. Közülük 7 mögött kalicivírust talált a labor. Az utolsó 3 jelentésben nincs új.",
-  "tobbi": "A jelentendő vírusbetegségek közül az 50. héten bárányhimlő (79 eset) és rotavírus (35 eset) volt a legtöbb. A leginkább a hepatitis A lóg ki: a szokásos 3 helyett 28 új esetet jelentettek.",
-  "bakt": "Az 50. héten a skarlát vezetett 80 új esettel, utána a campylobacter jött 71 esettel. A szokásosnál jóval több a kórokozó E. coli: ilyenkor 5 eset a megszokott, most 14 van."
+  "tobbi": "Az 50. héten a vírusos betegségek közül bárányhimlőből (79) és rotavírus-fertőzésből (35) jelentették a legtöbb új esetet. A szokásoshoz képest hepatitis A-fertőzésből van a legtöbb: ilyenkor 3 eset a megszokott, most 28 jött.",
+  "bakt": "Az 50. héten skarlátból jelentették a legtöbb új esetet (80), utána campylobacter-fertőzésből (71). E. coli okozta bélfertőzésből jóval több van a szokásosnál: ilyenkor 5 eset a megszokott, most 14 jött."
  },
  "kartya": [
   [
@@ -354,18 +354,18 @@ window.ADAT={
    0.9,
    1.1,
    1.33,
-   1.43,
-   1.29,
-   1.29,
-   1.41,
-   1.56,
-   1.7,
-   1.92,
-   2.19,
-   2.47,
-   2.69,
-   2.87,
-   2.99
+   1.4268,
+   1.2934,
+   1.2913,
+   1.4098,
+   1.5559,
+   1.7031,
+   1.9234,
+   2.1876,
+   2.4679,
+   2.6908,
+   2.8662,
+   2.9894
   ],
   "infa": [
    0.29,
@@ -449,18 +449,18 @@ window.ADAT={
    0,
    0,
    0,
-   0.01,
-   0.02,
-   0.03,
-   0.02,
-   0.01,
-   0.01,
-   0.04,
-   0.14,
-   0.37,
-   0.57,
-   0.77,
-   0.95
+   0.0083,
+   0.0215,
+   0.0264,
+   0.0176,
+   0.0055,
+   0.0117,
+   0.0392,
+   0.1436,
+   0.3724,
+   0.5703,
+   0.7655,
+   0.9495
   ],
   "infb": [
    0.3,
@@ -544,18 +544,18 @@ window.ADAT={
    0.03,
    0.02,
    0.01,
-   0.0,
-   0.0,
+   0.0046,
+   0.0045,
+   0.0072,
+   0.009,
+   0.0088,
+   0.0086,
    0.01,
-   0.01,
-   0.01,
-   0.01,
-   0.01,
-   0.01,
-   0.02,
-   0.02,
-   0.03,
-   0.04
+   0.013,
+   0.0168,
+   0.0217,
+   0.0279,
+   0.0353
   ],
   "rsv": [
    0.56,
@@ -639,18 +639,18 @@ window.ADAT={
    0.08,
    0.11,
    0.12,
-   0.14,
-   0.13,
-   0.11,
-   0.09,
-   0.07,
-   0.06,
-   0.06,
-   0.08,
-   0.11,
-   0.14,
-   0.19,
-   0.24
+   0.1427,
+   0.1299,
+   0.1058,
+   0.0874,
+   0.0741,
+   0.0624,
+   0.0649,
+   0.0814,
+   0.1052,
+   0.1394,
+   0.1862,
+   0.2441
   ]
  },
  "hetek": [
@@ -766,6 +766,7 @@ window.ADAT={
    "rsv": 0
   },
   "de": {
+   "ev": 2026,
    "het": 51,
    "minta": 174,
    "uresSzazalek": 36,
@@ -929,7 +930,7 @@ window.ADAT={
   [
    "https://nngyk.gov.hu/hu/heti-szennyvizvizsgalati-eredmenyek/2026-52-heti-szennyvizvizsgalati-eredmenyek.html",
    "ONI (korábban NNGYK), szennyvízvizsgálat, 52. hét",
-   "szintek, irányok, görbék"
+   "szintek, irányok, hol mutatták ki"
   ],
   [
    "https://nngyk.gov.hu/hu/integralt-felugyeleti-rendszer-eredmenyei/integralt-felugyeleti-rendszer-eredmenyei-2026-50-het.html",
@@ -959,17 +960,22 @@ window.ADAT={
   [
    "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-az-influenza-elleni-vedooltas-a-haziorvosoknal.html",
    "ONI, influenzaoltás",
-   "idei adagok, jogosultak"
+   "a 2026/27-es adagok, jogosultak"
   ],
   [
    "https://nngyk.gov.hu/hu/tovabbi-hirek/orszagszerte-elerheto-a-covid-19-elleni-vedooltas.html",
    "ONI, Covid-oltás",
-   "idei adagok, jogosultak"
+   "a 2026/27-es adagok, jogosultak"
+  ],
+  [
+   "https://www.portfolio.hu/gazdasag/20260929/melyponton-stagnal-az-influenza-elleni-vedelem-a-65-ev-felettiek-alig-tobb-mint-egyhatoda-kapott-ingyenes-oltast-865966",
+   "Portfolio, 2026. szeptember",
+   "influenzaoltások a 2025/26-os szezonban, az ONI elődjének adatai"
   ],
   [
    "https://www.portfolio.hu/en/economy/20250929/ever-smaller-share-of-hungarians-feel-the-need-for-influenza-shots-789524",
    "Portfolio, 2025. szeptember",
-   "influenza-átoltottság"
+   "a 2011/12-es átoltottság"
   ],
   [
    "https://www.ecdc.europa.eu/sites/default/files/documents/seasonal-influenza-recommendation-coverage-2025.pdf",
@@ -2247,6 +2253,64 @@ window.ADAT={
    8.43,
    7.71,
    8.0
+  ]
+ },
+ "pontos": {
+  "cov": [
+   21312.24,
+   16823.47,
+   16762.03,
+   20680.82,
+   26794.64,
+   34785.44,
+   51401.98,
+   82121.26,
+   134988.27,
+   200413.02,
+   273515.31,
+   340303.68
+  ],
+  "infa": [
+   1723.48,
+   1764.12,
+   1779.61,
+   1752.06,
+   1714.96,
+   1733.72,
+   1820.41,
+   2190.65,
+   3286.68,
+   4667.87,
+   6598.29,
+   9143.0
+  ],
+  "infb": [
+   1712.25,
+   1711.89,
+   1719.99,
+   1725.62,
+   1724.94,
+   1724.47,
+   1728.69,
+   1737.82,
+   1749.56,
+   1764.74,
+   1784.24,
+   1807.8
+  ],
+  "rsv": [
+   2187.24,
+   2138.1,
+   2048.67,
+   1982.9,
+   1936.71,
+   1896.99,
+   1905.43,
+   1961.89,
+   2046.52,
+   2174.31,
+   2362.5,
+   2617.95
   ]
  }
 };

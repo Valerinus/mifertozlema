@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from leolvas import SOR, VONAL, gorbe, hoterkep, ment, olvas
 from nyilak import nyilak, szintek
 import jarvany
-import korhazi, mento
+import korhazi, mennyiseg, mento, nemet
 ONI = "https://nngyk.gov.hu"; ECDC = "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/main/data/"
 WHO = "https://xmart-api-public.who.int/FLUMART/VIW_FNT"
 NEPESSEG = 9_541_000      # az ONI becsült betegszáma / 100 000 főre jutó aránya
@@ -76,11 +76,13 @@ def szennyviz(a):
         g, hiba = gorbe(ut[n], k, a["gorbe"][k], lep); print(f"  {k}: illesztési hiba {hiba:.3f}")
         if hiba > .08: raise Hiba(f"a(z) {k} görbéje nem illeszkedik a régihez")
         a["gorbe"][k] = g
+    for k, v in a.get("pontos", {}).items(): a["pontos"][k] = (v + [None] * lep)[-len(a["gorbe"][k]):]   # az új hét pontos számát a mennyiseg.py írja be
     a["gorbe"]["kezdet"] = str(date.fromisoformat(a["gorbe"]["kezdet"]) + timedelta(weeks=lep))
     for k, minta in (("infa", "Influenza A"), ("infb", "Influenza B"), ("rsv", "RSV")): a["kimutatva"][k] = kimutatas(T, minta)
     a["joslat"] = {k: joslat(T, v) for k, v in (("cov", "COVID-19"), ("infa", "Influenza A"), ("infb", "Influenza B"))}
-    h1 = hetfo(ev, het); a.update(ev=ev, het=het, tol=str(h1), ig=str(h1 + timedelta(days=6)), kozles=os.environ.get("FRISSIT_MA") or str(date.today()))
-    a["forrasok"][0] = [url, f"ONI (korábban NNGYK), szennyvízvizsgálat, {het}. hét", "szintek, irányok, görbék"]
+    h1 = hetfo(ev, het); ma = os.environ.get("FRISSIT_MA") or str(date.today()); ki = [d for d in re.findall(r'datetime="(20\d\d-\d\d-\d\d)', H) if str(h1 + timedelta(days=6)) < d <= ma]
+    a.update(ev=ev, het=het, tol=str(h1), ig=str(h1 + timedelta(days=6)), kozles=min(ki, default=ma))
+    a["forrasok"][0] = [url, f"ONI (korábban NNGYK), szennyvízvizsgálat, {het}. hét", "szintek, irányok, hol mutatták ki"]
     return True
 
 def szovegbol(T, ny, sz):
@@ -191,7 +193,8 @@ def mondatok(a):
     s["verseny"] = f"A háziorvosok által beküldött minták hány százalékában találtak vírust. {Nagy(nevelo(u))} {u}. héten a koronavírus aránya {t1(pc[-1])}, az influenzáé {t1(pi[-1])} százalék. {Nagy(hetalatt(tav(h, -3)))} a koronavírus {irany(pc)}, az influenza {irany(pi)}."
     e = a["egyeb"]["hu"]; g = a["egyeb"]["de"]; ar = e["negativ"] / e["minta"]
     s["egyik"] = f"Van valamid, de egyik sem ezek közül? Nem vagy egyedül. {Nagy(nevelo(e['het']))} {e['het']}. héten {e['minta']} légúti mintából {e['negativ']} esetben a labor egyetlen keresett vírust sem talált. Tízből nagyjából {('nulla','egy','két','három','négy','öt','hat','hét','nyolc','kilenc','tíz')[round(ar * 10)]} beteg mintája maradt üresen."
-    s["egyikde"] = f"Németországban szélesebb körben keresnek: ott {nevelo(g['het'])} {g['het']}. héten a minták {g['uresSzazalek']} százaléka maradt üresen, és gyakori volt a rhinovírus meg a szezonális koronavírus. Valószínűleg nálunk is ezek köröznek, csak alig látszanak a számokban. A többi lehet olyan kórokozó, amit nem kerestek, vagy túl későn vett minta."
+    NV = {"rhino": "a rhinovírus", "hcov": "a szezonális koronavírus", "piv": "a parainfluenza", "adeno": "az adenovírus", "hmpv": "a hMPV"}; ny = sorted(NV, key=lambda x: -g[x])[:2]
+    s["egyikde"] = f"Németországban szélesebb körben keresnek: ott {nevelo(g['het'])} {g['het']}. héten a minták {g['uresSzazalek']} százaléka maradt üresen, és gyakori volt {NV[ny[0]]} meg {NV[ny[1]]}. Valószínűleg nálunk is ezek köröznek, csak alig látszanak a számokban. A többi lehet olyan kórokozó, amit nem kerestek, vagy túl későn vett minta."
     O = a["szomszed"]["lista"]; eu = a["szomszed"]["eu"]; HU = O[0]
     def hasonlit(v, nev):
         x, y = HU[v]["p"], eu[v]; mi = "jóval az uniós átlag fölött" if x > y * 1.35 else "az uniós átlag fölött" if x > y * 1.1 else "jóval az uniós átlag alatt" if x < y * .65 else "az uniós átlag alatt" if x < y * .9 else "az uniós átlag közelében"
@@ -199,12 +202,14 @@ def mondatok(a):
     top = lambda v: max((o for o in O if o[v] and not o[v].get("mas")), key=lambda o: o[v]["p"])
     be = {"Magyarország": "nálunk", "Szlovákia": "Szlovákiában", "Szlovénia": "Szlovéniában", "Ausztria": "Ausztriában", "Románia": "Romániában", "Horvátország": "Horvátországban", "Ukrajna": "Ukrajnában", "Szerbia": "Szerbiában"}
     s["szomszed"] = f"{hasonlit('cov', 'A koronavírus')} {hasonlit('inf', 'Az influenza')} A környéken koronavírusból {be[top('cov')['n']]}, influenzából {be[top('inf')['n']]} a legmagasabb az arány."
+    HOB = "januárja februárja márciusa áprilisa májusa júniusa júliusa augusztusa szeptembere októbere novembere decembere".split(); kezd = date.fromisoformat(a["gorbe"]["kezdet"])
     G = a["gorbe"]; f = lambda v: 10 ** (G["alja"] + v * (4 - G["alja"])); most, regi, csucs = f(G["cov"][-1]), f(G["cov"][-5]), f(max(G["cov"][:-1])); ker = lambda x: int(round(x, -int(len(str(int(x))) - 2)))
     kif = lambda x: f"{ker(x) // 1000} ezer" if x >= 1e4 else ezres(ker(x)); q = most / regi
-    s["cso"] = (f"Egy liter szennyvízben most nagyjából {kif(most)} példány van a koronavírus örökítőanyagából. " if G["cov"][-1] > .08 else "A koronavírus most alig mérhető a szennyvízben. ") + (f"Négy hét alatt a {t1(q)}-szeresére nőtt. " if q > 1.25 else f"Négy hete még {t1(1 / q)}-szer ennyi volt. " if q < .8 else "Négy hete is nagyjából ennyi volt. ") + ("Ilyen magas az elmúlt közel két évben nem volt. " if most >= csucs else "") + "Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső."
+    s["cso"] = (f"Egy liter szennyvízben most nagyjából {kif(most)} példány van a koronavírus örökítőanyagából. " if G["cov"][-1] > .08 else "A koronavírus most alig mérhető a szennyvízben. ") + (f"Négy hét alatt a {t1(q)}-szeresére nőtt. " if q > 1.25 else f"Négy hete még {t1(1 / q)}-szer ennyi volt. " if q < .8 else "Négy hete is nagyjából ennyi volt. ") + (f"A {kezd.year} {HOB[kezd.month - 1][:-1]}{dict(a=chr(225), e=chr(233))[HOB[kezd.month - 1][-1]]}ig visszanyúló görbén ez a legmagasabb érték. " if most >= csucs else "") + "Húzd az időt, és nézd, hogyan telik meg és ürül ki a cső."
     v = lambda x: (x[-1] / x[-2] - 1) * 100; g1 = tav(h, -2); szo = lambda p: f"{hetalatt(g1)} {abs(round(p))} százalékkal {'több' if p > 0 else 'kevesebb'}" if abs(p) >= 1.5 else f"nagyjából annyi, mint {'egy' if g1 == 1 else ora(g1).lower()} hete"
     s["ili"] = f"közülük influenzaszerű panasszal, {szo(v(a['ili']))}"; p = v(a["ari"]); s["harmadikszam"] = f"{'+' if p > 0 else '−' if p < 0 else ''}{abs(round(p))}%"; unnep = u in (52, 53, 1); s["harmadik"] = f"ennyivel változott {hetalatt(g1)} az összes légúti panasszal orvoshoz fordulók száma" + (". Az ünnepek alatt kevesebb a rendelés, ez erősen torzítja a számot" if unnep or u == 2 else "")
     ref = a["viszony"]["ertek"]; m = a["ari"][-1]
+    if date.fromisoformat(a["ig"]) > date(2027, 8, 31): ref = 1e9   # az „előző tél” ekkor már másik szezont jelent: új csúcsértéket kell írni a viszony mezőbe
     s["rendelocim"] = "Többen vannak a rendelőkben, mint az előző tél csúcsán" if m > ref * 1.03 else "Ott tartunk, ahol az előző tél csúcsán" if m > ref * .97 else "Hétről hétre többen fordulnak orvoshoz" if p > 3 else "Az ünnepek alatt kevesebben jutnak orvoshoz" if p < -3 and unnep else "Kezd kiürülni a váró" if p < -3 else "Alig változik a betegek száma"
     k = a["kor"]; q = k[0][1] / k[3][1]; sz = {2: "kétszer", 3: "háromszor", 4: "négyszer", 5: "ötször", 6: "hatszor", 7: "hétszer", 8: "nyolcszor", 9: "kilencszer", 10: "tízszer"}.get(round(q))
     s["kor"] = (f"A gyerekek arányosan {sz} annyian kerülnek a rendelőbe, mint a 60 fölöttiek." if sz else "Száz emberből ennyien mentek orvoshoz, korosztályonként.") + f" A kormegoszlás {nevelo(e['het'])} {e['het']}. hétről való."
@@ -213,7 +218,7 @@ def mondatok(a):
     s["korhaz"] = f"{Nagy(hetalatt(tav(H, 0)))} {mi} a heti felvételek száma: {S[0]} helyett most {S[-1]} beteg. A monitoron minden szívverés egy hét."
     i = a["intenziv"][-1]; K = a["korhaz"]; s["korhaz2"] = f"{i} beteg szorult intenzív vagy szubintenzív ellátásra. A felvettek közül {K['cov']} embernél koronavírust, {K['inf']} embernél influenzát igazoltak."
     s["jarvany"] = "Köhögve, lázasan most ne látogass. Egy enyhe nátha is járványt indíthat egy osztályon."; s["ev"] = "Játszd le, és látszik, hogyan vonul végig a hullám az országon."
-    s["megjegyzes"] = "A telepenkénti szinteket, az irányokat és a görbéket program olvassa le az ONI ábráiról. Ha egy ábra nem illeszkedik a korábbi hetekhez, az oldal nem frissül."
+    s["megjegyzes"] = "A mérőpontok szintjét és irányát program olvassa le az ONI heti térképéről, és összeveti a jelentés szövegével. Ha a kettő mást mond, az új hét nem kerül ki. Az országos mennyiségek és a mentőhívások az ONI közölt számai."
     J, M = a.get("joslat", {}), a["kimutatva"]; rov = lambda x: ", ".join(x) if len(x) <= 4 else ""
     kov2 = lambda x: "Négy hete nagyjából ugyanennyi volt belőle a szennyvízben." if abs(x[-1] - x[-5]) < .12 else "Négy hét alatt nőtt a mennyisége a szennyvízben." if x[-1] > x[-5] else "Négy hét alatt csökkent a mennyisége a szennyvízben."
     sub = lambda n: "mérőponton mutatták ki" + (f": {rov(n)}" if rov(n) else "") if n else "mérőponton sem mutatták ki"
@@ -227,6 +232,7 @@ def ellenoriz(a):
     b = []
     if len(a["helyek"]) != 22 or any(len(h["sor"]) != 52 or h["irany"] not in (-1, 0, 1) for h in a["helyek"]): b.append("mérőpontok")
     if len({len(a["gorbe"][k]) for k in VONAL}) != 1: b.append("görbék hossza")
+    if any(len(v) > len(a["gorbe"][k]) or any(x is not None and not 100 < x < 1e9 for x in v) for k, v in a.get("pontos", {}).items()): b.append("pontos mennyiségek")
     for k in ("hetek", "ari", "ili", "pozCov", "pozInf", "sari", "sariHetek", "intenziv"):
         if len(a[k]) != 7: b.append(f"{k} nem 7 elemű")
     if any(not 0 <= x <= 100 for x in a["pozCov"] + a["pozInf"]): b.append("arány 0–100-on kívül")
@@ -241,6 +247,10 @@ if __name__ == "__main__":
         regi = copy.deepcopy(a)
         try: legut |= bool(f(a))
         except (Exception, SystemExit) as x: a = regi; komoly |= not isinstance(x, OSError); hibak.append(f"{f.__name__}: {x}"); print(f"::warning::{hibak[-1]}")
+    for m in (mennyiseg, nemet):
+        regi = copy.deepcopy(a)
+        try: legut |= bool(m.frissit(a, le))
+        except Exception as x: a = regi; print(f"::warning::{m.__name__}: {x!r}")   # nélkülük is teljes az oldal: a régi szám marad, ami lejár, azt az oldal elrejti
     try:
         if legut: mondatok(a)
     except Exception as x: hibak.append(f"mondatok: {x}"); a = olvas(); legut = False; komoly = True
