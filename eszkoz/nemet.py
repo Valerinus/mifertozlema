@@ -11,7 +11,7 @@ def tabla(T):
     het = max((int(e), int(w)) for w, e in re.findall(r"KW\s*(\d{1,2})\s*/\s*(20\d\d)", T))
     i = T.index("Anzahl eingesandter Proben"); k = T.find("Anzahl eingesandter Proben", i + 30); R = T[i:k if 0 < k - i < 6000 else i + 3000]
     def sor(minta):
-        m = re.search(minta + r"[^\d]{0,16}" + r"\s+".join([r"(\d[\d.]*)\s*%?"] * 5), R)
+        m = re.search(minta + r"\D{0,60}?" + r"\s+".join([r"(\d[\d.]*)\s*%?"] * 5), R)
         if not m: raise ValueError(f"RKI: nincs meg a sor: {minta[:24]}; a tábla eleje: {R[R.find('RSV'):][:260]!r}")
         return [int(x.replace(".", "")) for x in m.groups()]
     n, v = sor(KOZ("Anzahl eingesandter Proben")), sor(KOZ("Probenanzahl mit Virusnachweis")); ki = {k: sor(m) for k, m in SOR.items()}

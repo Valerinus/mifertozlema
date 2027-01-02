@@ -20,7 +20,7 @@ def keres(L, g, al):
                     h = [abs(f(x) - y) for x, y in zip(u[i - 9:i + 1], g[-10:])]; m = sum(h) / 10
                     if max(h) > .12 or m > .05 or m > jo[1] + 1e-3: continue
                     k = i - 9
-                    while k > 0 and i - k + 1 < len(g) and u[k - 1] is not None and abs(f(u[k - 1]) - g[-(i - k + 2)]) < .15: k -= 1
+                    while k > 0 and i - k + 1 < len(g) and u[k - 1] is not None and abs(f(u[k - 1]) - g[-(i - k + 2)]) < .3: k -= 1   # a csúcsokat az ábráról pontatlanabbul lehetett leolvasni
                     if m < jo[1] - 1e-3 or i + 1 - k > len(jo[0]): jo = ([round(x, 2) for x in u[k:i + 1]], m, k and (u[k - 1], round(10 ** (al + (4 - al) * g[-min(len(g), i - k + 2)]))))   # egyforma illeszkedésnél a hosszabb sor
     return jo
 
