@@ -5,7 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 const lap = (d, m) => ({ u: `https://www.${d}.hu/publicapi/hu/rss/${d}/articles`, f: `${d}.hu`, m });
 export const FORRAS = [
   { u: 'https://nngyk.gov.hu/hu/?format=feed&type=rss', f: 'ONI', h: 'nngyk.gov.hu' },
-  { u: 'https://nngyk.gov.hu/hu/tovabbi-hirek.html?format=feed&type=rss', f: 'ONI', h: 'nngyk.gov.hu', p: 'ONI2' }, { u: 'https://weborvos.hu/?s=v%C3%A9d%C5%91olt%C3%A1s&feed=rss2', f: 'weborvos.hu', p: 'weborvos2' },   // oltási hírek visszamenőleg is
+  { u: 'https://nngyk.gov.hu/hu/tovabbi-hirek.html?format=feed&type=rss', f: 'ONI', h: 'nngyk.gov.hu', p: 'ONI2' },   // oltási hírek visszamenőleg is
   lap('baon', 'Bács-Kiskun'), lap('bama', 'Baranya'), lap('beol', 'Békés'), lap('boon', 'Borsod-Abaúj-Zemplén'), lap('delmagyar', 'Csongrád-Csanád'), lap('feol', 'Fejér'), lap('duol', 'Fejér'), lap('kisalfold', 'Győr-Moson-Sopron'), lap('haon', 'Hajdú-Bihar'), lap('heol', 'Heves'),
   lap('szoljon', 'Jász-Nagykun-Szolnok'), lap('kemma', 'Komárom-Esztergom'), lap('nool', 'Nógrád'), lap('sonline', 'Somogy'), lap('szon', 'Szabolcs-Szatmár-Bereg'), lap('teol', 'Tolna'), lap('vaol', 'Vas'), lap('veol', 'Veszprém'), lap('zaol', 'Zala'),
   lap('origo'), { u: 'https://telex.hu/rss', f: 'telex.hu' }, { u: 'https://hvg.hu/rss', f: 'hvg.hu' }, { u: 'https://444.hu/feed', f: '444.hu' }, { u: 'https://infostart.hu/24ora/rss/', f: 'infostart.hu' }, { u: 'https://weborvos.hu/feed', f: 'weborvos.hu' }, { u: 'https://nepszava.hu/feed', f: 'nepszava.hu' },
@@ -92,7 +92,7 @@ export class Hirek extends DurableObject {
       // a szabályok javítása a már eltett címekre is érvényes
       const k = fajta(r.c); if (!k || NEMUT.test(new URL(r.u).pathname)) continue; r.k = k; r.m = hely(r.c) || (r.u.includes('/helyi') ? r.m : null);
       const n = r.c.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim(), v = L.get(n);
-      if (v) { v.n++; if (v.m !== r.m) v.m = null; } else L.set(n, { ...r, n: 1 });
+      if (v) { v.lap.add(r.f); v.n = v.lap.size; if (v.m !== r.m) v.m = null; } else { const q = { ...r, n: 1 }; Object.defineProperty(q, 'lap', { value: new Set([r.f]) }); L.set(n, q); }   // n: hány különböző lap írt róla
     }
     return { ido: e?.ido || 0, jo: e?.jo || 0, ossz: new Set(FORRAS.map(F => F.f)).size, hiba: e?.hiba || '', hir: [...L.values()].filter(h => h.k !== 'olt' && h.t > Date.now() - KOR).slice(0, 40), olt: [...L.values()].filter(h => h.k === 'olt').slice(0, 8) };
   }
