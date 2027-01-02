@@ -444,5 +444,9 @@ for(const[u,n,l]of D.forrasok){const li=document.createElement('li'),a=document.
 {const k=(window.BEALLITAS||{}).goatcounter,el=/(^|\.)mifertozlema\.hu$/.test(location.hostname);$('adatv').textContent=k?'Az oldal nem használ sütit. A látogatások számát a GoatCounter méri, személyes azonosító nélkül. ':'Az oldal nem használ sütit. ';{const b=window.BEALLITAS||{};if((b.kezelo||{}).nev&&b.kezelo.email)$('adatv').insertAdjacentHTML('beforeend','<a href="adatkezeles.html">Adatkezelési tájékoztató</a>')}
  if(k&&el&&!navigator.webdriver){let r='';try{r=document.referrer?new URL(document.referrer).origin:''}catch(e){}new Image().src=`https://${encodeURIComponent(k)}.goatcounter.com/count?p=${encodeURIComponent(location.pathname)}&t=${encodeURIComponent(document.title)}&r=${encodeURIComponent(r)}&s=${screen.width}&rnd=${Math.random().toString(36).slice(2,8)}`}}
 frissit();gfr();oltfr();requestAnimationFrame(kor);
+// ha közben új változat került ki, a tárolt vagy nyitva hagyott régi oldal újratölti magát; kitöltés közben nem
+{const en=document.querySelector('meta[name=valtozat]')?.content;let mikor=0;
+ const nez=async()=>{if(!en||document.hidden||Date.now()-mikor<12e4)return;mikor=Date.now();try{const r=await fetch('valtozat.txt',{cache:'no-store'}),v=(await r.text()).trim();if(r.ok&&/^[0-9a-f]{12}$/.test(v)&&v!==en&&!document.querySelector('#te [aria-pressed=true]'))location.reload()}catch(e){}};
+ if(performance.getEntriesByType('navigation')[0]?.type!=='reload')nez();else mikor=Date.now();document.addEventListener('visibilitychange',nez);addEventListener('pageshow',e=>{if(e.persisted)nez()})}
 document.fonts&&document.fonts.ready.then(()=>{alap=null;jel.forEach(j=>j.kell=true)});
 }

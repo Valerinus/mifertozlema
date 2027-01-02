@@ -23,3 +23,7 @@ A `.github/workflows/oldal.yml` napközben kétóránként lefuttatja az `eszkoz
 Kézzel is indítható: Actions → Frissítés és feltöltés → Run workflow.
 
 **Kézzel felvitt adat nincs az oldalon.** Ami nem jön magától hivatalos forrásból, az nem kerül ki. Az évente frissülő számokat (influenza-átoltottság, kanyaróoltás, népesség) hétfőnként kérdezi le az `eszkoz/eves.py`, az előző tél csúcsát az ECDC táblájából számolja az `ecdc()`. Az elavuló részek maguktól eltűnnek: a német összevetés 45 nap, a mentőhívások nyolc hét után.
+
+## Közzététel és tárolt régi oldal
+
+A feltöltendő mappát az `eszkoz/csomag.py` rakja össze. A programfájlok címe mellé a tartalmukból számolt jel kerül, ezért új oldal mellé a böngésző nem tölthet be tárolt régi programot. A `valtozat.txt` alapján a nyitva hagyott vagy tárolt régi oldal magától újratölt.
